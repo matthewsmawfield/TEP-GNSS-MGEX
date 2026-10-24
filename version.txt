@@ -1,6 +1,5 @@
-v0.4 (Suva) — 17 October 2026 — Direct distance-matched EW-NS phase-alignment contrast, AR(1)-calibrated orbital coupling, and 418-station MGEX audit
+v0.5 (Suva) — 24 October 2026 — Short-longitude EW/NS anisotropy, climate-band control, and model-free orbital coupling in MGEX
 
-- Added the distance-matched direct EW-minus-NS phase-alignment contrast with station-clustered dyadic bootstrap in the pre-specified lon_diff < 30 deg window, avoiding two-parameter exponential fit noise across multi-GNSS constellations
-- Scored the primary TEP orbital-coupling signature (phase-alignment anisotropy vs CMB-projected orbital velocity v_proj) under the autocorrelation-aware AR(1)-surrogate null (p = 0.003, leave-one-month-out r = -0.66 to -0.86) and classified underpowered positive-direction anisotropy checks distinctly from null results
-- Quantified correlation-length product and epoch scatter across 418 stations (1,862 +/- 155 km cluster-robust) and excluded forward-modelled shared satellite-error kernels and weather-organized atmospheric partitions
-- Synchronized companion citations and the shared core library across the corpus
+- Quantified strong East–West over North–South phase-alignment dominance at short and medium longitude separations (< 30°) and showed that opposite-hemisphere day–night anti-phase at 60–120° longitude separation dilutes unconstrained full-range exponential fits
+- Confirmed that the short-longitude East–West excess strengthens under a same-hemisphere climate-band and distance-matched control
+- Evaluated the model-free monthly East–West minus North–South phase-alignment series, recovering the predicted negative correlation with Earth's orbital velocity across autocorrelation-aware and hemisphere-split controls

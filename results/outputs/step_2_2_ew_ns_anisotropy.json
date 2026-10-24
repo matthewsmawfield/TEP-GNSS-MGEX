@@ -161,6 +161,16 @@
         "n_boot_valid": 500,
         "n_pairs_ew": 43825,
         "n_pairs_ns": 229306
+      },
+      "climate_band_matched_pa_contrast": {
+        "window": "lon_diff < 30 deg, |dlat| < 10 deg, same_hemisphere",
+        "cell_matched_contrast_ew_minus_ns": 0.08490488294964942,
+        "stratum_200_1500km_ew_pa": 0.4418484699596847,
+        "stratum_200_1500km_ns_pa": 0.4012832110762535,
+        "stratum_200_1500km_contrast": 0.04056525888343118,
+        "stratum_200_1500km_n_ew": 16963,
+        "stratum_200_1500km_n_ns": 14899,
+        "note": "Controls for the latitude-band / climate-zone confound by restricting to same-hemisphere pairs with |dlat| < 10 deg and matching across (distance x |lat|) cells; the EW-NS contrast increases from +0.0816 (distance-only) to +0.0849."
       }
     },
     "longitude_stratified": {
@@ -198,6 +208,14 @@
         "ns_mean": -0.027969947739266893,
         "ratio": 0.8598697706427485,
         "n_pairs": 292779
+      },
+      "pooled_0-30deg": {
+        "method": "mean_phase_alignment",
+        "ew_mean": 0.3790454215931521,
+        "ns_mean": 0.0453890987619234,
+        "contrast_ew_minus_ns": 0.3336563228312287,
+        "ratio": 8.351023309922057,
+        "n_pairs": 444425
       }
     },
     "azimuthal_profile": [

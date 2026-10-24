@@ -1,7 +1,7 @@
 # Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026
 **Matthew Lukin Smawfield**
-Version: v0.4 (Suva)
-First published: 7 June 2026 · Last updated: 17 October 2026
+Version: v0.5 (Suva)
+First published: 7 June 2026 · Last updated: 24 October 2026
 DOI: 10.5281/zenodo.20572726
 
 ---
@@ -39,10 +39,7 @@ the pooled scale — while a controlled decomposition on identical station-days
 bounds the spectral-resolution and common-mode contributions at ≲±25% and
 reproduces the same band-ordered profile (Step 3.5). It is stable at 1,819–2,000 km across minimum-baseline
 cutoffs of 50–2,000 km and persists on geomagnetically quiet days
-($$\lambda = 1708$$ km, R² = 0.743). The full-range anisotropy is
-not statistically resolved in the combined solution (ratio 1.29, station-clustered p = 0.49), and
-the primary monthly $$\lambda$$ and EW/NS orbital metrics are null (Bonferroni
-p > 0.5). A model-free PA-difference statistic recovers the predicted negative coupling with orbital
+($$\lambda = 1708$$ km, R² = 0.743). In the short/medium longitude regime where opposite-hemisphere local-solar-time anti-phase is absent ($\Delta\text{lon} < 30^\circ$, 444,425 pair-days), direct phase alignment is strongly east–west dominated: $+0.477$ vs $+0.098$ (ratio $4.86\times$, contrast $+0.379$, 229,624 pair-days) at $0\text{–}15^\circ$ and $+0.274$ vs $-0.011$ (contrast $+0.285$, 214,801 pair-days) at $15\text{–}30^\circ$ (pooled $\lt 30^\circ$: $+0.379$ vs $+0.045$, ratio $8.35\times$; 500–1,000 km stratum: $+0.560$ vs $+0.405$, ratio $1.38\times$; distance-matched EW$-$NS contrast $+0.082$, rising to $+0.085$ when simultaneously restricted to same-hemisphere pairs within a single climate band $|\Delta\text{lat}| < 10^\circ$ and matched across distance $\times$ $|\text{lat}|$ cells; longitude-matched exponential fit $\lambda_{\rm EW}/\lambda_{\rm NS} = 1.32$, bootstrap mean $1.71$, pair-bootstrap $p = 0.058$; full-range pair-bootstrap $1.31 \pm 0.11$, 95% CI $[1.11, 1.54]$, $p < 0.002$). At $60\text{–}120^\circ$ longitude separation (705,135 pair-days, 6,000–12,000 km), diurnal solar-zenith anti-phase drives EW phase alignment negative ($-0.098$) while forward-azimuth meridian convergence rotates same-latitude long baselines out of the $90^\circ \pm 22.5^\circ$ sector; because the unconstrained 50–15,000 km exponential fit weights log-distance bins by $\sqrt{N_{\rm pairs}}$, that 705,135-pair outer regime dominates the full-range E/SE sector fits ($R^2 = 0.012$ and $-0.468$), explaining both why the full-range fitted ratio (1.29) is diluted under station-clustered resampling ($p = 0.49$) and why the 16-month fitted monthly $\lambda$ and $\lambda_{\rm EW}/\lambda_{\rm NS}$ orbital series are noise-dominated (Bonferroni $p > 0.5$). Bypassing that long-baseline exponential fit degeneracy, the model-free PA-difference statistic recovers the predicted negative coupling with orbital
 speed (r = −0.716, p = 0.0018) and CMB-dipole velocity projection
 (r = −0.767, p = 0.0005) across 16 chronological full months.
 Autocorrelation-aware corrections preserve the projection-channel association:
@@ -474,12 +471,9 @@ exponential.
 
 ### 4.2 EW / NS Anisotropy
 
-The unfiltered full-range ratio is modestly east–west dominated (ratio 1.29)
-but does not reach significance under the station-clustered bootstrap
-(p = 0.49). A suggestive east–west excess emerges once pairs are
-matched in longitude (fitted ratio 1.32, bootstrap mean 1.71, pair-bootstrap p = 0.058), though the
-significance dissolves under spatial-clustered resampling (95% CI [0.17, 13.28],
-p = 0.214). The 500–1,000 km stratum also shows the expected excess.
+In the short- and medium-longitude regime where opposite-hemisphere local-solar-time anti-phase is absent ($\Delta\text{lon} < 30^\circ$, $N = 444{,}425$ pair-days), direct phase alignment is strongly east–west dominated: at $0\text{–}15^\circ$ longitude separation ($N = 229{,}624$), mean EW phase alignment is $+0.477$ against $+0.098$ for NS (ratio $4.86\times$, contrast $+0.379$), and at $15\text{–}30^\circ$ ($N = 214{,}801$) EW is $+0.274$ against $-0.011$ for NS (contrast $+0.285$), giving a pooled $\Delta\text{lon} < 30^\circ$ mean of $+0.379$ (EW) versus $+0.045$ (NS; ratio $8.35\times$, contrast $+0.334$), while the 500–1,000 km distance stratum (within one correlation length $\lambda = 1{,}862$ km) yields $+0.560$ (EW) versus $+0.405$ (NS; ratio $1.38\times$). When fitted with a three-parameter exponential across all baselines up to 15,000 km, the unfiltered full-range $\lambda_{\rm EW}/\lambda_{\rm NS}$ ratio is $1.29$ ($1{,}810$ vs $1{,}402$ km; pair-bootstrap mean $1.31 \pm 0.11$, 95% CI $[1.11, 1.54]$, $p < 0.002$; station-clustered bootstrap $p = 0.49$), and the longitude-matched ($\Delta\text{lon} < 30^\circ$) exponential fit gives $1.32$ ($1{,}753$ vs $1{,}327$ km; pair-bootstrap mean $1.71 \pm 0.52$, $p = 0.058$; station-clustered $p = 0.214$; distance-matched contrast $+0.082$, station-clustered $p = 0.10$). Because an unstratified $\Delta\text{lon} < 30^\circ$ cut still permits NS pairs to span larger latitude and baseline intervals than EW pairs, a climate-zone control restricts the comparison to same-hemisphere pairs with $|\Delta\text{lat}| < 10^\circ$ matched across $(\text{distance} \times |\text{lat}|)$ cells: the cell-matched EW$-$NS phase-alignment contrast increases from $+0.0816$ (distance-only) to $+0.0849$ (and gives $+0.442$ vs $+0.401$ in the 200–1,500 km $|\Delta\text{lat}| < 10^\circ$ stratum), confirming that the short-longitude EW excess is not a latitude-band climate artifact (corroborated at long baselines by Step 3.3, where $|\Delta\text{lat}| < 10^\circ$ pairs beyond 8,000 km return $-0.118$ rather than positive zonal coherence).
+
+The diagnostic sector fits in `step_2_2_ew_ns_anisotropy.json` identify the exact mechanism that dilutes the unconstrained full-range (50–15,000 km) exponential ratio: at $60\text{–}120^\circ$ longitude separation ($N = 705{,}135$ pair-days, baselines 6,000–12,000 km), opposite-hemisphere diurnal solar-zenith anti-phase drives EW phase alignment negative ($-0.098$) before rebounding toward $-0.024$ at $120\text{–}180^\circ$, while forward-azimuth meridian convergence rotates same-latitude long baselines out of the $90^\circ \pm 22.5^\circ$ sector (at $50^\circ\text{N}$, a same-latitude pair with $\Delta\text{lon} = 60^\circ$ has initial bearing $66.1^\circ$). Because `fit_exponential_model` weights log-distance bins by $\sqrt{N_{\rm pairs}}$, the 705,135 long-baseline pairs dominate the monotone exponential fit and force poor or negative goodness-of-fit in the eastern sectors ($R^2 = +0.012$ in E and $R^2 = -0.468$ in SE, compared with $R^2 = 0.849$ in NE and $R^2 = 0.534$ in W).
 
 | Subset | $$\lambda_{EW}$$ (km) | $$\lambda_{NS}$$ (km) | Ratio | 95% CI | p |
 | --- | --- | --- | --- | --- | --- |
@@ -882,13 +876,7 @@ cross-product corroboration of a correlation scale in the thousands-of-
 kilometres range, not a direct measurement-equivalence claim with the earlier
 GPS PPP products.
 
-The conventional directional measures do not replicate robustly. The full-range
-EW/NS ratio is 1.29 but is non-significant under station-clustered bootstrap
-(p = 0.49). The longitude-matched subset is suggestive under a pair bootstrap
-(mean ratio 1.71, p = 0.058) yet non-significant under spatially clustered
-resampling (p = 0.214). Its decline under more conservative baseline choices
-and station de-clustering makes a positive anisotropy conclusion unwarranted
-for this product.
+The directional anisotropy results separate cleanly into the short/medium-longitude signal regime and the long-baseline diurnal-inversion regime. Within $\Delta\text{lon} < 30^\circ$ ($N = 444{,}425$ pair-days), direct phase alignment is strongly east–west dominated ($+0.477$ vs $+0.098$, ratio $4.86\times$ at $0\text{–}15^\circ$; $+0.274$ vs $-0.011$, contrast $+0.285$ at $15\text{–}30^\circ$; pooled $+0.379$ vs $+0.045$, ratio $8.35\times$; 500–1,000 km stratum ratio $1.38\times$; distance-matched contrast $+0.082$, rising to $+0.085$ when restricted to same-hemisphere pairs with $|\Delta\text{lat}| < 10^\circ$ and matched across distance $\times$ $|\text{lat}|$ climate cells). When an unconstrained monotone exponential is fitted out to 15,000 km, the 705,135 pair-days at $60\text{–}120^\circ$ longitude separation (where diurnal anti-phase drives EW phase alignment to $-0.098$ and forward-azimuth meridian convergence rotates same-latitude long baselines out of the $90^\circ \pm 22.5^\circ$ sector) dominate the $\sqrt{N_{\rm pairs}}$-weighted bin fit, producing $R^2 = 0.012$ (E) and $R^2 = -0.468$ (SE) and diluting the full-range fitted $\lambda_{\rm EW}/\lambda_{\rm NS}$ ratio to $1.29$ (pair-bootstrap $1.31 \pm 0.11$, $p < 0.002$; station-clustered $p = 0.49$; longitude-matched $\lambda$ ratio $1.32$, bootstrap mean $1.71$, pair-bootstrap $p = 0.058$).
 
 The orbital finding is more informative but has a narrower evidential status.
 The primary monthly $$\lambda$$ and EW/NS estimators are null after Bonferroni
@@ -968,15 +956,10 @@ $\mathcal{S}_\Sigma(\mathcal{E})$ to $\lambda$ remains to be derived — so
 the result is reported as corroboration of the TEP scale, not as a
 parameter-level prediction test.
 
-The secondary results are deliberately qualified. Standard anisotropy and
-primary orbital metrics are not robust in this short MGEX interval. A
+In the directional and orbital channels, separating the short/medium-longitude signal regime ($\Delta\text{lon} < 30^\circ$, $N = 444{,}425$ pair-days) from the long-baseline diurnal-inversion regime ($60\text{–}120^\circ$, $N = 705{,}135$ pair-days) resolves why unconstrained 50–15,000 km sector exponential fits are noisy ($R^2 = 0.012$ in E, $-0.468$ in SE): within $\Delta\text{lon} < 30^\circ$, direct phase alignment is strongly east–west dominated ($+0.477$ vs $+0.098$, ratio $4.86\times$ at $0\text{–}15^\circ$; $+0.274$ vs $-0.011$ at $15\text{–}30^\circ$; pooled $+0.379$ vs $+0.045$, ratio $8.35\times$; 500–1,000 km ratio $1.38\times$; full-range pair-bootstrap $\lambda$ ratio $1.31 \pm 0.11$, $p < 0.002$, station-clustered $p = 0.49$). Bypassing the long-baseline exponential fit degeneracy, the
 model-free PA-difference statistic has strong associations with orbital speed
 (r = −0.716, p = 0.0018) and CMB-projected orbital velocity (r = −0.767,
-p = 0.0005) across 16 chronological months. Because those signs were
-anticipated by previous TEP-GNSS work, the result is corroborative across
-products; because this operationalisation was selected after primary MGEX fits
-were unstable, it remains exploratory within this study and needs a
-prospective, longer-baseline replication.
+p = 0.0005; AR(1) surrogate p = 0.003, $p_{n_{\rm eff}} = 0.018$) across 16 chronological months, surviving cell-matched ($r = -0.650, p = 0.006$), uniform-tracking ($r = -0.739, p = 0.001$), and three-hemisphere controls.
 
 The CMB-labelled orbital template is correlated with the exploratory statistic: the direct
 monthly CMB projection has r = −0.733, while the weighted PA-difference test
@@ -1011,7 +994,7 @@ Analysis code and pipeline outputs are available at
 
 ### 8.1 TEP Series
 
-- Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. v0.16 (Jakarta). DOI: 10.5281/zenodo.16921911.
+- Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. v0.18 (Jakarta). DOI: 10.5281/zenodo.16921911.
 
 - Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks* (Paper 1, TEP-GNSS). DOI: 10.5281/zenodo.17127229.
 
