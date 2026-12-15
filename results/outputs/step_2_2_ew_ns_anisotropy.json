@@ -1,529 +1,726 @@
 {
   "combined": {
-    "ew_lambda_km": 1809.853588208085,
-    "ns_lambda_km": 1401.7550287844301,
-    "ew_ns_ratio": 1.2911340077570819,
-    "ew_ns_ratio_err": 0.6055416675838066,
-    "p_value": 0.494,
+    "geometry_version": "midpoint_chord_axial_v1",
+    "pair_table_sha256": "c5b4ef377b1cac4c2973f318a4f3fb0169325300f8f0f4bce91041992028c135",
+    "station_coordinates_sha256": "6f319df604a914321f4a3fa79363ca98c7514599eabaa9e4447395e84ee3fd38",
+    "ew_lambda_km": 1569.9239844366753,
+    "ns_lambda_km": 1495.5693773678615,
+    "ew_ns_ratio": 1.0497165883402044,
+    "ew_ns_ratio_err": 0.4749578410541367,
+    "p_value": 0.628,
     "sector_lambdas": {
-      "N": 1521.436282507327,
-      "NE": 1340.2748057159513,
-      "E": 2014.1921714782172,
-      "SE": 1591.2777300540004,
-      "S": 1282.0737750615333,
-      "SW": 1549.4090080036372,
-      "W": 1605.515004937953,
-      "NW": 1284.084745469779
+      "NS": 1495.5693773678615,
+      "NE_SW": 1486.1092719231658,
+      "EW": 1569.9239844366753,
+      "NW_SE": 1673.7998844819347
     },
     "sector_fits": {
-      "N": {
-        "amplitude": 0.9505985828737905,
-        "correlation_length_km": 1521.436282507327,
-        "correlation_length_err_km": 216.40912614512018,
-        "offset": -0.02557138793925756,
-        "r_squared": 0.3880576736828154,
+      "NS": {
+        "amplitude": 0.9125503197195357,
+        "correlation_length_km": 1495.5693773678615,
+        "correlation_length_err_km": 197.4761735267302,
+        "offset": -0.015829971673353045,
+        "r_squared": 0.39075562680825204,
         "success": true
       },
-      "NE": {
-        "amplitude": 1.1317961565044359,
-        "correlation_length_km": 1340.2748057159513,
-        "correlation_length_err_km": 167.27500672178476,
-        "offset": -0.0958982526242356,
-        "r_squared": 0.8489376538551825,
+      "NE_SW": {
+        "amplitude": 0.9784698587524464,
+        "correlation_length_km": 1486.1092719231658,
+        "correlation_length_err_km": 182.1850932786558,
+        "offset": -0.059529110156911855,
+        "r_squared": 0.5993702781876333,
         "success": true
       },
-      "E": {
-        "amplitude": 1.1639016146322076,
-        "correlation_length_km": 2014.1921714782172,
-        "correlation_length_err_km": 211.14110434966446,
-        "offset": -0.10191795075461355,
-        "r_squared": 0.01195804645517351,
+      "EW": {
+        "amplitude": 1.2029968686230028,
+        "correlation_length_km": 1569.9239844366753,
+        "correlation_length_err_km": 105.86668575793756,
+        "offset": -0.11845561520193483,
+        "r_squared": 0.11200697159255824,
         "success": true
       },
-      "SE": {
-        "amplitude": 1.0900559067968452,
-        "correlation_length_km": 1591.2777300540004,
-        "correlation_length_err_km": 169.55051828364464,
-        "offset": -0.002591404194699272,
-        "r_squared": -0.46840329861962515,
-        "success": true
-      },
-      "S": {
-        "amplitude": 0.9615197475594615,
-        "correlation_length_km": 1282.0737750615333,
-        "correlation_length_err_km": 287.6562101336689,
-        "offset": -0.02325920388467507,
-        "r_squared": 0.47597079333480485,
-        "success": true
-      },
-      "SW": {
-        "amplitude": 1.1000023980779248,
-        "correlation_length_km": 1549.4090080036372,
-        "correlation_length_err_km": 228.35765863883054,
-        "offset": -0.07511183658550587,
-        "r_squared": 0.4213098421524273,
-        "success": true
-      },
-      "W": {
-        "amplitude": 1.1572662638277973,
-        "correlation_length_km": 1605.515004937953,
-        "correlation_length_err_km": 161.0931757767194,
-        "offset": -0.12374967717309915,
-        "r_squared": 0.5340007415606441,
-        "success": true
-      },
-      "NW": {
-        "amplitude": 1.1674766030245936,
-        "correlation_length_km": 1284.084745469779,
-        "correlation_length_err_km": 107.9855007815524,
-        "offset": -0.03172471693003703,
-        "r_squared": 0.3939482356273618,
+      "NW_SE": {
+        "amplitude": 1.1467258645247054,
+        "correlation_length_km": 1673.7998844819347,
+        "correlation_length_err_km": 118.24624523441656,
+        "offset": -0.05043394511095553,
+        "r_squared": 0.3252291809939799,
         "success": true
       }
     },
     "distance_stratified": {
       "short": {
         "method": "mean_phase_alignment",
-        "ew_mean": 0.32001859597308324,
-        "ns_mean": 0.44019977798069376,
-        "ratio": 0.7269849099903876,
-        "n_ew": 1690,
-        "n_ns": 2610
+        "ew_mean": 0.3509256707790191,
+        "ns_mean": 0.4758478717194354,
+        "ratio": 0.7374744989632492,
+        "n_ew": 1562,
+        "n_ns": 2556
       },
       "medium": {
         "method": "mean_phase_alignment",
-        "ew_mean": 0.560243898884584,
-        "ns_mean": 0.4046396107528984,
-        "ratio": 1.3845503109351018,
-        "n_ew": 6964,
-        "n_ns": 10170
+        "ew_mean": 0.6354011909249312,
+        "ns_mean": 0.41433216297072495,
+        "ratio": 1.5335550741925532,
+        "n_ew": 5952,
+        "n_ns": 10037
       },
       "long": {
         "method": "lambda_fit",
-        "ew_lambda_km": 2186.7742340089276,
-        "ns_lambda_km": 2666.384351148192,
-        "ratio": 0.8201271632378371,
-        "n_sectors": 8,
+        "ew_lambda_km": 2174.9241266957843,
+        "ns_lambda_km": 2753.9451850273704,
+        "ratio": 0.7897485173344757,
+        "n_sectors": 4,
         "sector_lambdas": {
-          "N": 1774.8933699682925,
-          "NE": 1552.5685218629123,
-          "E": 2423.2912975086974,
-          "SE": 2546.679020303779,
-          "S": 3557.875332328091,
-          "SW": 1059.488191120329,
-          "W": 1950.257170509158,
-          "NW": 1111.3872788446774
+          "NS": 2753.9451850273704,
+          "NE_SW": 1496.7369454306404,
+          "EW": 2174.9241266957843,
+          "NW_SE": 1969.1738214991915
         }
       }
     },
     "lon_diff_filtered": {
-      "n_pairs": 444425,
-      "ew_lambda_km": 1752.9138610399848,
-      "ns_lambda_km": 1327.0011600763612,
-      "ratio": 1.3209588007738553,
-      "n_sectors": 8,
+      "n_pairs": 443222,
+      "ew_lambda_km": 2415.657705850015,
+      "ns_lambda_km": 1879.4735169504238,
+      "ratio": 1.2852842479896112,
+      "n_sectors": 4,
       "sector_lambdas": {
-        "N": 1643.1570693125714,
-        "NE": 1009.0926487057513,
-        "E": 2559.7347191979043,
-        "SE": 831.4318818514109,
-        "S": 1010.845250840151,
-        "SW": 1621.1446737586064,
-        "W": 946.0930028820653,
-        "NW": 1172.2882837950513
+        "NS": 1376.1579963869858,
+        "NE_SW": 1238.8888841683731,
+        "EW": 954.3758897264377,
+        "NW_SE": 1118.9971952714013
       },
       "bootstrap": {
-        "ratio_mean": 1.7109413055208142,
-        "ratio_std": 0.5195080553897129,
-        "ci_low": 0.9137100384348954,
-        "ci_high": 2.653924591876405,
-        "p_value": 0.058,
+        "method": "station_clustered_joint_shared_asymptote",
+        "min_distance_km": 500.0,
+        "n_bins_grid": 40,
+        "ratio_mean": 1.4844963268907618,
+        "ratio_median": 1.3014965289443734,
+        "ratio_std": 0.7175841290030371,
+        "ci_low": 0.7709745067483985,
+        "ci_high": 3.2451246595451075,
+        "p_value": 0.198,
+        "r2_joint_median": 0.42261939661958536,
+        "r2_ew_median": 0.13772777987826584,
+        "r2_ns_median": 0.4894934260012062,
         "n_boot_valid": 500
       },
       "bootstrap_station_clustered": {
-        "method": "station_clustered",
-        "ratio_mean": 3.56588887800448,
-        "ratio_std": 3.361919001847543,
-        "ci_low": 0.1668696158351894,
-        "ci_high": 13.275237463637865,
-        "p_value": 0.214,
+        "method": "station_clustered_joint_shared_asymptote",
+        "min_distance_km": 500.0,
+        "n_bins_grid": 40,
+        "ratio_mean": 1.4844963268907618,
+        "ratio_median": 1.3014965289443734,
+        "ratio_std": 0.7175841290030371,
+        "ci_low": 0.7709745067483985,
+        "ci_high": 3.2451246595451075,
+        "p_value": 0.198,
+        "r2_joint_median": 0.42261939661958536,
+        "r2_ew_median": 0.13772777987826584,
+        "r2_ns_median": 0.4894934260012062,
         "n_boot_valid": 500
       },
+      "unconstrained_separate_fit": {
+        "ew_lambda_km": 954.3758897264377,
+        "ns_lambda_km": 1376.1579963869858,
+        "ratio": 0.693507498580897,
+        "sector_lambdas": {
+          "NS": 1376.1579963869858,
+          "NE_SW": 1238.8888841683731,
+          "EW": 954.3758897264377,
+          "NW_SE": 1118.9971952714013
+        },
+        "bootstrap": {
+          "ratio_mean": 0.7820887374660724,
+          "ratio_std": 0.1388724656594899,
+          "ci_low": 0.5626803284197782,
+          "ci_high": 1.0913916435493791,
+          "p_value": 0.922,
+          "n_boot_valid": 500
+        },
+        "bootstrap_station_clustered": {
+          "method": "station_clustered",
+          "ratio_mean": 2.933179015161095,
+          "ratio_std": 4.1902082323418695,
+          "ci_low": 0.10238394050652003,
+          "ci_high": 13.63459122817272,
+          "p_value": 0.526,
+          "n_boot_valid": 500
+        },
+        "note": "Unconstrained separate 3-parameter fits inside \u0394lon < 30\u00b0 suffer from truncated EW range (<=3,485 km vs 13,000 km NS), absorbing the EW plateau into a spurious C0_EW \u2248 +0.155 and weighting an n=11 saturated bin at 124 km 40x higher than 3,871-pair bins."
+      },
+      "joint_shared_asymptote_fit": {
+        "ew_lambda_km": 2415.657705850015,
+        "ew_lambda_err_km": 526.020398321362,
+        "ns_lambda_km": 1879.4735169504238,
+        "ns_lambda_err_km": 317.38439219742156,
+        "ratio": 1.2852842479896112,
+        "amplitude": 0.7131602512864352,
+        "offset": -0.02701197656371697,
+        "r2_joint": 0.7014041083086231,
+        "r2_ew": 0.435867114031818,
+        "r2_ns": 0.7418812967438475,
+        "n_bins_ew": 23,
+        "n_bins_ns": 39,
+        "min_distance_km": 500.0,
+        "max_distance_ns_km": 13000.0,
+        "n_bins_grid": 40,
+        "weight_mode": "sqrtN",
+        "bootstrap_station_clustered": {
+          "method": "station_clustered_joint_shared_asymptote",
+          "min_distance_km": 500.0,
+          "n_bins_grid": 40,
+          "ratio_mean": 1.4844963268907618,
+          "ratio_median": 1.3014965289443734,
+          "ratio_std": 0.7175841290030371,
+          "ci_low": 0.7709745067483985,
+          "ci_high": 3.2451246595451075,
+          "p_value": 0.198,
+          "r2_joint_median": 0.42261939661958536,
+          "r2_ew_median": 0.13772777987826584,
+          "r2_ns_median": 0.4894934260012062,
+          "n_boot_valid": 500
+        },
+        "sensitivity_grid": {
+          "matched_50_3500km_sqrtN": {
+            "ew_lambda_km": 3449.418705054495,
+            "ew_lambda_err_km": 3050.364219591015,
+            "ns_lambda_km": 2602.095796007212,
+            "ns_lambda_err_km": 2429.177342059807,
+            "ratio": 1.3256309434677458,
+            "amplitude": 0.7486913518687711,
+            "offset": -0.13372092174167896,
+            "r2_joint": 0.2044536046811558,
+            "r2_ew": 0.10118484243171033,
+            "r2_ns": 0.2971695255211241,
+            "n_bins_ew": 22,
+            "n_bins_ns": 25,
+            "min_distance_km": 50.0,
+            "max_distance_ns_km": 3500.0,
+            "n_bins_grid": 40,
+            "weight_mode": "sqrtN"
+          },
+          "matched_200_3500km_sqrtN": {
+            "ew_lambda_km": 2322.9712968240474,
+            "ew_lambda_err_km": 1455.83082044178,
+            "ns_lambda_km": 1726.1655208661882,
+            "ns_lambda_err_km": 1153.7795738074574,
+            "ratio": 1.3457407581970369,
+            "amplitude": 0.6952253991746533,
+            "offset": -0.014215495303364826,
+            "r2_joint": 0.18382969563560791,
+            "r2_ew": -0.003887530492021618,
+            "r2_ns": 0.36118322170901196,
+            "n_bins_ew": 29,
+            "n_bins_ns": 32,
+            "min_distance_km": 200.0,
+            "max_distance_ns_km": 3500.0,
+            "n_bins_grid": 40,
+            "weight_mode": "sqrtN"
+          },
+          "matched_500_3500km_sqrtN": {
+            "ew_lambda_km": 1190.9954412728132,
+            "ew_lambda_err_km": 457.8564073245426,
+            "ns_lambda_km": 871.3246437486979,
+            "ns_lambda_err_km": 340.79786484511783,
+            "ratio": 1.3668790958887567,
+            "amplitude": 0.8655310470777435,
+            "offset": 0.10018223715856994,
+            "r2_joint": 0.3959174286324155,
+            "r2_ew": 0.29524331881679977,
+            "r2_ns": 0.4691283042323079,
+            "n_bins_ew": 36,
+            "n_bins_ns": 38,
+            "min_distance_km": 500.0,
+            "max_distance_ns_km": 3500.0,
+            "n_bins_grid": 40,
+            "weight_mode": "sqrtN"
+          },
+          "anchored_50_13000km_sqrtN": {
+            "ew_lambda_km": 2824.2898211848105,
+            "ew_lambda_err_km": 651.5233313960886,
+            "ns_lambda_km": 2136.195086532494,
+            "ns_lambda_err_km": 370.18972908944335,
+            "ratio": 1.3221123103364323,
+            "amplitude": 0.6505053040095328,
+            "offset": -0.03448307427982053,
+            "r2_joint": 0.4598342680665115,
+            "r2_ew": 0.12198565608192302,
+            "r2_ns": 0.6173064604327669,
+            "n_bins_ew": 19,
+            "n_bins_ns": 30,
+            "min_distance_km": 50.0,
+            "max_distance_ns_km": 13000.0,
+            "n_bins_grid": 40,
+            "weight_mode": "sqrtN"
+          },
+          "anchored_200_13000km_sqrtN": {
+            "ew_lambda_km": 2708.399987258886,
+            "ew_lambda_err_km": 686.3368184523779,
+            "ns_lambda_km": 2080.191190239392,
+            "ns_lambda_err_km": 395.36035653566313,
+            "ratio": 1.3019957011486039,
+            "amplitude": 0.663381852323002,
+            "offset": -0.03295530036752796,
+            "r2_joint": 0.4618755174129201,
+            "r2_ew": 0.027481483127972828,
+            "r2_ns": 0.6558845750955,
+            "n_bins_ew": 22,
+            "n_bins_ns": 36,
+            "min_distance_km": 200.0,
+            "max_distance_ns_km": 13000.0,
+            "n_bins_grid": 40,
+            "weight_mode": "sqrtN"
+          },
+          "anchored_500_13000km_sqrtN": {
+            "ew_lambda_km": 2415.657705850015,
+            "ew_lambda_err_km": 526.020398321362,
+            "ns_lambda_km": 1879.4735169504238,
+            "ns_lambda_err_km": 317.38439219742156,
+            "ratio": 1.2852842479896112,
+            "amplitude": 0.7131602512864352,
+            "offset": -0.02701197656371697,
+            "r2_joint": 0.7014041083086231,
+            "r2_ew": 0.435867114031818,
+            "r2_ns": 0.7418812967438475,
+            "n_bins_ew": 23,
+            "n_bins_ns": 39,
+            "min_distance_km": 500.0,
+            "max_distance_ns_km": 13000.0,
+            "n_bins_grid": 40,
+            "weight_mode": "sqrtN"
+          },
+          "anchored_50_13000km_sem": {
+            "ew_lambda_km": 1822.546014276734,
+            "ew_lambda_err_km": 312.171394146179,
+            "ns_lambda_km": 1454.2208245622664,
+            "ns_lambda_err_km": 224.13879913622625,
+            "ratio": 1.253280095769043,
+            "amplitude": 0.8977973651636392,
+            "offset": -0.013708925102395101,
+            "r2_joint": 0.23932344717246612,
+            "r2_ew": -0.1950373825206384,
+            "r2_ns": 0.4355964208340042,
+            "n_bins_ew": 19,
+            "n_bins_ns": 30,
+            "min_distance_km": 50.0,
+            "max_distance_ns_km": 13000.0,
+            "n_bins_grid": 40,
+            "weight_mode": "sem"
+          },
+          "anchored_200_13000km_sem": {
+            "ew_lambda_km": 1821.3075650371704,
+            "ew_lambda_err_km": 323.1083964579586,
+            "ns_lambda_km": 1502.4650742628933,
+            "ns_lambda_err_km": 240.56154341761933,
+            "ratio": 1.2122129134553765,
+            "amplitude": 0.9017455665361578,
+            "offset": -0.016198383528188507,
+            "r2_joint": 0.27903974610825943,
+            "r2_ew": -0.3114160107212356,
+            "r2_ns": 0.5441594936960625,
+            "n_bins_ew": 22,
+            "n_bins_ns": 36,
+            "min_distance_km": 200.0,
+            "max_distance_ns_km": 13000.0,
+            "n_bins_grid": 40,
+            "weight_mode": "sem"
+          }
+        }
+      },
+      "ratio_method": "joint_shared_A_C0_sqrtN_min50",
       "direct_pa_contrast": {
         "method": "distance_matched_mean_phase_alignment_contrast",
         "window": "lon_diff < 30 deg",
-        "contrast_ew_minus_ns": 0.08160482803230129,
-        "bootstrap_mean": 0.07720784745395277,
-        "bootstrap_std": 0.06333609022469977,
-        "ci_low": -0.044408886801832845,
-        "ci_high": 0.20433428023429817,
-        "p_value": 0.1,
+        "contrast_ew_minus_ns": 0.08343473118785143,
+        "bootstrap_mean": 0.0910183284604593,
+        "bootstrap_std": 0.07751077968485989,
+        "ci_low": -0.05147687754625089,
+        "ci_high": 0.24622758710980686,
+        "p_value": 0.132,
         "n_boot_valid": 500,
-        "n_pairs_ew": 43825,
-        "n_pairs_ns": 229306
+        "n_pairs_ew": 39514,
+        "n_pairs_ns": 247826
       },
       "climate_band_matched_pa_contrast": {
         "window": "lon_diff < 30 deg, |dlat| < 10 deg, same_hemisphere",
-        "cell_matched_contrast_ew_minus_ns": 0.08490488294964942,
-        "stratum_200_1500km_ew_pa": 0.4418484699596847,
-        "stratum_200_1500km_ns_pa": 0.4012832110762535,
-        "stratum_200_1500km_contrast": 0.04056525888343118,
-        "stratum_200_1500km_n_ew": 16963,
-        "stratum_200_1500km_n_ns": 14899,
-        "note": "Controls for the latitude-band / climate-zone confound by restricting to same-hemisphere pairs with |dlat| < 10 deg and matching across (distance x |lat|) cells; the EW-NS contrast increases from +0.0816 (distance-only) to +0.0849."
+        "latitude_convention": "wgs84_geodetic_ecef_to_lla",
+        "n_active_cells": 13,
+        "cell_matched_contrast_ew_minus_ns": 0.08300342404281197,
+        "bootstrap_station_clustered": {
+          "method": "station_clustered",
+          "bootstrap_mean": 0.06335636439062538,
+          "bootstrap_std": 0.14093097908017876,
+          "ci_low": -0.2213042541851225,
+          "ci_high": 0.32036301452635946,
+          "p_value": 0.306,
+          "n_boot_valid": 500
+        },
+        "stratum_200_1500km_ew_pa": 0.43039394471822245,
+        "stratum_200_1500km_ns_pa": 0.4189371634677601,
+        "stratum_200_1500km_contrast": 0.011456781250462345,
+        "stratum_200_1500km_n_ew": 16208,
+        "stratum_200_1500km_n_ns": 14572,
+        "note": "Controls for latitude-band / climate-zone confounding via same-hemisphere |dlat| < 10 deg pairs matched across (distance x |geodetic lat|) cells: EW-NS contrast shifts from +0.0834 (distance-only) to +0.0830."
+      },
+      "continuous_q_sensitivity": {
+        "window": "lon_diff < 30 deg",
+        "definition": "q = (e^2 - n^2)/(e^2 + n^2) in midpoint tangent frame (+1 EW, -1 NS)",
+        "n_pairs": 443222,
+        "raw_ols": {
+          "slope_per_unit_q": 0.1559644975965469,
+          "implied_ew_minus_ns_2slope": 0.3119289951930938,
+          "bootstrap_mean": 0.15411274913798156,
+          "bootstrap_std": 0.035060325202774176,
+          "ci_low": 0.09020481974431935,
+          "ci_high": 0.22281761097413225,
+          "p_value": 0.0,
+          "n_boot_valid": 500
+        },
+        "distance_demeaned_ols": {
+          "slope_per_unit_q": 0.04334108269712212,
+          "implied_ew_minus_ns_2slope": 0.08668216539424424,
+          "bootstrap_mean": 0.039778225825638315,
+          "bootstrap_std": 0.037576723935866425,
+          "ci_low": -0.029704547923278927,
+          "ci_high": 0.11417191814057265,
+          "p_value": 0.146,
+          "n_boot_valid": 500
+        }
+      },
+      "distance_resolved_short_lon_comparison": {
+        "50-200km": {
+          "midpoint_contrast": 0.3407235732775644,
+          "midpoint_n_ew": 60,
+          "midpoint_n_ns": 423,
+          "legacy_forward_contrast": 0.38327911630423006,
+          "legacy_forward_n_ew": 67,
+          "legacy_forward_n_ns": 423,
+          "delta_mid_minus_fwd": -0.04255554302666564
+        },
+        "200-500km": {
+          "midpoint_contrast": -0.18097818845671554,
+          "midpoint_n_ew": 1502,
+          "midpoint_n_ns": 2133,
+          "legacy_forward_contrast": -0.23678900666841812,
+          "legacy_forward_n_ew": 1648,
+          "legacy_forward_n_ns": 2145,
+          "delta_mid_minus_fwd": 0.055810818211702584
+        },
+        "500-1000km": {
+          "midpoint_contrast": 0.22106902795420624,
+          "midpoint_n_ew": 5952,
+          "midpoint_n_ns": 10037,
+          "legacy_forward_contrast": 0.14670725269413648,
+          "legacy_forward_n_ew": 6963,
+          "legacy_forward_n_ns": 10006,
+          "delta_mid_minus_fwd": 0.07436177526006976
+        },
+        "1000-1500km": {
+          "midpoint_contrast": -0.019277577069979346,
+          "midpoint_n_ew": 8782,
+          "midpoint_n_ns": 7625,
+          "legacy_forward_contrast": 0.03594086324286916,
+          "legacy_forward_n_ew": 8783,
+          "legacy_forward_n_ns": 7201,
+          "delta_mid_minus_fwd": -0.055218440312848505
+        },
+        "1500-2500km": {
+          "midpoint_contrast": 0.06786865139938916,
+          "midpoint_n_ew": 16913,
+          "midpoint_n_ns": 22775,
+          "legacy_forward_contrast": 0.061458389663380186,
+          "legacy_forward_n_ew": 19480,
+          "legacy_forward_n_ns": 24037,
+          "delta_mid_minus_fwd": 0.006410261736008976
+        },
+        "2500-13000km": {
+          "midpoint_contrast": 0.21460147649223915,
+          "midpoint_n_ew": 6305,
+          "midpoint_n_ns": 204833,
+          "legacy_forward_contrast": 0.15369863853466315,
+          "legacy_forward_n_ew": 7543,
+          "legacy_forward_n_ns": 184769,
+          "delta_mid_minus_fwd": 0.060902837957576006
+        }
+      },
+      "legacy_forward_bearing_comparison": {
+        "pooled_0_30deg_ew_mean": 0.32160696422481255,
+        "pooled_0_30deg_ns_mean": 0.07031947949396285,
+        "pooled_0_30deg_contrast": 0.2512874847308497,
+        "pooled_0_30deg_ratio": 4.573511728744004,
+        "distance_matched_contrast": 0.06403455681783259
       }
     },
     "longitude_stratified": {
       "0-15deg": {
         "method": "mean_phase_alignment",
-        "ew_mean": 0.4770307870667576,
-        "ns_mean": 0.09812809199793418,
-        "ratio": 4.861307066653249,
-        "n_pairs": 229624
+        "ew_mean": 0.48563807142798776,
+        "ns_mean": 0.10224520141366125,
+        "contrast_ew_minus_ns": 0.38339287001432654,
+        "ratio": 4.749739495971108,
+        "n_pairs": 227182,
+        "n_ew": 11203,
+        "n_ns": 169856
       },
       "15-30deg": {
         "method": "mean_phase_alignment",
-        "ew_mean": 0.2741695737702673,
-        "ns_mean": -0.01105844439463812,
-        "ratio": -24.79277952540985,
-        "n_pairs": 214801
+        "ew_mean": 0.2697372034723312,
+        "ns_mean": -0.022528893504577673,
+        "contrast_ew_minus_ns": 0.29226609697690886,
+        "ratio": -11.972945028015824,
+        "n_pairs": 216040,
+        "n_ew": 28311,
+        "n_ns": 77970
       },
       "30-60deg": {
         "method": "mean_phase_alignment",
-        "ew_mean": 0.011618993279934955,
-        "ns_mean": -0.025544659276131216,
-        "ratio": -0.45485019605611554,
-        "n_pairs": 385216
+        "ew_mean": 0.010829488654564094,
+        "ns_mean": -0.01049244812962508,
+        "contrast_ew_minus_ns": 0.02132193678418917,
+        "ratio": -1.0321222007271489,
+        "n_pairs": 384564,
+        "n_ew": 79722,
+        "n_ns": 62385
       },
       "60-120deg": {
         "method": "mean_phase_alignment",
-        "ew_mean": -0.09847394944155693,
-        "ns_mean": -0.0579464667797453,
-        "ratio": 1.699395233463616,
-        "n_pairs": 705135
+        "ew_mean": -0.12616161437768142,
+        "ns_mean": 0.012919247566827647,
+        "contrast_ew_minus_ns": -0.13908086194450905,
+        "ratio": -9.765399550173703,
+        "n_pairs": 699920,
+        "n_ew": 253887,
+        "n_ns": 22790
       },
       "120-180deg": {
         "method": "mean_phase_alignment",
-        "ew_mean": -0.024050512547453086,
-        "ns_mean": -0.027969947739266893,
-        "ratio": 0.8598697706427485,
-        "n_pairs": 292779
+        "ew_mean": -0.08452667956402708,
+        "ns_mean": -0.013994762292195059,
+        "contrast_ew_minus_ns": -0.07053191727183203,
+        "ratio": 6.03987962061835,
+        "n_pairs": 289807,
+        "n_ew": 96319,
+        "n_ns": 49944
       },
       "pooled_0-30deg": {
         "method": "mean_phase_alignment",
-        "ew_mean": 0.3790454215931521,
-        "ns_mean": 0.0453890987619234,
-        "contrast_ew_minus_ns": 0.3336563228312287,
-        "ratio": 8.351023309922057,
-        "n_pairs": 444425
+        "ew_mean": 0.330949366850051,
+        "ns_mean": 0.06298928726109014,
+        "contrast_ew_minus_ns": 0.26796007958896084,
+        "ratio": 5.254057971449467,
+        "n_pairs": 443222,
+        "n_ew": 39514,
+        "n_ns": 247826
       }
     },
     "azimuthal_profile": [
       {
+        "axis_deg": 0,
         "azimuth_deg": 0,
-        "lambda_km": 1521.436282507327,
-        "lambda_err_km": 216.40912614512018,
-        "r_squared": 0.3880576736828154,
-        "n_pairs": 267701
+        "lambda_km": 1495.5693773678615,
+        "lambda_err_km": 197.4761735267302,
+        "r_squared": 0.39075562680825204,
+        "n_pairs": 382945
       },
       {
+        "axis_deg": 15,
         "azimuth_deg": 15,
-        "lambda_km": 1514.9021111821648,
-        "lambda_err_km": 184.62086656321372,
-        "r_squared": 0.7058519375221254,
-        "n_pairs": 292175
+        "lambda_km": 1785.3213810916322,
+        "lambda_err_km": 270.2901387240188,
+        "r_squared": 0.62800418170932,
+        "n_pairs": 400411
       },
       {
+        "axis_deg": 30,
         "azimuth_deg": 30,
-        "lambda_km": 1342.4033946784527,
-        "lambda_err_km": 158.22978117400845,
-        "r_squared": 0.7785990079260445,
-        "n_pairs": 336835
+        "lambda_km": 1567.832917456555,
+        "lambda_err_km": 221.57100102622405,
+        "r_squared": 0.3621482484329779,
+        "n_pairs": 419657
       },
       {
+        "axis_deg": 45,
         "azimuth_deg": 45,
-        "lambda_km": 1340.2748057159513,
-        "lambda_err_km": 167.27500672178476,
-        "r_squared": 0.8489376538551825,
-        "n_pairs": 318964
+        "lambda_km": 1486.1092719231658,
+        "lambda_err_km": 182.1850932786558,
+        "r_squared": 0.5993702781876333,
+        "n_pairs": 456767
       },
       {
+        "axis_deg": 60,
         "azimuth_deg": 60,
-        "lambda_km": 1305.5850918267574,
-        "lambda_err_km": 105.54553139349002,
-        "r_squared": 0.6054372544940778,
-        "n_pairs": 259293
+        "lambda_km": 1180.3273649601547,
+        "lambda_err_km": 90.85528568606156,
+        "r_squared": 0.6985399378417285,
+        "n_pairs": 441428
       },
       {
+        "axis_deg": 75,
         "azimuth_deg": 75,
-        "lambda_km": 1563.2519984007151,
-        "lambda_err_km": 171.048960236575,
-        "r_squared": 0.4610405836600495,
-        "n_pairs": 203729
+        "lambda_km": 1310.2496383779799,
+        "lambda_err_km": 106.83074351874518,
+        "r_squared": 0.47804516631936644,
+        "n_pairs": 448757
       },
       {
+        "axis_deg": 90,
         "azimuth_deg": 90,
-        "lambda_km": 2014.1921714782172,
-        "lambda_err_km": 211.14110434966446,
-        "r_squared": 0.01195804645517351,
-        "n_pairs": 206264
+        "lambda_km": 1569.9239844366753,
+        "lambda_err_km": 105.86668575793756,
+        "r_squared": 0.11200697159255824,
+        "n_pairs": 469442
       },
       {
+        "axis_deg": 105,
         "azimuth_deg": 105,
-        "lambda_km": 2009.6727461155,
-        "lambda_err_km": 255.7294482297409,
-        "r_squared": -0.25398978758436375,
-        "n_pairs": 217553
+        "lambda_km": 1814.190626636997,
+        "lambda_err_km": 160.77624997864262,
+        "r_squared": 0.19290821199212982,
+        "n_pairs": 502655
       },
       {
+        "axis_deg": 120,
         "azimuth_deg": 120,
-        "lambda_km": 1819.396587082165,
-        "lambda_err_km": 195.4926006732136,
-        "r_squared": -0.0028077429996606895,
-        "n_pairs": 216254
+        "lambda_km": 1762.1285810039806,
+        "lambda_err_km": 132.42757161967208,
+        "r_squared": 0.23219594850102243,
+        "n_pairs": 509020
       },
       {
+        "axis_deg": 135,
         "azimuth_deg": 135,
-        "lambda_km": 1591.2777300540004,
-        "lambda_err_km": 169.55051828364464,
-        "r_squared": -0.46840329861962515,
-        "n_pairs": 199591
+        "lambda_km": 1673.7998844819347,
+        "lambda_err_km": 118.24624523441656,
+        "r_squared": 0.3252291809939799,
+        "n_pairs": 508359
       },
       {
+        "axis_deg": 150,
         "azimuth_deg": 150,
-        "lambda_km": 2110.256839662155,
-        "lambda_err_km": 411.59233575282354,
-        "r_squared": 0.40546356645942205,
-        "n_pairs": 177058
+        "lambda_km": 1395.996280918744,
+        "lambda_err_km": 155.05564914737195,
+        "r_squared": 0.030026659282871182,
+        "n_pairs": 473019
       },
       {
+        "axis_deg": 165,
         "azimuth_deg": 165,
-        "lambda_km": 2002.348501502754,
-        "lambda_err_km": 489.2870226555447,
-        "r_squared": 0.46889515245199287,
-        "n_pairs": 158561
-      },
-      {
-        "azimuth_deg": 180,
-        "lambda_km": 1282.0737750615333,
-        "lambda_err_km": 287.6562101336689,
-        "r_squared": 0.47597079333480485,
-        "n_pairs": 141436
-      },
-      {
-        "azimuth_deg": 195,
-        "lambda_km": 1417.5650906018375,
-        "lambda_err_km": 360.768248399326,
-        "r_squared": 0.7309460189452198,
-        "n_pairs": 143751
-      },
-      {
-        "azimuth_deg": 210,
-        "lambda_km": 1442.2864153668968,
-        "lambda_err_km": 255.53084213439192,
-        "r_squared": 0.37027510266821717,
-        "n_pairs": 157882
-      },
-      {
-        "azimuth_deg": 225,
-        "lambda_km": 1549.4090080036372,
-        "lambda_err_km": 228.35765863883054,
-        "r_squared": 0.4213098421524273,
-        "n_pairs": 193602
-      },
-      {
-        "azimuth_deg": 240,
-        "lambda_km": 2038.4195991682827,
-        "lambda_err_km": 314.84745535235123,
-        "r_squared": 0.4221342564258145,
-        "n_pairs": 217809
-      },
-      {
-        "azimuth_deg": 255,
-        "lambda_km": 1651.4614952440438,
-        "lambda_err_km": 185.001514321176,
-        "r_squared": 0.7855520331817252,
-        "n_pairs": 212428
-      },
-      {
-        "azimuth_deg": 270,
-        "lambda_km": 1605.515004937953,
-        "lambda_err_km": 161.0931757767194,
-        "r_squared": 0.5340007415606441,
-        "n_pairs": 181318
-      },
-      {
-        "azimuth_deg": 285,
-        "lambda_km": 1477.546660974209,
-        "lambda_err_km": 107.92946552002914,
-        "r_squared": 0.38439370133272754,
-        "n_pairs": 172054
-      },
-      {
-        "azimuth_deg": 300,
-        "lambda_km": 1262.8992597358324,
-        "lambda_err_km": 144.88507981907563,
-        "r_squared": 0.5700399814412287,
-        "n_pairs": 224232
-      },
-      {
-        "azimuth_deg": 315,
-        "lambda_km": 1284.084745469779,
-        "lambda_err_km": 107.9855007815524,
-        "r_squared": 0.3939482356273618,
-        "n_pairs": 318679
-      },
-      {
-        "azimuth_deg": 330,
-        "lambda_km": 1202.0051669819236,
-        "lambda_err_km": 106.84384368799857,
-        "r_squared": 0.030987473992941106,
-        "n_pairs": 347862
-      },
-      {
-        "azimuth_deg": 345,
-        "lambda_km": 1208.3793714995052,
-        "lambda_err_km": 110.79826083964772,
-        "r_squared": -0.2366319568478239,
-        "n_pairs": 317634
+        "lambda_km": 1229.8358012602564,
+        "lambda_err_km": 149.19152897143516,
+        "r_squared": 0.04803640133675835,
+        "n_pairs": 440079
       }
     ],
     "sensitivity_analysis": {
       "min_50km": {
         "min_distance_km": 50,
-        "ratio": 1.2911340077570819,
-        "ew_lambda_km": 1809.853588208085,
-        "ns_lambda_km": 1401.7550287844301,
+        "ratio": 1.0497165883402044,
+        "ew_lambda_km": 1569.9239844366753,
+        "ns_lambda_km": 1495.5693773678615,
         "sector_lambdas": {
-          "N": 1521.436282507327,
-          "NE": 1340.2748057159513,
-          "E": 2014.1921714782172,
-          "SE": 1591.2777300540004,
-          "S": 1282.0737750615333,
-          "SW": 1549.4090080036372,
-          "W": 1605.515004937953,
-          "NW": 1284.084745469779
+          "NS": 1495.5693773678615,
+          "NE_SW": 1486.1092719231658,
+          "EW": 1569.9239844366753,
+          "NW_SE": 1673.7998844819347
         }
       },
       "min_200km": {
         "min_distance_km": 200,
-        "ratio": 1.5164352896974018,
-        "ew_lambda_km": 2098.419242049741,
-        "ns_lambda_km": 1383.784231550343,
+        "ratio": 1.2008686671889093,
+        "ew_lambda_km": 1856.9584528294845,
+        "ns_lambda_km": 1546.345994001495,
         "sector_lambdas": {
-          "N": 1552.7373136307342,
-          "NE": 1318.344644531499,
-          "E": 2278.976313256184,
-          "SE": 1557.8072560437372,
-          "S": 1214.8311494699517,
-          "SW": 1533.8210944576656,
-          "W": 1917.8621708432988,
-          "NW": 1143.4383803538294
+          "NS": 1546.345994001495,
+          "NE_SW": 1408.4699299407273,
+          "EW": 1856.9584528294845,
+          "NW_SE": 1644.3278831312664
         }
       },
       "min_500km": {
         "min_distance_km": 500,
-        "ratio": 1.0840326194452194,
-        "ew_lambda_km": 1879.7647152380232,
-        "ns_lambda_km": 1734.0481102866067,
+        "ratio": 1.0185256348854812,
+        "ew_lambda_km": 1672.6042496934222,
+        "ns_lambda_km": 1642.1817894465491,
         "sector_lambdas": {
-          "N": 1239.0933414204105,
-          "NE": 1113.6389237507524,
-          "E": 1945.50322357541,
-          "SE": 3022.4202990261983,
-          "S": 2229.002879152803,
-          "SW": 1645.2426107734327,
-          "W": 1814.0262069006365,
-          "NW": 1259.7394390278996
+          "NS": 1642.1817894465491,
+          "NE_SW": 1528.3966191492964,
+          "EW": 1672.6042496934222,
+          "NW_SE": 2093.70006053564
         }
       },
       "min_1000km": {
         "min_distance_km": 1000,
-        "ratio": 0.8919788458358975,
-        "ew_lambda_km": 2211.1206476930197,
-        "ns_lambda_km": 2478.8935948597737,
+        "ratio": 0.7989185432827113,
+        "ew_lambda_km": 2119.40504093334,
+        "ns_lambda_km": 2652.842469051756,
         "sector_lambdas": {
-          "N": 1864.7190787486322,
-          "NE": 1457.5757302956724,
-          "E": 2541.939132671448,
-          "SE": 2528.3362544715833,
-          "S": 3093.068110970915,
-          "SW": 1078.075239426085,
-          "W": 1880.3021627145913,
-          "NW": 1105.1592406408604
+          "NS": 2652.842469051756,
+          "NE_SW": 1399.056791107646,
+          "EW": 2119.40504093334,
+          "NW_SE": 1973.7113064165278
         }
       },
       "min_2000km": {
         "min_distance_km": 2000,
-        "ratio": 0.9343482483304566,
-        "ew_lambda_km": 2495.623052964917,
-        "ns_lambda_km": 2670.977397800263,
+        "ratio": 0.7476312234921859,
+        "ew_lambda_km": 2121.533722454951,
+        "ns_lambda_km": 2837.6740507776894,
         "sector_lambdas": {
-          "N": 2000.000000000542,
-          "NE": 2009.6535193285258,
-          "E": 2991.2461059298334,
-          "SE": 2988.9554575459374,
-          "S": 3341.9547955999838,
-          "SW": 2043.210530457212,
-          "W": 2000.0000000000002,
-          "NW": 2000.0000000006746
+          "NS": 2837.6740507776894,
+          "NE_SW": 2000.000000000001,
+          "EW": 2121.533722454951,
+          "NW_SE": 2007.422699587806
         }
       }
     },
     "declustered_estimate": {
-      "ratio": 0.9845085416904422,
-      "ew_lambda_km": 2274.097144886776,
-      "ns_lambda_km": 2309.880563333718,
+      "ratio": 0.6668668975627137,
+      "ew_lambda_km": 1908.3342929326388,
+      "ns_lambda_km": 2861.641955699525,
       "sector_lambdas": {
-        "N": 1601.6208166221038,
-        "NE": 1681.6678911339745,
-        "E": 2487.1789625776255,
-        "SE": 2911.0913784934737,
-        "S": 3018.140310045332,
-        "SW": 1416.764774703364,
-        "W": 2061.015327195926,
-        "NW": 1489.32872084604
+        "NS": 2861.641955699525,
+        "NE_SW": 1827.684756170671,
+        "EW": 1908.3342929326388,
+        "NW_SE": 2774.661211476227
       },
       "method": "station_declustered"
     },
     "robust_estimate": {
-      "ratio": 1.0835877769821871,
-      "ew_lambda_km": 1877.7003565383766,
-      "ns_lambda_km": 1732.8548701128839,
+      "ratio": 1.0184996121109637,
+      "ew_lambda_km": 1670.169496103107,
+      "ns_lambda_km": 1639.83321764991,
       "sector_lambdas": {
-        "N": 1238.3945079266168,
-        "NE": 1109.1800870752168,
-        "E": 1941.2095792861394,
-        "SE": 3002.411610397634,
-        "S": 2227.315232299151,
-        "SW": 1634.088153648332,
-        "W": 1814.1911337906135,
-        "NW": 1255.282708684232
+        "NS": 1639.83321764991,
+        "NE_SW": 1526.0789781438548,
+        "EW": 1670.169496103107,
+        "NW_SE": 2085.7341855369236
       },
       "min_distance_km": 500,
       "min_bin_count": 50
     },
     "bootstrap_full_range": {
-      "ratio_mean": 1.30897972614769,
-      "ratio_std": 0.11473699253136753,
-      "ci_low": 1.1077293100410297,
-      "ci_high": 1.5420828295489601,
-      "p_value": 0.0,
+      "ratio_mean": 1.0942772522078414,
+      "ratio_std": 0.14013465603269015,
+      "ci_low": 0.8629367475695514,
+      "ci_high": 1.4121846487487917,
+      "p_value": 0.276,
       "n_boot_valid": 500
     },
     "bootstrap_full_range_clustered": {
       "method": "station_clustered",
-      "ratio_mean": 1.1019635298024963,
-      "ratio_std": 0.6055416675838066,
-      "ci_low": 0.1802937468434357,
-      "ci_high": 2.600673125514986,
-      "p_value": 0.494,
+      "ratio_mean": 0.9531357101611452,
+      "ratio_std": 0.4749578410541367,
+      "ci_low": 0.32053588243161846,
+      "ci_high": 2.0859473734577456,
+      "p_value": 0.628,
       "n_boot_valid": 500
     },
-    "n_pairs": 1827555,
-    "n_stations": 418,
+    "n_pairs": 1817513,
+    "n_stations": 303,
     "min_ratio_threshold": 1.05,
-    "effect_size_met": true,
+    "effect_size_met": false,
     "significance_met": false,
     "status": "success",
     "replicated": false

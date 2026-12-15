@@ -52,6 +52,7 @@ Output:
 """
 
 import gc
+import hashlib
 import json
 import math
 import sys
@@ -68,7 +69,20 @@ from scripts.utils.config import (
     OUTPUTS_DIR, LOGS_DIR,
     MIN_MONTHLY_RECORDS, MIN_DAYS_PER_MONTH,
 )
-from scripts.utils.geospatial import _sector_mask, _earth_orbital_velocity_equatorial
+from scripts.utils.geospatial import (
+    _axial_sector_mask,
+    _earth_orbital_velocity_equatorial,
+    ecef_to_lla,
+    GEOMETRY_VERSION,
+)
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 logger = TEPLogger("step_3_4", log_file_path=LOGS_DIR / "step_3_4_hemisphere_phase_test.log")
@@ -79,9 +93,9 @@ N_PERM = 20000
 
 
 def ecef_to_lat_deg(xyz):
-    x, y, z = xyz
-    r = (x * y + y * y + z * z) ** 0.5 if False else (x * x + y * y + z * z) ** 0.5
-    return float(np.degrees(np.arcsin(z / r))) if r > 0 else 0.0
+    """WGS84 geodetic latitude in degrees (unified with Step 2.0 ecef_to_lla)."""
+    lat, _ = ecef_to_lla(float(xyz[0]), float(xyz[1]), float(xyz[2]))
+    return float(lat)
 
 
 def month_from_day_key(day_key):
@@ -272,7 +286,7 @@ def _run_impl():
             missing += 1
             l1 = l2 = np.nan
         pa[i] = r["phase_alignment"]
-        az[i] = r.get("azimuth_deg", 0.0)
+        az[i] = r.get("baseline_axis_deg", r.get("azimuth_deg", np.nan))
         lat1[i] = l1; lat2[i] = l2
         dk = r.get("day", "")
         try:
@@ -295,9 +309,9 @@ def _run_impl():
     print_status(f"  Classes: intra-NH {int(cls_nh.sum())}, intra-SH {int(cls_sh.sum())}, "
                  f"cross-hemisphere {int(cls_x.sum())}", "INFO")
 
-    # EW / NS azimuth sectors (paired sectors at 0/180 and 90/270 deg)
-    ew = _sector_mask(az, 90) | _sector_mask(az, 270)
-    ns = _sector_mask(az, 0) | _sector_mask(az, 180)
+    # Symmetric midpoint-chord EW / NS axial sectors in [0, 180) deg
+    ew = _axial_sector_mask(az, 90.0)
+    ns = _axial_sector_mask(az, 0.0)
     # signed sector: +1 EW, -1 NS, 0 outside
     pa_signed = np.where(ew, pa, np.where(ns, -pa, np.nan))
 
@@ -374,6 +388,9 @@ def _run_impl():
         comp["vproj_corr_sign_consistent"] = bool(
             np.sign(nh_d["r_vs_cmb_vproj"]) == np.sign(sh_d["r_vs_cmb_vproj"]))
 
+    results["geometry_version"] = GEOMETRY_VERSION
+    results["pair_table_sha256"] = _sha256_file(pair_file)
+    results["station_coordinates_sha256"] = _sha256_file(coord_file)
     results["classes"] = out_classes
     results["comparison"] = comp
 

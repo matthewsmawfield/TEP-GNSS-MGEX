@@ -1,7 +1,13 @@
 {
   "combined": {
     "status": "success",
-    "n_pairs": 1827555,
-    "n_stations": 513
+    "schema_version": "3.1-timestamp-valid-fixed-utc-lattice-midpoint-chord",
+    "geometry_version": "midpoint_chord_axial_v1",
+    "n_pairs": 1817513,
+    "n_days": 466,
+    "n_stations": 513,
+    "max_n_points": 288,
+    "pair_table_sha256": "c5b4ef377b1cac4c2973f318a4f3fb0169325300f8f0f4bce91041992028c135",
+    "station_coordinates_sha256": "6f319df604a914321f4a3fa79363ca98c7514599eabaa9e4447395e84ee3fd38"
   }
 }

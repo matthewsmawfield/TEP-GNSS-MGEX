@@ -41,19 +41,32 @@ from datetime import datetime, timedelta
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+import hashlib
 import json
 import numpy as np
 from scipy import stats
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 from scripts.utils.config import (
-    OUTPUTS_DIR, LOGS_DIR, CONSTELLATIONS,
+    OUTPUTS_DIR, LOGS_DIR, DATA_DIR, CONSTELLATIONS,
     CMB_DIPOLE_RA_DEG, CMB_DIPOLE_DEC_DEG,
     LOOK_ELSEWHERE_FACTOR, CMB_ALIGNMENT_THRESHOLD_DEG, SIGNIFICANCE_ALPHA,
     CMB_GRID_RA_N, CMB_GRID_DEC_N, CMB_PERMUTATION_N, CMB_SECTOR_WIDTHS,
     MIN_DAYS_CMB, MIN_DAYS_PER_MONTH, BOOTSTRAP_SEED, SECTOR_WIDTH_DEG,
     SENSITIVITY_MIN_DISTANCES
 )
-from scripts.utils.geospatial import _sector_mask, _earth_orbital_velocity_equatorial
+from scripts.utils.geospatial import (
+    _axial_sector_mask,
+    _earth_orbital_velocity_equatorial,
+    GEOMETRY_VERSION,
+)
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 logger = TEPLogger("step_2_4", log_file_path=LOGS_DIR / "step_2_4_cmb_alignment.log")
@@ -91,9 +104,8 @@ def _month_from_day_key(day_key):
 def _ew_ns_difference(records, sector_width=SECTOR_WIDTH_DEG):
     """Aggregate pair records by day into EW−NS phase_alignment differences.
 
-    Uses the same 8-sector definitions as step_2_2 and step_2_3:
-    EW = E (center 90°) + W (center 270°)
-    NS = N (center 0°) + S (center 180°)
+    Uses the symmetric midpoint-chord axial orientation in [0, 180) deg
+    (EW centered at 90°, NS centered at 0° modulo 180°).
 
     The difference metric pa_diff = ew_mean − ns_mean requires no sign
     filter on the NS mean, unlike the ratio ew/ns which diverges when
@@ -108,15 +120,14 @@ def _ew_ns_difference(records, sector_width=SECTOR_WIDTH_DEG):
             continue
         if day not in day_data:
             day_data[day] = {"ew": [], "ns": []}
-        az = r.get("azimuth_deg", 0)
+        az = r.get("baseline_axis_deg", r.get("azimuth_deg", np.nan))
         # Use phase_alignment (TEP signature metric)
         coh = r.get("phase_alignment", np.nan)
-        if not np.isfinite(coh):
+        if not np.isfinite(coh) or not np.isfinite(az):
             continue
-        # Match step_2_2 sector definitions: EW = E + W, NS = N + S
-        if _sector_mask(az, 90, width=sector_width) or _sector_mask(az, 270, width=sector_width):
+        if _axial_sector_mask(az, 90.0, width=sector_width):
             day_data[day]["ew"].append(coh)
-        elif _sector_mask(az, 0, width=sector_width) or _sector_mask(az, 180, width=sector_width):
+        elif _axial_sector_mask(az, 0.0, width=sector_width):
             day_data[day]["ns"].append(coh)
 
     diffs = {}
@@ -333,11 +344,11 @@ class Step24CMBAlignment:
                 monthly = _monthly_from_daily(day_diffs)
                 n_months = len(monthly)
                 # Count pairs used
-                n_ew_ns = sum(1 for r in records
-                              if _sector_mask(r.get("azimuth_deg", 0), 90, width=sector_width)
-                              or _sector_mask(r.get("azimuth_deg", 0), 270, width=sector_width)
-                              or _sector_mask(r.get("azimuth_deg", 0), 0, width=sector_width)
-                              or _sector_mask(r.get("azimuth_deg", 0), 180, width=sector_width))
+                n_ew_ns = sum(
+                    1 for r in records
+                    if _axial_sector_mask(r.get("baseline_axis_deg", r.get("azimuth_deg", np.nan)), 90.0, width=sector_width)
+                    or _axial_sector_mask(r.get("baseline_axis_deg", r.get("azimuth_deg", np.nan)), 0.0, width=sector_width)
+                )
                 excluded_pct = 100.0 * (1.0 - n_ew_ns / len(records)) if records else 0.0
                 print_status(
                     f"    {const_name} (sectors {sector_width}°): {n_days} days, "
@@ -599,8 +610,14 @@ class Step24CMBAlignment:
                         "INFO"
                     )
 
+            pair_sha = _sha256_file(pair_file)
+            coord_path = DATA_DIR / "processed" / "station_coordinates.json"
+            coord_sha = _sha256_file(coord_path) if coord_path.exists() else None
             if primary.get("status") == "success":
                 results[const_name] = {
+                    "geometry_version": GEOMETRY_VERSION,
+                    "pair_table_sha256": pair_sha,
+                    "station_coordinates_sha256": coord_sha,
                     "best_fit_ra_deg": primary.get("best_fit_ra_deg") or primary.get("monthly", {}).get("best_fit_ra_deg"),
                     "best_fit_dec_deg": primary.get("best_fit_dec_deg") or primary.get("monthly", {}).get("best_fit_dec_deg"),
                     "best_correlation_r": primary.get("best_correlation_r"),

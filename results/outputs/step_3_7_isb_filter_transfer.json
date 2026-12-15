@@ -1,0 +1,101 @@
+{
+  "step": "3.7",
+  "name": "multignss_isb_datum_filter_transfer_calibration",
+  "status": "PASS",
+  "synthetic_calibration_notice": "Deterministic synthetic injection-recovery transfer experiment on real MGEX station coordinates; not an empirical data measurement.",
+  "injected_truth": {
+    "lambda_true_km": 4146.0,
+    "anisotropy_EW_over_NS_true": 1.3,
+    "n_stations": 418,
+    "n_unique_pairs": 87153,
+    "regional_isb_footprint_km": 3100.0,
+    "regional_isb_absorption_alpha": 0.58
+  },
+  "observed_cod0mgxfin_targets": {
+    "lambda_obs_km": 1925.0,
+    "lambda_obs_err_km": 123.0,
+    "A_obs": 0.834,
+    "C0_obs": -0.07,
+    "full_range_EW_NS_ratio_obs": 1.05,
+    "short_lon_joint_EW_NS_ratio_obs": 1.31,
+    "ew_60_120_deg_pa_obs": -0.126
+  },
+  "stages": {
+    "stage0_unfiltered_field": {
+      "description": "Injected underlying Earth-scale field (lambda_true = 4,146 km, EW/NS = 1.30)",
+      "isotropic_fit": {
+        "lambda_km": 4217.807243830532,
+        "lambda_err_km": 22.05068007554565,
+        "A": 0.9967289192850103,
+        "C0": 0.0011736256326070054,
+        "R2": 0.9998961384442889
+      },
+      "directional_fits": {
+        "full_range_unconstrained_ratio": 1.2632847774877505,
+        "full_range_lambda_EW_km": 4651.266738033187,
+        "full_range_lambda_NS_km": 3681.8829933841166,
+        "short_lon_joint_ratio": 1.2673832948633486,
+        "short_lon_lambda_EW_km": 4674.512332480956,
+        "short_lon_lambda_NS_km": 3688.3177736573916,
+        "ew_60_120_deg_mean_pa": 0.19984733396604334
+      }
+    },
+    "stage1_single_gnss_global_datum": {
+      "description": "Single-constellation global zero-sum datum + linear real coherency (Papers 1-2 GPS PPP analogue)",
+      "isotropic_fit": {
+        "lambda_km": 3736.619906098208,
+        "lambda_err_km": 87.99879119459638,
+        "A": 0.441546805420713,
+        "C0": -0.07422181917322934,
+        "R2": 0.9964691114563948
+      },
+      "directional_fits": {
+        "full_range_unconstrained_ratio": 0.9213919202415833,
+        "full_range_lambda_EW_km": 3424.9384910650188,
+        "full_range_lambda_NS_km": 3717.1353642508834,
+        "short_lon_joint_ratio": 1.5567080519677068,
+        "short_lon_lambda_EW_km": 5791.432155700041,
+        "short_lon_lambda_NS_km": 3720.3071882229733,
+        "ew_60_120_deg_mean_pa": -0.011831163942239115
+      }
+    },
+    "stage2_multignss_isb_plus_pa": {
+      "description": "4-constellation regional ISB/visibility datum high-pass + nperseg=96 bounded phase alignment",
+      "isotropic_fit": {
+        "lambda_km": 1779.2915612151048,
+        "lambda_err_km": 36.71323064959168,
+        "A": 0.7765325996452325,
+        "C0": -0.05347927876236953,
+        "R2": 0.9954397801944235
+      },
+      "directional_fits": {
+        "full_range_unconstrained_ratio": 1.3796416342068434,
+        "full_range_lambda_EW_km": 1974.2579718465158,
+        "full_range_lambda_NS_km": 1430.9933267427941,
+        "short_lon_joint_ratio": 1.5936468467460632,
+        "short_lon_lambda_EW_km": 2384.259046489887,
+        "short_lon_lambda_NS_km": 1496.102509384755,
+        "ew_60_120_deg_mean_pa": -0.03238573601950456
+      }
+    },
+    "stage3_multignss_isb_pa_diurnal": {
+      "description": "Stage 2 + diurnal local-solar-time residual (full COD0MGXFIN transfer analogue)",
+      "isotropic_fit": {
+        "lambda_km": 2153.1153290445145,
+        "lambda_err_km": 34.19113076567842,
+        "A": 0.8020019996040307,
+        "C0": -0.07391293327966197,
+        "R2": 0.9970028317828237
+      },
+      "directional_fits": {
+        "full_range_unconstrained_ratio": 1.2815078749261428,
+        "full_range_lambda_EW_km": 2197.355982375772,
+        "full_range_lambda_NS_km": 1714.6644397346463,
+        "short_lon_joint_ratio": 1.6219645015660478,
+        "short_lon_lambda_EW_km": 2473.8118419538196,
+        "short_lon_lambda_NS_km": 1525.1948113323638,
+        "ew_60_120_deg_mean_pa": -0.07094993978917233
+      }
+    }
+  }
+}

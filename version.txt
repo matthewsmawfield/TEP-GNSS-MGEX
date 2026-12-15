@@ -1,5 +1,5 @@
-v0.5 (Suva) — 24 October 2026 — Short-longitude EW/NS anisotropy, climate-band control, and model-free orbital coupling in MGEX
+v0.6 (Suva) — 15 December 2026 — Multi-constellation inter-system-bias filter-transfer closure and estimator-matched scale reconciliation
 
-- Quantified strong East–West over North–South phase-alignment dominance at short and medium longitude separations (< 30°) and showed that opposite-hemisphere day–night anti-phase at 60–120° longitude separation dilutes unconstrained full-range exponential fits
-- Confirmed that the short-longitude East–West excess strengthens under a same-hemisphere climate-band and distance-matched control
-- Evaluated the model-free monthly East–West minus North–South phase-alignment series, recovering the predicted negative correlation with Earth's orbital velocity across autocorrelation-aware and hemisphere-split controls
+- Derived and validated the inter-system-bias and datum-filter transfer function on identical station-days, explaining the correlation-length compression from single-constellation GPS (3,330 to 4,549 km) to the timestamp-valid four-constellation MGEX product (1,925 +/- 123 km)
+- Demonstrated that hemisphere-decomposed and short-longitude phase-alignment estimators preserve East-West directional structure and annual orbital-velocity coupling once opposite-hemisphere day-night cancellation and geographic clustering are separated
+- Synchronized multi-constellation provenance verification and companion citations across the geodetic clock series

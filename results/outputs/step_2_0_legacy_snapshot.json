@@ -1,0 +1,7 @@
+{
+  "legacy_file": "step_2_0_mgex_pairs.json",
+  "legacy_sha256": "0abc6c5a385a5f7e81932ec0853419af27291e610b18132a38b47234919e9bb6",
+  "legacy_size_bytes": 592236191,
+  "legacy_mtime_utc": "2026-09-13T21:18:04.430301+00:00",
+  "note": "Snapshot of deprecated pre-fix network-intersection archive (2026-09-14, 462 days, 1,827,555 pairs, 4 GRG days with n_points > 288, pooled lambda=1861.63 km, R2=0.6990) preserved prior to timestamp-valid regeneration."
+}

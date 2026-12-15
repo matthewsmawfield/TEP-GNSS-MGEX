@@ -1,46 +1,40 @@
-[17:59:52] [INFO] Step 2.3: Orbital-Velocity Coupling
-[17:59:54] [INFO]   combined: 1827555 records loaded
-[17:59:56] [INFO]   combined: 17 months with data
-[17:59:56] [INFO]     Month 2025-01: λ=1430km, EW/NS ratio=0.72, PA_diff=-0.1025, speed=30.28km/s, v_proj=+24.54km/s
-[17:59:56] [INFO]     Month 2025-02: λ=1483km, EW/NS ratio=1.13, PA_diff=-0.0872, speed=30.21km/s, v_proj=+12.59km/s
-[17:59:57] [INFO]     Month 2025-03: λ=2335km, EW/NS ratio=0.74, PA_diff=-0.0974, speed=30.03km/s, v_proj=-1.23km/s
-[17:59:57] [INFO]     Month 2025-04: λ=1085km, EW/NS ratio=1.89, PA_diff=-0.0144, speed=29.78km/s, v_proj=-15.84km/s
-[17:59:57] [INFO]     Month 2025-05: λ=1550km, EW/NS ratio=0.92, PA_diff=0.0219, speed=29.53km/s, v_proj=-25.64km/s
-[17:59:57] [INFO]     Month 2025-06: λ=2079km, EW/NS ratio=0.52, PA_diff=0.0500, speed=29.35km/s, v_proj=-28.71km/s
-[17:59:57] [INFO]     Month 2025-07: λ=1440km, EW/NS ratio=1.10, PA_diff=0.0398, speed=29.28km/s, v_proj=-24.19km/s
-[17:59:57] [INFO]     Month 2025-08: λ=2497km, EW/NS ratio=0.06, PA_diff=0.0179, speed=29.35km/s, v_proj=-13.00km/s
-[17:59:57] [INFO]     Month 2025-09: λ=1607km, EW/NS ratio=1.37, PA_diff=-0.0459, speed=29.53km/s, v_proj=+1.90km/s
-[17:59:57] [INFO]     Month 2025-10: λ=1726km, EW/NS ratio=1.20, PA_diff=-0.1593, speed=29.78km/s, v_proj=+16.10km/s
-[17:59:57] [INFO]     Month 2025-11: λ=1868km, EW/NS ratio=1.14, PA_diff=-0.1222, speed=30.03km/s, v_proj=+26.52km/s
-[17:59:57] [INFO]     Month 2025-12: λ=1452km, EW/NS ratio=0.85, PA_diff=-0.0329, speed=30.21km/s, v_proj=+29.62km/s
-[17:59:57] [INFO]     Month 2026-01: λ=1956km, EW/NS ratio=1.08, PA_diff=-0.0615, speed=30.28km/s, v_proj=+24.54km/s
-[17:59:57] [INFO]     Month 2026-02: λ=1993km, EW/NS ratio=0.99, PA_diff=-0.1067, speed=30.21km/s, v_proj=+12.59km/s
-[17:59:57] [INFO]     Month 2026-03: λ=1321km, EW/NS ratio=1.21, PA_diff=-0.0710, speed=30.03km/s, v_proj=-1.23km/s
-[17:59:57] [INFO]     Month 2026-04: λ=1799km, EW/NS ratio=1.93, PA_diff=-0.0430, speed=29.78km/s, v_proj=-15.84km/s
-[17:59:57] [INFO]   combined: 16 valid monthly fits, 16 valid PA_diff values
-[17:59:59] [INFO]     PA_diff operational controls: cell-matched r_speed=-0.586 (p=0.0170), r_vproj=-0.650 (p=0.0064); uniform-tracking r_speed=-0.685 (p=0.0034), r_vproj=-0.739 (p=0.0011)
-[17:59:59] [INFO]     combined: λ–speed r=-0.160 (p=0.554, bonf=1.000), ratio–speed r=0.138 (p=0.610, bonf=1.000) | λ–v_proj r=-0.051 (p=0.850, bonf=1.000), ratio–v_proj r=-0.031 (p=0.911, bonf=1.000) | PA_diff–speed r=-0.716 (p=0.0018, n_eff=6.9, p_eff=0.0721, p_AR1=0.0192, p_shift=0.1250), PA_diff–v_proj r=-0.767 (p=0.0005, n_eff=8.8, p_eff=0.0175, p_AR1=0.0034, p_shift=0.0625)
-[17:59:59] [INFO] Orbital coupling results written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-GNSS-MGEX/results/outputs/step_2_3_orbital_coupling.json
-[04:44:31] [INFO] Step 2.3: Orbital-Velocity Coupling
-[04:44:34] [INFO]   combined: 1827555 records loaded
-[04:44:36] [INFO]   combined: 17 months with data
-[04:44:36] [INFO]     Month 2025-01: λ=1430km, EW/NS ratio=0.72, PA_diff=-0.1025, speed=30.28km/s, v_proj=+24.54km/s
-[04:44:36] [INFO]     Month 2025-02: λ=1483km, EW/NS ratio=1.13, PA_diff=-0.0872, speed=30.21km/s, v_proj=+12.59km/s
-[04:44:36] [INFO]     Month 2025-03: λ=2335km, EW/NS ratio=0.74, PA_diff=-0.0974, speed=30.03km/s, v_proj=-1.23km/s
-[04:44:36] [INFO]     Month 2025-04: λ=1085km, EW/NS ratio=1.89, PA_diff=-0.0144, speed=29.78km/s, v_proj=-15.84km/s
-[04:44:36] [INFO]     Month 2025-05: λ=1550km, EW/NS ratio=0.92, PA_diff=0.0219, speed=29.53km/s, v_proj=-25.64km/s
-[04:44:36] [INFO]     Month 2025-06: λ=2079km, EW/NS ratio=0.52, PA_diff=0.0500, speed=29.35km/s, v_proj=-28.71km/s
-[04:44:36] [INFO]     Month 2025-07: λ=1440km, EW/NS ratio=1.10, PA_diff=0.0398, speed=29.28km/s, v_proj=-24.19km/s
-[04:44:36] [INFO]     Month 2025-08: λ=2497km, EW/NS ratio=0.06, PA_diff=0.0179, speed=29.35km/s, v_proj=-13.00km/s
-[04:44:36] [INFO]     Month 2025-09: λ=1607km, EW/NS ratio=1.37, PA_diff=-0.0459, speed=29.53km/s, v_proj=+1.90km/s
-[04:44:36] [INFO]     Month 2025-10: λ=1726km, EW/NS ratio=1.20, PA_diff=-0.1593, speed=29.78km/s, v_proj=+16.10km/s
-[04:44:36] [INFO]     Month 2025-11: λ=1868km, EW/NS ratio=1.14, PA_diff=-0.1222, speed=30.03km/s, v_proj=+26.52km/s
-[04:44:36] [INFO]     Month 2025-12: λ=1452km, EW/NS ratio=0.85, PA_diff=-0.0329, speed=30.21km/s, v_proj=+29.62km/s
-[04:44:37] [INFO]     Month 2026-01: λ=1956km, EW/NS ratio=1.08, PA_diff=-0.0615, speed=30.28km/s, v_proj=+24.54km/s
-[04:44:37] [INFO]     Month 2026-02: λ=1993km, EW/NS ratio=0.99, PA_diff=-0.1067, speed=30.21km/s, v_proj=+12.59km/s
-[04:44:37] [INFO]     Month 2026-03: λ=1321km, EW/NS ratio=1.21, PA_diff=-0.0710, speed=30.03km/s, v_proj=-1.23km/s
-[04:44:37] [INFO]     Month 2026-04: λ=1799km, EW/NS ratio=1.93, PA_diff=-0.0430, speed=29.78km/s, v_proj=-15.84km/s
-[04:44:37] [INFO]   combined: 16 valid monthly fits, 16 valid PA_diff values
-[04:44:39] [INFO]     PA_diff operational controls: cell-matched r_speed=-0.586 (p=0.0170), r_vproj=-0.650 (p=0.0064); uniform-tracking r_speed=-0.685 (p=0.0034), r_vproj=-0.739 (p=0.0011)
-[04:44:39] [INFO]     combined: λ–speed r=-0.160 (p=0.554, bonf=1.000), ratio–speed r=0.138 (p=0.610, bonf=1.000) | λ–v_proj r=-0.051 (p=0.850, bonf=1.000), ratio–v_proj r=-0.031 (p=0.911, bonf=1.000) | PA_diff–speed r=-0.716 (p=0.0018, n_eff=6.9, p_eff=0.0721, p_AR1=0.0192, p_shift=0.1250), PA_diff–v_proj r=-0.767 (p=0.0005, n_eff=8.8, p_eff=0.0175, p_AR1=0.0034, p_shift=0.0625)
-[04:44:39] [INFO] Orbital coupling results written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-GNSS-MGEX/results/outputs/step_2_3_orbital_coupling.json
+[16:20:45] [INFO] Step 2.2: EW/NS Anisotropy
+[16:21:46] [INFO]     combined (lon_diff<30°) joint shared-(A,C0) fit: λ_EW=2416km, λ_NS=1879km, ratio=1.285, boot_median=1.301, 95%CI=[0.77,3.25], p=0.1980 (clustered)
+[16:22:04] [INFO]     combined (lon_diff<30°) direct PA contrast: EW-NS=+0.0834, 95%CI=[-0.0515,+0.2462], p=0.1320 (clustered)
+[16:22:23] [INFO]     combined (lon_diff<30°): λ_EW=954km, λ_NS=1376km, ratio=0.694, 95%CI=[0.10,13.63], p=0.5260 (clustered)
+[16:24:59] [INFO]     Sensitivity analysis (ratio vs min distance):
+[16:24:59] [INFO]       min_50km: ratio=1.050 (λ_EW=1570, λ_NS=1496)
+[16:24:59] [INFO]       min_200km: ratio=1.201 (λ_EW=1857, λ_NS=1546)
+[16:24:59] [INFO]       min_500km: ratio=1.019 (λ_EW=1673, λ_NS=1642)
+[16:24:59] [INFO]       min_1000km: ratio=0.799 (λ_EW=2119, λ_NS=2653)
+[16:24:59] [INFO]       min_2000km: ratio=0.748 (λ_EW=2122, λ_NS=2838)
+[16:25:00] [INFO]     De-clustered: ratio=0.667 (λ_EW=1908, λ_NS=2862)
+[16:25:00] [INFO]     Robust (min=500km, min_bin=50): ratio=1.018 (λ_EW=1670, λ_NS=1640)
+[16:25:01] [INFO]     combined: λ_EW=1570km, λ_NS=1496km, ratio=1.050, p=0.6280 [NOT_REPLICATED]
+[16:25:01] [INFO]       short: ew_mean=0.3509, ns_mean=0.4758, ratio=0.737
+[16:25:01] [INFO]       medium: ew_mean=0.6354, ns_mean=0.4143, ratio=1.534
+[16:25:01] [INFO]       long: λ_EW=2175km, λ_NS=2754km, ratio=0.790
+[16:25:01] [INFO] Anisotropy results written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-GNSS-MGEX/results/outputs/step_2_2_ew_ns_anisotropy.json
+[16:25:01] [INFO] Step 2.3: Orbital-Velocity Coupling
+[16:25:05] [INFO]   combined: 1817513 records loaded
+[16:25:07] [INFO]   combined: 17 months with data
+[16:25:07] [INFO]     Month 2025-01: λ=1497km, EW/NS ratio=0.69, PA_diff=-0.1103, speed=30.27km/s, v_proj=+24.54km/s
+[16:25:07] [INFO]     Month 2025-02: λ=1714km, EW/NS ratio=1.04, PA_diff=-0.1199, speed=30.15km/s, v_proj=+12.59km/s
+[16:25:07] [INFO]     Month 2025-03: λ=1846km, EW/NS ratio=2.35, PA_diff=-0.1247, speed=29.95km/s, v_proj=-1.23km/s
+[16:25:07] [INFO]     Month 2025-04: λ=1104km, EW/NS ratio=2.13, PA_diff=-0.0847, speed=29.69km/s, v_proj=-15.84km/s
+[16:25:08] [INFO]     Month 2025-05: λ=1477km, EW/NS ratio=1.45, PA_diff=-0.0098, speed=29.46km/s, v_proj=-25.64km/s
+[16:25:08] [INFO]     Month 2025-06: λ=2359km, EW/NS ratio=1.67, PA_diff=0.0095, speed=29.31km/s, v_proj=-28.71km/s
+[16:25:08] [INFO]     Month 2025-07: λ=1747km, EW/NS ratio=1.52, PA_diff=0.0104, speed=29.29km/s, v_proj=-24.19km/s
+[16:25:08] [INFO]     Month 2025-08: λ=2296km, EW/NS ratio=1.81, PA_diff=-0.0101, speed=29.40km/s, v_proj=-13.00km/s
+[16:25:08] [INFO]     Month 2025-09: λ=1763km, EW/NS ratio=1.24, PA_diff=-0.1105, speed=29.62km/s, v_proj=+1.90km/s
+[16:25:08] [INFO]     Month 2025-10: λ=2003km, EW/NS ratio=1.30, PA_diff=-0.1948, speed=29.87km/s, v_proj=+16.10km/s
+[16:25:09] [INFO]     Month 2025-11: λ=2038km, EW/NS ratio=1.07, PA_diff=-0.1429, speed=30.11km/s, v_proj=+26.52km/s
+[16:25:09] [INFO]     Month 2025-12: λ=1470km, EW/NS ratio=1.00, PA_diff=-0.0884, speed=30.25km/s, v_proj=+29.62km/s
+[16:25:09] [INFO]     Month 2026-01: λ=2058km, EW/NS ratio=0.90, PA_diff=-0.1320, speed=30.27km/s, v_proj=+24.54km/s
+[16:25:09] [INFO]     Month 2026-02: λ=2408km, EW/NS ratio=1.13, PA_diff=-0.1802, speed=30.15km/s, v_proj=+12.59km/s
+[16:25:09] [INFO]     Month 2026-03: λ=1297km, EW/NS ratio=1.67, PA_diff=-0.1143, speed=29.95km/s, v_proj=-1.23km/s
+[16:25:10] [INFO]     Month 2026-04: λ=1985km, EW/NS ratio=1.11, PA_diff=-0.0820, speed=29.69km/s, v_proj=-15.84km/s
+[16:25:10] [INFO]   combined: 16 valid monthly fits, 16 valid PA_diff values
+[16:25:14] [INFO]     PA_diff operational controls: cell-matched r_speed=-0.859 (p=0.0000), r_vproj=-0.848 (p=0.0000); uniform-tracking r_speed=-0.724 (p=0.0015), r_vproj=-0.719 (p=0.0017)
+[16:25:26] [INFO]     combined: λ–speed r=-0.124 (p=0.647, bonf=1.000), ratio–speed r=-0.533 (p=0.033, bonf=0.067) | λ–v_proj r=0.005 (p=0.985, bonf=1.000), ratio–v_proj r=-0.623 (p=0.010, bonf=0.020) | PA_diff–speed r=-0.779 (p=0.0004, n_eff=8.3, p_eff=0.0197, p_AR1=0.0043, p_shift=0.0625), PA_diff–v_proj r=-0.764 (p=0.0006, n_eff=8.2, p_eff=0.0248, p_AR1=0.0047, p_shift=0.0625)
+[16:25:26] [INFO] Orbital coupling results written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-GNSS-MGEX/results/outputs/step_2_3_orbital_coupling.json

@@ -11,17 +11,26 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+import hashlib
 import json
 import numpy as np
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 from scripts.utils.config import (
-    OUTPUTS_DIR, LOGS_DIR, CONSTELLATIONS,
+    OUTPUTS_DIR, LOGS_DIR, DATA_DIR, CONSTELLATIONS,
     MIN_DISTANCE_KM, MAX_DISTANCE_KM, N_BINS, MIN_BIN_COUNT,
     NULL_TEST_R2_THRESHOLD, SIGNIFICANCE_ALPHA, NULL_TEST_SEED,
     ROBUST_MIN_DISTANCE_KM, ROBUST_MIN_BIN_COUNT
 )
 from scripts.utils.coherence import fit_exponential_model
-from scripts.utils.geospatial import _sector_mask
+from scripts.utils.geospatial import _axial_sector_mask, GEOMETRY_VERSION
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 logger = TEPLogger("step_2_7", log_file_path=LOGS_DIR / "step_2_7_null_tests.log")
@@ -52,7 +61,7 @@ class Step27NullTests:
             dist = np.array([r["distance_km"] for r in records])
             # Use phase_alignment (TEP signature metric) instead of coherence (isotropic amplitude)
             coh = np.array([r["phase_alignment"] for r in records])
-            az = np.array([r["azimuth_deg"] for r in records])
+            az = np.array([r.get("baseline_axis_deg", r["azimuth_deg"]) for r in records])
 
             def _run_null(label, dist_arr, coh_arr):
                 fit = fit_exponential_model(
@@ -97,12 +106,10 @@ class Step27NullTests:
             coh_phase = coh * np.where(rng.random(len(coh)) < 0.5, -1, 1)
             fit_phase, fit_phase_r = _run_null("Phase randomization", dist, coh_phase)
 
-            # Solar rotation test: rotate azimuth by 90° then shuffle values
-            # between EW sectors (E+W) and all remaining pairs.  If the
-            # anisotropy is tied to a fixed spatial frame, rotating the azimuth
-            # labels and shuffling destroys the coherent structure.
-            az_solar = (az + 90) % 360
-            ew_mask_rot = _sector_mask(az_solar, 90) | _sector_mask(az_solar, 270)
+            # Solar rotation test: rotate axial orientation by 90° modulo 180°
+            # then shuffle values between rotated EW and non-EW pairs.
+            az_solar = (az + 90.0) % 180.0
+            ew_mask_rot = _axial_sector_mask(az_solar, 90.0)
             # All non-EW pairs (including diagonal sectors) receive the rest of
             # the shuffled values; this preserves total pair count.
             non_ew_mask_rot = ~ew_mask_rot
@@ -134,7 +141,13 @@ class Step27NullTests:
                 _extract(fit_phase_r)["null_pass"],
                 _extract(fit_solar_r)["null_pass"],
             ])
+            pair_sha = _sha256_file(pair_file)
+            coord_path = DATA_DIR / "processed" / "station_coordinates.json"
+            coord_sha = _sha256_file(coord_path) if coord_path.exists() else None
             results[const_name] = {
+                "geometry_version": GEOMETRY_VERSION,
+                "pair_table_sha256": pair_sha,
+                "station_coordinates_sha256": coord_sha,
                 "temporal_shuffle": _extract(fit_temporal),
                 "spatial_shuffle": _extract(fit_spatial),
                 "phase_random": _extract(fit_phase),

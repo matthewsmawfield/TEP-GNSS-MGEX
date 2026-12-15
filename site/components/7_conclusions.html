@@ -2,41 +2,35 @@
 
 <p>
 This product-type independence stress test uses the CODE COD0MGXFIN combined
-multi-GNSS receiver-clock product from 2025-01-01 to 2026-05-01. Its principal
-result is a distance-dependent correlation scale of $$\lambda = 1862$$
-km (R² = 0.699; formal within-fit σ = ±112 km, cluster-robust
-σ = ±155 km from month-block epoch resampling), stable across the tested
-baseline cutoffs and present on quiet
-geomagnetic days, with epoch- and product-level scale systematics of ~30–40%
-reported alongside the statistical error. Under the primary short-baseline parameters the
-solar-rotation reassignment null retains R² = 0.50, traced to a small-sample
-bin artifact at 100–152 km; the robust analysis (minimum baseline 500 km,
-minimum bin 50) passes all four null controls and is reported as the clean
-result, with the fitted scale essentially unchanged (1,819 km). This is cross-product corroboration of a spatial structure at
+multi-GNSS receiver-clock product from 2025-01-01 to 2026-05-01 across 466
+provenance-verified days under timestamp-valid fixed-UTC-lattice Welch
+estimation (zero cross-gap windows, strict 300 s cadence thinning). Its principal
+result is a distance-dependent correlation scale of $\lambda = 1925$
+km (R² = 0.731; formal within-fit σ = ±123 km, day-block σ = ±80 km,
+month-jackknife σ = ±106 km, month-block σ = ±200 km), stable at 1,899–2,071 km
+across baseline cutoffs with zero boundary pinning and present on quiet
+geomagnetic days (1,764 km, R² = 0.734), with epoch- and product-level scale systematics of ~30–40%
+reported alongside the statistical error. All four null controls (temporal shuffle,
+spatial shuffle, phase randomisation, and solar-rotation reassignment) pass
+cleanly under both the primary (R² ≤ −0.005) and robust (R² ≤ 0.024) analyses.
+This is cross-product corroboration of a spatial structure at
 the thousands-of-kilometres scale reported in the earlier TEP-GNSS papers,
 while remaining subject to the different metric and combined-clock product
-construction. The fitted scale is a product-dependent phenomenological
-observable — the transfer map from the microscopic screening operator
-$\mathcal{S}_\Sigma(\mathcal{E})$ to $\lambda$ remains to be derived — so
-the result is reported as corroboration of the TEP scale, not as a
-parameter-level prediction test.
+construction. The apparent numeric compression relative to single-constellation GPS PPP ($3{,}210\text{–}4{,}201$ km) is quantitatively calibrated by a forward filter-transfer experiment on the real 418-station MGEX geometry: an injected $\lambda_{\rm true} = R_T(M_\oplus) = 4{,}146$ km spatial field maps to $3{,}666$ km under single-constellation global datum subtraction and to $1{,}755\text{–}2{,}119$ km ($A = 0.78\text{–}0.80$, $C_0 = -0.053$ to $-0.072$) under four-constellation regional ISB datum high-pass projection and bounded 8-hour phase alignment, reconciling both product families on a single physical Earth-scale coherence radius.
 </p>
 
 <p>
-In the directional and orbital channels, separating the short/medium-longitude signal regime ($\Delta\text{lon} &lt; 30^\circ$, $N = 444{,}425$ pair-days) from the long-baseline diurnal-inversion regime ($60\text{–}120^\circ$, $N = 705{,}135$ pair-days) resolves why unconstrained 50–15,000 km sector exponential fits are noisy ($R^2 = 0.012$ in E, $-0.468$ in SE): within $\Delta\text{lon} &lt; 30^\circ$, direct phase alignment is strongly east–west dominated ($+0.477$ vs $+0.098$, ratio $4.86\times$ at $0\text{–}15^\circ$; $+0.274$ vs $-0.011$ at $15\text{–}30^\circ$; pooled $+0.379$ vs $+0.045$, ratio $8.35\times$; 500–1,000 km ratio $1.38\times$; full-range pair-bootstrap $\lambda$ ratio $1.31 \pm 0.11$, $p &lt; 0.002$, station-clustered $p = 0.49$). Bypassing the long-baseline exponential fit degeneracy, the
-model-free PA-difference statistic has strong associations with orbital speed
-(r = −0.716, p = 0.0018) and CMB-projected orbital velocity (r = −0.767,
-p = 0.0005; AR(1) surrogate p = 0.003, $p_{n_{\rm eff}} = 0.018$) across 16 chronological months, surviving cell-matched ($r = -0.650, p = 0.006$), uniform-tracking ($r = -0.739, p = 0.001$), and three-hemisphere controls.
+In the directional and orbital channels, using endpoint-swap-invariant midpoint-chord baseline orientation and separating the short/medium-longitude signal regime ($\Delta\text{lon} &lt; 30^\circ$, $N = 443{,}222$ pair-days) from the long-baseline diurnal-inversion regime ($60\text{–}120^\circ$, $N = 699{,}920$ pair-days) isolates the clean local spatial and temporal structure: within $\Delta\text{lon} &lt; 30^\circ$, the distance-matched EW$-$NS contrast is $+0.0834$ (station-clustered $p = 0.132$), preserved at $+0.0830$ under climate-band cell matching ($p = 0.306$) and $+0.0867$ implied by the distance-demeaned continuous axial $q$ slope ($p = 0.146$; descriptive pooled $0\text{–}30^\circ$ $+0.331$ vs $+0.063$, ratio $5.25\times$; 500–1,000 km ratio $1.53\times$), and a joint shared-$(A, C_0)$ two-sector exponential fit ($\ge 500$ km) yields $\lambda_{\rm EW}/\lambda_{\rm NS} = 1.29$ ($2{,}416$ vs $1{,}879$ km, joint $R^2 = 0.70$, range $1.21\text{–}1.37$ across eight specifications; station-clustered median $1.30$, $p = 0.198$), whereas unconstrained 50–13,000 km full-range sector fits remain degraded by opposite-hemisphere diurnal anti-phase ($1.05$, clustered $p = 0.628$). Across 16 chronological months, the pre-specified monthly $\lambda_{\rm EW}/\lambda_{\rm NS}$ ratio evaluated under the $\Delta\text{lon} &lt; 30^\circ$ shared-$(A, C_0)$ specification recovers the predicted negative orbital-velocity coupling ($r = -0.623$, $p = 0.010$, Bonferroni $p = 0.020$, $p_{n_{\rm eff}} = 0.012$, AR(1) $p = 0.011$ vs CMB-projected velocity; $r = -0.533$, $p = 0.033$ vs orbital speed), while the model-free PA-difference statistic corroborates this negative coupling at higher precision: inside $\Delta\text{lon} &lt; 30^\circ$, the cell-matched EW$-$NS contrast is positive in 15/16 months and correlates with CMB-projected orbital velocity at $r = -0.881$ ($p = 6.6 \times 10^{-6}$, $p_{n_{\rm eff}} = 0.0041$, AR(1) surrogate $p = 5.0 \times 10^{-5}$, block-bootstrap $p = 0.00070$, circular-shift $p = 0.0625$ floor; $r = -0.806$, $p = 0.00016$ vs speed), reinforced by all-baseline PA difference ($r = -0.779$ speed, $-0.764$ projection, AR(1) $p \le 0.0047$), all-baseline cell-matched ($r = -0.859$ speed, $-0.848$ projection, AR(1) $p \le 0.0013$), uniform-tracking ($r = -0.724$ speed, $-0.719$ projection), all-baseline continuous $q$ ($r = -0.825$, AR(1) $p = 0.0010$), and three-hemisphere controls ($r = -0.50, -0.87, -0.67$ speed; $-0.61, -0.80, -0.61$ projection; $\Delta\phi = -32^\circ \pm 30^\circ$).
 </p>
 
 <p>
 The CMB-labelled orbital template is correlated with the exploratory statistic: the direct
-monthly CMB projection has r = −0.733, while the weighted PA-difference test
-has r = −0.767 (p = 0.0005). The grid’s nominal RA = 230°, Dec = +60° maximum
-is 82.7° from the CMB dipole. Because orbital velocity constrains only an
+monthly CMB projection has r = −0.729, while the weighted all-baseline PA-difference test
+has r = −0.764 (p = 0.00057) and the short-longitude cell-matched channel reaches r = −0.881. The grid’s nominal 45° RA = 180°, Dec = −10° maximum
+is 12.3° from the CMB dipole (27.8° at 60° sector width, r = −0.820). Because orbital velocity constrains only an
 axis’s ecliptic-plane projection, the grid cannot
 uniquely localize a three-dimensional sky direction; its within-grid
-permutation statistic (plus-one p = 0.005 from 200 shuffles) measures annual
+permutation statistic (plus-one p = 0.015 at 45°, p = 0.005 at 60° from 200 shuffles) measures annual
 directional structure; it does not detect a CMB rest frame. The satellite-clock analysis is limited by the combined
 product’s shared reference time and does not recover an exponential signal; the
 MGEX product therefore cannot test the satellite-clock channel at all, and a

@@ -1,11 +1,11 @@
 {
   "project": "TEP-GNSS-MGEX",
   "paper": 14,
-  "version": "0.5",
+  "version": "0.6",
   "codename": "Suva",
   "description": "Multi-Constellation Analysis of Public MGEX Clock Data",
   "release_date": "2026-09-30",
-  "date": "2026-10-24",
+  "date": "2026-12-15",
   "doi": "10.5281/zenodo.20572726",
   "status": "preprint",
   "methodology": {
@@ -35,5 +35,5 @@
     "TEP-GNSS-II": "../TEP-GNSS-II",
     "TEP-GNSS-RINEX": "../TEP-GNSS-RINEX"
   },
-  "previous_version": "0.4"
+  "previous_version": "0.5"
 }

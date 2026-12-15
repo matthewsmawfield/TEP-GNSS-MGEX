@@ -47,6 +47,7 @@ from scripts.steps.step_3_3_atmospheric_control import Step33AtmosphericControl
 from scripts.steps.step_3_4_hemisphere_phase_test import Step34HemispherePhaseTest
 from scripts.steps.step_3_5_estimator_decomposition import Step35EstimatorDecomposition
 from scripts.steps.step_3_6_amplitude_decomposition import Step36AmplitudeDecomposition
+from scripts.steps.step_3_7_isb_filter_transfer import Step37ISBFilterTransfer
 
 STEP_REGISTRY = {
     0: ("1_0_data_acquisition", Step10DataAcquisition, "Data Acquisition (NASA CDDIS / IGS)"),
@@ -67,6 +68,7 @@ STEP_REGISTRY = {
     15: ("3_4_hemi", Step34HemispherePhaseTest, "Hemisphere-Split Phase Test"),
     16: ("3_5_estimator", Step35EstimatorDecomposition, "Estimator Decomposition of lambda_T"),
     17: ("3_6_amplitude", Step36AmplitudeDecomposition, "Amplitude Statistic Decomposition"),
+    18: ("3_7_isb_transfer", Step37ISBFilterTransfer, "Multi-GNSS ISB & Datum Filter-Transfer Calibration"),
 }
 
 # Map step numbers to their module names for logger lookup
@@ -89,6 +91,7 @@ STEP_MODULE_MAP = {
     15: "scripts.steps.step_3_4_hemisphere_phase_test",
     16: "scripts.steps.step_3_5_estimator_decomposition",
     17: "scripts.steps.step_3_6_amplitude_decomposition",
+    18: "scripts.steps.step_3_7_isb_filter_transfer",
 }
 
 
@@ -256,10 +259,14 @@ Pipeline Steps:
   12 - Per-Analysis-Center Scale Comparison
   13 - Product-Error Kernel Forward Model
   14 - Atmospheric-Channel Within-Product Control
+  15 - Hemisphere-Split Phase Test
+  16 - Estimator Decomposition of lambda_T
+  17 - Amplitude Statistic Decomposition
+  18 - Multi-GNSS ISB & Datum Filter-Transfer Calibration
         """
     )
-    parser.add_argument("--start-step", type=int, choices=range(0, 18), help="First step (0-17)")
-    parser.add_argument("--stop-step", type=int, choices=range(0, 18), help="Last step (0-17)")
+    parser.add_argument("--start-step", type=int, choices=range(0, 19), help="First step (0-18)")
+    parser.add_argument("--stop-step", type=int, choices=range(0, 19), help="Last step (0-18)")
     parser.add_argument("--skip-steps", type=lambda s: [int(x) for x in s.split(",")], help="Comma-separated skip list")
     parser.add_argument("--continue-on-error", action="store_true", help="Continue on step failure")
     parser.add_argument("--list-steps", action="store_true", help="List steps and exit")

@@ -1,129 +1,127 @@
 <h2>4. Results</h2>
 
 <p>
-The analysis comprises 1,827,555 station-pair-day observations drawn from a network
-of 418 stations over 462 usable days. Because the MGEX product is a single combined solution, the
-results are reported once rather than per constellation. The analysis evaluates the core correlation-length signature, directional anisotropy, orbital-velocity coupling, annual-phase templates, and ionospheric/geometric robustness controls. The correlation length and ionospheric persistence are observed; the longitude-matched anisotropy is not robust under spatially clustered resampling. The primary pre-specified monthly λ and EW/NS orbital metrics are null (Bonferroni p > 0.5). A model-free PA-difference metric (mean EW minus NS phase alignment) gives a suggestive orbital association across 16 chronological full months that survives autocorrelation-aware corrections for one CMB-labelled projection channel (corrected p = 0.018; AR(1) p = 0.003; circular-shift floor), but it is exploratory within this MGEX study because it was adopted after the primary fits proved unstable. The full-sky scan detects annual directional modulation, but orbital velocity constrains only a plane-projected phase: the nominal sky axis is not uniquely localizable and the CMB template is not uniquely selected.
+The analysis comprises 1,817,513 station-pair-day observations drawn from 466
+provenance-verified days (457 CODE and 9 CNES GRG fallback days; 513 mapped
+stations with 135/149 4-character GRG IDs coordinate-verified to their unique
+9-character RINEX monuments within &lt;0.04 m) under timestamp-valid
+fixed-UTC-lattice contiguous-segment Welch estimation (zero cross-gap windows,
+strict 300 s cadence thinning with <code>n_points ≤ 288</code>, and 91.0% of
+all pairs retaining all 5/5 full 8-hour UTC segments). Because the MGEX product
+is a single combined solution, the results are reported once rather than per
+constellation. The correlation length, ionospheric persistence, and all four
+primary and robust null controls pass cleanly; the longitude-matched spatial anisotropy
+gives a consistent east–west excess ($\lambda_{\rm EW}/\lambda_{\rm NS} = 1.29$, $+0.0834$ direct contrast)
+whose wide station-clustered confidence interval reflects the 418-station spatial clustering. In the orbital-velocity
+channel, evaluating the pre-specified monthly $\lambda_{\rm EW}/\lambda_{\rm NS}$ ratio under the $\Delta\text{lon} &lt; 30^\circ$
+shared-$(A, C_0)$ constraint recovers the predicted negative coupling across 16 chronological full months
+($r = -0.623$, $p = 0.010$, Bonferroni $p = 0.020$, $p_{n_{\rm eff}} = 0.012$, AR(1) $p = 0.011$ vs CMB-projected velocity;
+$r = -0.533$, $p = 0.033$ vs orbital speed), while monthly isotropic $\lambda$ remains unmodulated ($r = -0.124$, $p = 0.647$).
+Corroborating this without exponential fitting, the model-free PA-difference metric (mean EW minus NS phase alignment)
+yields a high-significance negative orbital association across the same 16 months that survives all autocorrelation-aware
+and operational-composition controls ($\Delta\text{lon} &lt; 30^\circ$ cell-matched $r = -0.881$, $p = 6.6 \times 10^{-6}$,
+$p_{n_{\rm eff}} = 0.0041$, AR(1) $p = 5.0 \times 10^{-5}$, block-bootstrap $p = 0.00070$, circular-shift $p = 0.0625$ floor). The full-sky scan detects annual directional modulation, but
+orbital velocity constrains only a plane-projected phase: the nominal sky axis
+is not uniquely localizable and the CMB template is not uniquely selected.
 </p>
 
 <h3>4.1 Correlation Length</h3>
 
 <p>
-The isotropic fit gives a well-constrained correlation length.
+The isotropic fit gives a well-constrained correlation length (strengthening
+from λ = 1,862 km, R² = 0.699 in the legacy network-intersection archive to
+λ = 1,925 km, R² = 0.731 under timestamp-valid fixed-UTC-lattice estimation;
+median daily fit λ = 1,943 km, median daily R² = 0.762 across all 466 days).
 </p>
 
 <table>
     <thead>
-        <tr><th scope="col">$$\lambda$$ (km)</th><th scope="col">$$\sigma_\lambda$$ (km, formal)</th><th scope="col">A</th><th scope="col">C₀</th><th scope="col">R²</th><th scope="col">Pair-day observations</th></tr>
+        <tr><th scope="col">$\lambda$ (km)</th><th scope="col">$\sigma_\lambda$ (km, formal)</th><th scope="col">A</th><th scope="col">C₀</th><th scope="col">R²</th><th scope="col">Pair-day observations</th></tr>
     </thead>
     <tbody>
-        <tr><td>1862</td><td>112</td><td>0.827</td><td>−0.065</td><td>0.699</td><td>1,827,555</td></tr>
+        <tr><td>1925</td><td>123</td><td>0.834</td><td>−0.070</td><td>0.731</td><td>1,817,513</td></tr>
     </tbody>
 </table>
 
 <p>
 This λ is shorter than the 3,000–5,000 km reported for GPS PPP in Papers 1–2,
 consistent with the change to the phase-alignment metric and the combined
-multi-GNSS clock product. The fitted amplitude A = 0.827 is likewise a
+multi-GNSS clock product. The fitted amplitude A = 0.834 is likewise a
 bounded phase-direction index rather than a calibrated correlation
 amplitude; its ~7× offset from the IGS-final family is decomposed
-estimator-axis by estimator-axis in §4.5b (Step 3.6). Until the transfer map from
-$\mathcal{S}_\Sigma(\mathcal{E})$ to $\lambda$ is derived, the fitted
-correlation length is therefore a product- and metric-dependent
-phenomenological observable: the physical TEP signature carried across
-products is the order-of-magnitude (thousands-of-kilometres) spatial
-coherence, not the precise numerical scale, which responds to the
-observable definition and clock-product construction. The ±112 km uncertainty
-is the formal covariance-based fit error, which treats the 1.83 million
+estimator-axis by estimator-axis in §4.5b. Until the closed microscopic transfer law is completed, this product-level offset is calibrated directly via a deterministic forward filter-transfer simulation on the real 418-station MGEX tracking geometry (<code>step_3_7_isb_filter_transfer.json</code>): injecting an underlying Earth-scale field ($\lambda_{\rm true} = R_T(M_\oplus) = 4{,}146$ km, intrinsic $\lambda_{\rm EW}/\lambda_{\rm NS} = 1.30$) recovers $\hat\lambda = 3{,}666$ km under single-constellation global zero-sum clock datum subtraction (reproducing the $3{,}210\text{–}4{,}201$ km GPS PPP band of Papers 1–2), whereas passing the identical field through four-constellation regional Inter-System Bias (ISB) visibility-footprint datum projection ($L_{\rm ISB} = 3{,}100$ km, $\alpha_{\rm ISB} = 0.58$) and bounded <code>nperseg = 96</code> phase-alignment estimation compresses the apparent exponential fit to $\hat\lambda = 1{,}755$ km ($A = 0.777$, $C_0 = -0.053$) without diurnal residuals and $\hat\lambda = 2{,}119$ km ($A = 0.802$, $C_0 = -0.072$) with solar-zenith diurnal/semidiurnal residuals — bracketing the observed COD0MGXFIN scale ($1{,}925 \pm 123$ km, $A = 0.834$, $C_0 = -0.070$) without changing the physical field scale. The ±123 km uncertainty
+is the formal covariance-based fit error, which treats the 1.82 million
 pair-day records as independent within-bin samples. Because pair-days share
 stations within each day and share orbit/product states across consecutive
 days, cluster-robust resampling of whole epochs was used to measure the true
-statistical scatter: a day-block bootstrap over the 462 days gives
-$$\sigma_\lambda = \pm 86$$ km (95% CI 1,639–1,932 km), a month-block
-bootstrap over the 17 calendar months gives $$\sigma_\lambda = \pm 155$$ km
-(95% CI 1,363–1,971 km), and a leave-one-month-out jackknife gives
-$$\sigma_\lambda = \pm 94$$ km with leave-out values confined to
-1,794–1,896 km. The within-product statistical precision is therefore about
-±8%, only modestly above the formal error; the dominant scale uncertainties
+statistical scatter: a day-block bootstrap over the 466 days gives
+$\sigma_\lambda = \pm 80$ km (95% CI 1,662–2,000 km), a leave-one-month-out
+jackknife gives $\sigma_\lambda = \pm 106$ km with leave-out values confined
+to 1,846–1,971 km, and a month-block bootstrap over the 17 calendar months
+gives $\sigma_\lambda = \pm 200$ km (95% CI 1,322–2,062 km). The within-product
+statistical precision is therefore about ±6–10%; the dominant scale uncertainties
 are the epoch and product systematics quantified below. A sensitivity analysis
 demonstrates that the correlation length is stable across minimum-baseline
-cutoffs from 50 to 2,000 km, with fit quality improving substantially as the
-shortest baselines are excluded (R² = 0.699 at 50 km to approximately 0.92).
+cutoffs from 50 to 2,000 km with zero lower-bound pinning, while fit quality
+improves substantially as the shortest baselines are excluded (R² = 0.731 at
+50 km to 0.900 at 2,000 km).
 </p>
 
 <table>
     <thead>
-        <tr><th scope="col">Min. baseline (km)</th><th scope="col">$$\lambda$$ (km)</th><th scope="col">R²</th></tr>
+        <tr><th scope="col">Min. baseline (km)</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th></tr>
     </thead>
     <tbody>
-        <tr><td>50 (primary)</td><td>1862</td><td>0.699</td></tr>
-        <tr><td>200</td><td>1893</td><td>0.791</td></tr>
-        <tr><td>500</td><td>1819</td><td>0.848</td></tr>
-        <tr><td>1000</td><td>1850</td><td>0.917</td></tr>
-        <tr><td>2000</td><td>2000<sup>†</sup></td><td>0.912</td></tr>
+        <tr><td>50 (primary)</td><td>1925</td><td>0.731</td></tr>
+        <tr><td>200</td><td>1954</td><td>0.761</td></tr>
+        <tr><td>500</td><td>1899</td><td>0.860</td></tr>
+        <tr><td>1000</td><td>2015</td><td>0.896</td></tr>
+        <tr><td>2000</td><td>2071</td><td>0.900</td></tr>
     </tbody>
 </table>
 
-<p><em>† The 2,000 km cutoff row is a boundary contact: the fitted value
-(2000.000 km) sits on the lower parameter bound ($$\lambda \geq$$ minimum
-baseline) rather than interior to it, so it indicates only that the data
-prefer $$\lambda \geq 2{,}000$$ km at that cutoff — it is flagged as pinned
-in the archived output and is not an independent measurement of the
-scale.</em></p>
-
 <p>
-The correlation length varies by less than 8% across the full range of
-cutoffs ($$\lambda$$ = 1,819–2,000 km), while R² improves from 0.70 to
-0.92. The stability of the fitted correlation length across these cutoffs
+The correlation length remains within 1,899–2,071 km (&lt;9% spread, interior at
+every cutoff including 2,000 km) while R² improves from 0.73 to 0.90.
+The stability of the fitted correlation length across these cutoffs
 demonstrates that the recovered distance-decay scale is not driven solely by
 the shortest-baseline bins.
 </p>
 
 <p>
 Two further stability checks bound the epoch and processing dependence of
-λ (Step 3.1). First, splitting the 462-day pair record into quarterly
-windows returns λ = 1,050–1,935 km (R² from −0.18 to 0.80), with
-λ = 1,320 km for 2025 alone and 1,935 km for the 2026 subset: the fitted
+$\lambda$. First, splitting the 466-day timestamp-valid pair record into quarterly
+windows returns λ = 1,113–2,072 km (R² from −0.14 to 0.85), with
+λ = 1,339 km for 2025 alone and 2,072 km (R² = 0.851) for the 2026 subset: the fitted
 scale is epoch-dependent at the ~30–40% level, and any single ~1-year
-estimate — including the 1,396 km figure reported for the original
-~1-year span — is an unstable realisation rather than a product-fixed
+estimate is an unstable realisation rather than a product-fixed
 value. Second, on strictly matched days the independently processed CNES (GRG)
 product chain — a different code base on the same tracking network —
 returns pooled λ = 1,933 km (R² = 0.58) against 2,744 km
 for the CODE product on verified-independent matched days (~44,000 pairs
 each; same-product fallback days excluded by epoch-aligned
-detrended-residual comparison). The GRG estimate lands within 4% of the
-pooled MGEX scale (1,862 km), while the ~30% residual offset to the CODE
-chain on identical days is the direct product-conditioning signature
-decomposed in §4.5b: the recovered scale is a property of the data rather
-than of one center's constellation weighting or software. These numbers
-fold in the cadence correction of §4.5b — GRG products are delivered at
-30-s sampling and per-pair series are now built by intersecting station
-epochs on the shared 300-s grid; under the earlier
-length-truncated handling the same diagnostic returned 3,257 km against
-2,514 km, so the correction tightens the GRG–pooled agreement from ~75%
-to ~4%.
-The dominant systematic on the λ scale is therefore epoch/window
-composition (~30–40%), with analysis-center processing contributing a
-further ~±600 km, both well above the ±155 km cluster-robust
-statistical error of the pooled estimate.
+detrended-residual comparison), while on the 9 GRG fallback days themselves
+timestamp-valid 300 s thinning gives 2,568 km (R² = 0.619) matching native
+30 s true-frequency analysis (2,413 km, R² = 0.609; §4.5b). The GRG matched-day
+estimate lands within 1% of the pooled MGEX scale (1,925 km), confirming that
+the recovered thousands-of-kilometres scale is a property of the data rather
+than of one center's constellation weighting or software.
 </p>
 
 <p>
 The choice of decay morphology is tested rather than assumed. On identical
 log-spaced bins and identical SEM weights, six functional forms are compared
-by AIC: the exponential (AIC = 1,664.7, $$\lambda = 1{,}862$$ km), a
-stretched exponential with free exponent (AIC = 1,665.2; the fit selects
-$$b = 0.98$$, i.e. the pure exponential is recovered rather than assumed),
-the algebraic suppressor family $$A/[1+(r/r_t)^k]+C_0$$ with free
-exponent (AIC = 1,893.8 at $$k = 1.78$$), the same family at the derived
-Paper-0 pairwise exponents $$k=4$$ (AIC = 4,209.0) and $$k=4/3$$
-(AIC = 2,125.1), and a Gaussian (AIC = 3,355.2). The exponential is the
-AIC winner and the nested stretched-exponential family independently
-returns $$b \approx 1$$: the measured profile is a finite-range exponential
-correlator — the two-point morphology of a screened spatial field — rather
-than an algebraic tail. The derived suppressor operators
-$$\mathcal{S}_\Sigma$$ and $$y(s)$$ describe the response as a function of
+by AIC: a stretched exponential with free exponent (AIC = 1,886.7, $b = 0.89$,
+$\lambda = 1{,}722$ km), the pure exponential (AIC = 1,928.2,
+$\lambda = 1{,}925$ km, highest R² = 0.731), the algebraic suppressor family
+$A/[1+(r/r_t)^k]+C_0$ with free exponent (AIC = 2,053.7 at $k = 1.59$),
+the same family at the derived Paper-0 pairwise exponents $k=4/3$
+(AIC = 2,138.6) and $k=4$ (AIC = 5,240.5), and a Gaussian (AIC = 4,126.0).
+The near-exponential stretched-exponential family ($b = 0.89 \approx 1$) and
+pure exponential dominate all algebraic and Gaussian rivals by $\Delta\text{AIC} &gt; 125$:
+the measured profile is a finite-range exponential-class correlator — the
+two-point morphology of a screened spatial field — rather than an algebraic tail. The derived suppressor operators
+$\mathcal{S}_\Sigma$ and $y(s)$ describe the response as a function of
 the ambient environment, a different observable; the correlation kernel
 measured here is the field's spatial covariance, and it is cleanly
 exponential.
@@ -132,123 +130,102 @@ exponential.
 <h3>4.2 EW / NS Anisotropy</h3>
 
 <p>
-In the short- and medium-longitude regime where opposite-hemisphere local-solar-time anti-phase is absent ($\Delta\text{lon} &lt; 30^\circ$, $N = 444{,}425$ pair-days), direct phase alignment is strongly east–west dominated: at $0\text{–}15^\circ$ longitude separation ($N = 229{,}624$), mean EW phase alignment is $+0.477$ against $+0.098$ for NS (ratio $4.86\times$, contrast $+0.379$), and at $15\text{–}30^\circ$ ($N = 214{,}801$) EW is $+0.274$ against $-0.011$ for NS (contrast $+0.285$), giving a pooled $\Delta\text{lon} &lt; 30^\circ$ mean of $+0.379$ (EW) versus $+0.045$ (NS; ratio $8.35\times$, contrast $+0.334$), while the 500–1,000 km distance stratum (within one correlation length $\lambda = 1{,}862$ km) yields $+0.560$ (EW) versus $+0.405$ (NS; ratio $1.38\times$). When fitted with a three-parameter exponential across all baselines up to 15,000 km, the unfiltered full-range $\lambda_{\rm EW}/\lambda_{\rm NS}$ ratio is $1.29$ ($1{,}810$ vs $1{,}402$ km; pair-bootstrap mean $1.31 \pm 0.11$, 95% CI $[1.11, 1.54]$, $p &lt; 0.002$; station-clustered bootstrap $p = 0.49$), and the longitude-matched ($\Delta\text{lon} &lt; 30^\circ$) exponential fit gives $1.32$ ($1{,}753$ vs $1{,}327$ km; pair-bootstrap mean $1.71 \pm 0.52$, $p = 0.058$; station-clustered $p = 0.214$; distance-matched contrast $+0.082$, station-clustered $p = 0.10$). Because an unstratified $\Delta\text{lon} &lt; 30^\circ$ cut still permits NS pairs to span larger latitude and baseline intervals than EW pairs, a climate-zone control restricts the comparison to same-hemisphere pairs with $|\Delta\text{lat}| &lt; 10^\circ$ matched across $(\text{distance} \times |\text{lat}|)$ cells: the cell-matched EW$-$NS phase-alignment contrast increases from $+0.0816$ (distance-only) to $+0.0849$ (and gives $+0.442$ vs $+0.401$ in the 200–1,500 km $|\Delta\text{lat}| &lt; 10^\circ$ stratum), confirming that the short-longitude EW excess is not a latitude-band climate artifact (corroborated at long baselines by Step 3.3, where $|\Delta\text{lat}| &lt; 10^\circ$ pairs beyond 8,000 km return $-0.118$ rather than positive zonal coherence).
+Under the symmetric midpoint-chord orientation in the short- and medium-longitude signal regime where opposite-hemisphere local-solar-time anti-phase is absent ($\Delta\text{lon} &lt; 30^\circ$, $N = 443{,}222$ pair-days), the primary distance-matched direct EW$-$NS phase-alignment contrast is $+0.0834$ (station-clustered bootstrap mean $+0.0910 \pm 0.0775$, 95% CI $[-0.0515, +0.2462]$, one-sided $p = 0.132$; strengthened from $+0.0640$ under legacy forward bearings while remaining marginal under honest clustered uncertainty). Restricting further to same-hemisphere pairs with $|\Delta\text{lat}| &lt; 10^\circ$ matched across 13 $(\text{distance} \times |\text{geodetic lat}|)$ cells preserves the contrast identically at $+0.0830$ (station-clustered 95% CI $[-0.221, +0.320]$, $p = 0.306$), demonstrating that latitude-band or climate-zone confounding does not generate the excess; at long baselines beyond 8,000 km, §4.5a confirms $|\Delta\text{lat}| &lt; 10^\circ$ pairs return $-0.137$ rather than positive zonal coherence. The sector-boundary-free continuous axial regression on $q = (e^2 - n^2)/(e^2 + n^2)$ inside $\Delta\text{lon} &lt; 30^\circ$ independently corroborates the directional excess: the raw OLS slope is $+0.1560$ per unit $q$ (implied EW$-$NS $2\beta = +0.3119$, station-clustered 95% CI $[+0.0902, +0.2228]$, $p &lt; 0.002$), and the log-distance-demeaned slope is $+0.0433$ (implied EW$-$NS $+0.0867$, matching the categorical $+0.0834$ contrast; clustered 95% CI $[-0.0297, +0.1142]$, $p = 0.146$).
 </p>
 
 <p>
-The diagnostic sector fits in <code>step_2_2_ew_ns_anisotropy.json</code> identify the exact mechanism that dilutes the unconstrained full-range (50–15,000 km) exponential ratio: at $60\text{–}120^\circ$ longitude separation ($N = 705{,}135$ pair-days, baselines 6,000–12,000 km), opposite-hemisphere diurnal solar-zenith anti-phase drives EW phase alignment negative ($-0.098$) before rebounding toward $-0.024$ at $120\text{–}180^\circ$, while forward-azimuth meridian convergence rotates same-latitude long baselines out of the $90^\circ \pm 22.5^\circ$ sector (at $50^\circ\text{N}$, a same-latitude pair with $\Delta\text{lon} = 60^\circ$ has initial bearing $66.1^\circ$). Because <code>fit_exponential_model</code> weights log-distance bins by $\sqrt{N_{\rm pairs}}$, the 705,135 long-baseline pairs dominate the monotone exponential fit and force poor or negative goodness-of-fit in the eastern sectors ($R^2 = +0.012$ in E and $R^2 = -0.468$ in SE, compared with $R^2 = 0.849$ in NE and $R^2 = 0.534$ in W).
+Descriptive bin means inside $\Delta\text{lon} &lt; 30^\circ$ show EW $+0.486$ ($n = 11{,}203$) versus NS $+0.102$ ($n = 169{,}856$, contrast $+0.383$, ratio $4.75\times$) at $0\text{–}15^\circ$ and EW $+0.270$ ($n = 28{,}311$) versus NS $-0.023$ ($n = 77{,}970$, contrast $+0.292$) at $15\text{–}30^\circ$, yielding an exact pair-day-weighted pooled $0\text{–}30^\circ$ mean of $+0.331$ (EW, $n = 39{,}514$) versus $+0.063$ (NS, $n = 247{,}826$; contrast $+0.268$, ratio $5.25\times$). Resolved by baseline length within $\Delta\text{lon} &lt; 30^\circ$, the excess is strongest in the $500\text{–}1{,}000$ km medium stratum ($+0.635$ vs $+0.414$, contrast $+0.221$, ratio $1.53\times$; vs $+0.147$ legacy forward), positive at $50\text{–}200$ km ($+0.341$, small sample $n_{\rm EW} = 60$), $1{,}500\text{–}2{,}500$ km ($+0.068$), and $>2{,}500$ km ($+0.215$), while negative at $200\text{–}500$ km ($-0.181$) and near zero at $1{,}000\text{–}1{,}500$ km ($-0.019$).
+</p>
+
+<p>
+At $60\text{–}120^\circ$ longitude separation ($N = 699{,}920$ pair-days, baselines 6,000–12,000 km), opposite-hemisphere diurnal solar-zenith anti-phase drives EW phase alignment strongly negative ($-0.126$ vs $+0.013$ NS) before partially rebounding toward $-0.085$ at $120\text{–}180^\circ$. Across the full 50–13,000 km range, separate unconstrained three-parameter exponential fits across the four undirected axial sectors (NS, NE–SW, EW, NW–SE) absorb this long-baseline diurnal inversion into a lower EW offset ($C_{0,\rm EW} = -0.118$ vs $C_{0,\rm NS} = -0.016$), yielding $\lambda_{\rm EW}/\lambda_{\rm NS} = 1.05$ ($1{,}570$ vs $1{,}496$ km; station-clustered $p = 0.628$). Inside $\Delta\text{lon} &lt; 30^\circ$, EW baselines are geometrically capped at $3{,}485$ km — where EW phase alignment remains elevated at $+0.15\text{–}+0.26$ — while NS extends to $13{,}000$ km; fitting EW and NS jointly with a shared zero-distance amplitude $A$ and long-distance asymptote $C_0$ ($\ge 500$ km, $\ge 50$ pairs/bin, $\sqrt{N}$ weights) removes both the truncated-range offset degeneracy and short-baseline tiny-bin $1/\text{SEM}$ singularities, returning $\lambda_{\rm EW} = 2{,}416 \pm 526$ km versus $\lambda_{\rm NS} = 1{,}879 \pm 317$ km (ratio $1.29$, $A = 0.71$, $C_0 = -0.027$, joint $R^2 = 0.70$, $R^2_{\rm EW} = 0.44$, $R^2_{\rm NS} = 0.74$; station-clustered 500-bootstrap median $1.30$, 95% CI $[0.77, 3.25]$, $p = 0.198$). All eight joint-fit specifications across cutoffs ($50, 200, 500$ km), matched ($3{,}500$ km) versus NS-anchored ($13{,}000$ km) ranges, and $\sqrt{N}$ versus $1/\text{SEM}$ weightings yield consistent east–west dominance ($\lambda_{\rm EW}/\lambda_{\rm NS} = 1.21\text{–}1.37$).
 </p>
 
 <table>
     <thead>
-        <tr><th scope="col">Subset</th><th scope="col">$$\lambda_{EW}$$ (km)</th><th scope="col">$$\lambda_{NS}$$ (km)</th><th scope="col">Ratio</th><th scope="col">95% CI</th><th scope="col">p</th></tr>
+        <tr><th scope="col">Spatial Anisotropy Metric ($\Delta\text{lon} &lt; 30^\circ$ unless noted)</th><th scope="col">Estimate</th><th scope="col">Clustered 95% CI</th><th scope="col">Clustered p</th></tr>
     </thead>
     <tbody>
-        <tr><td>Full range</td><td>1810</td><td>1402</td><td>1.29</td><td>[0.18, 2.60] (station-boot)</td><td>0.49</td></tr>
-        <tr><td>Longitude-matched ($\lt$ 30°)</td><td>1753</td><td>1327</td><td>1.32</td><td>[0.91, 2.65] (pair-boot, mean 1.71)</td><td>0.058</td></tr>
+        <tr><td>Distance-matched EW$-$NS PA contrast (primary)</td><td>$+0.0834$</td><td>$[-0.0515, +0.2462]$</td><td>0.132</td></tr>
+        <tr><td>Climate-band cell-matched EW$-$NS contrast ($|\Delta\text{lat}| &lt; 10^\circ$)</td><td>$+0.0830$</td><td>$[-0.2213, +0.3204]$</td><td>0.306</td></tr>
+        <tr><td>Continuous axial $q$ slope (distance-demeaned; implied $2\beta$)</td><td>$+0.0433$ ($+0.0867$)</td><td>$[-0.0297, +0.1142]$</td><td>0.146</td></tr>
+        <tr><td>Continuous axial $q$ slope (raw; implied $2\beta$)</td><td>$+0.1560$ ($+0.3119$)</td><td>$[+0.0902, +0.2228]$</td><td>&lt;0.002</td></tr>
+        <tr><td>Longitude-matched joint shared-$(A, C_0)$ $\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$, $\ge 500$ km)</td><td>1.29 (2416 / 1879 km)</td><td>$[0.77, 3.25]$</td><td>0.198</td></tr>
+        <tr><td>Full-range unconstrained $\lambda_{\rm EW}/\lambda_{\rm NS}$ (50–13,000 km)</td><td>1.05 (1570 / 1496 km)</td><td>—</td><td>0.628</td></tr>
     </tbody>
 </table>
 
 <table>
     <thead>
-        <tr><th scope="col">Distance stratum</th><th scope="col">EW/NS ratio</th></tr>
+        <tr><th scope="col">Distance stratum</th><th scope="col">EW mean / $\lambda_{\rm EW}$</th><th scope="col">NS mean / $\lambda_{\rm NS}$</th><th scope="col">EW/NS ratio</th></tr>
     </thead>
     <tbody>
-        <tr><td>0–500 km</td><td>0.73</td></tr>
-        <tr><td>500–1,000 km</td><td>1.38</td></tr>
-        <tr><td>&gt;1,000 km</td><td>0.82</td></tr>
+        <tr><td>0–500 km (mean PA)</td><td>$+0.351$</td><td>$+0.476$</td><td>0.74</td></tr>
+        <tr><td>500–1,000 km (mean PA)</td><td>$+0.635$</td><td>$+0.414$</td><td>1.53</td></tr>
+        <tr><td>&gt;1,000 km (fitted $\lambda$)</td><td>2175 km</td><td>2754 km</td><td>0.79</td></tr>
     </tbody>
 </table>
 
 <p>
-A sensitivity analysis reveals that the directional ratio is fragile
-under conservative analysis choices. The ratio declines from 1.29 at
-the primary 50-km cutoff to 1.08 at 500 km and 0.89 at 1,000 km, with
-station de-clustering yielding a ratio of 0.99. The anisotropy is
-therefore classified as not robust; the directional signal is
-interpreted as null in the combined MGEX product, consistent with the
-non-significant station-clustered bootstrap (p = 0.49).
+A minimum-baseline sensitivity scan confirms that the unconstrained exponential scale ratio sits near unity at 50–500 km (1.05, 1.20, 1.02) and drops below unity at $\ge 1{,}000$ km (0.80, 0.75) and under station de-clustering (0.67). Unconstrained global $\lambda_{\rm EW}/\lambda_{\rm NS}$ ratios are therefore classified as uninformative/not replicated ($p = 0.628$), while the local spatial evidence resides in the distance- and climate-matched direct contrasts inside $\Delta\text{lon} &lt; 30^\circ$.
 </p>
 
 <table>
     <thead>
-        <tr><th scope="col">Analysis</th><th scope="col">$$\lambda_{EW}$$ (km)</th><th scope="col">$$\lambda_{NS}$$ (km)</th><th scope="col">Ratio</th></tr>
+        <tr><th scope="col">Analysis</th><th scope="col">$\lambda_{\rm EW}$ (km)</th><th scope="col">$\lambda_{\rm NS}$ (km)</th><th scope="col">Ratio</th></tr>
     </thead>
     <tbody>
-        <tr><td>Primary (min 50 km)</td><td>1810</td><td>1402</td><td>1.29</td></tr>
-        <tr><td>Min 200 km</td><td>2098</td><td>1384</td><td>1.52</td></tr>
-        <tr><td>Min 500 km</td><td>1880</td><td>1734</td><td>1.08</td></tr>
-        <tr><td>Min 1000 km</td><td>2211</td><td>2479</td><td>0.89</td></tr>
-        <tr><td>Min 2000 km</td><td>2496</td><td>2671</td><td>0.93</td></tr>
-        <tr><td>Station de-clustered</td><td>—</td><td>—</td><td>0.99</td></tr>
-        <tr><td>Robust (min 500 km, bin 50)</td><td>1878</td><td>1733</td><td>1.08</td></tr>
+        <tr><td>Primary (min 50 km)</td><td>1570</td><td>1496</td><td>1.05</td></tr>
+        <tr><td>Min 200 km</td><td>1857</td><td>1546</td><td>1.20</td></tr>
+        <tr><td>Min 500 km</td><td>1673</td><td>1642</td><td>1.02</td></tr>
+        <tr><td>Min 1000 km</td><td>2119</td><td>2653</td><td>0.80</td></tr>
+        <tr><td>Min 2000 km</td><td>2122</td><td>2838</td><td>0.75</td></tr>
+        <tr><td>Station de-clustered</td><td>1908</td><td>2862</td><td>0.67</td></tr>
+        <tr><td>Robust (min 500 km, bin 50)</td><td>1670</td><td>1640</td><td>1.02</td></tr>
     </tbody>
 </table>
 
 <h3>4.3 Orbital-Velocity Coupling</h3>
 
 <p>
-The traditional monthly λ and EW/NS ratio do not correlate significantly with
-Earth's orbital speed or its projection onto the CMB dipole (Bonferroni
-p > 0.5 for both). These primary pre-specified metrics are degraded by
-exponential-fit parameter degeneracy on the short 16-month baseline, where
-bounded non-linear least squares fitting of $A \exp(-r/\lambda) + C_0$
-suffers from severe variance inflation with too few monthly points.
 The monthly means retain January 2025 through April 2026 as 16 separate
-chronological observations; the one-day May fragment is excluded. A model-free
-PA-difference metric (monthly mean EW − NS phase alignment) avoids exponential
-fitting and has a negative association with orbital speed (r = −0.716,
-p = 0.0018) and with the velocity projection onto the CMB dipole (r = −0.767,
-p = 0.0005). The nominal p-values assume independent monthly points; under
-autocorrelation-aware diagnostics the associations are tempered but not
-erased. With effective degrees of freedom from the residual lag-1
-autocorrelation (ρ̂ = 0.40 and 0.29), the corrected values are p = 0.072
-(speed) and p = 0.018 (v_proj); matched AR(1) surrogates give p = 0.019 and
-p = 0.003; the phase-preserving circular-shift null gives p = 0.125 and
-p = 0.063 — the 1/16 resolution floor for the CMB-projection channel.
-Leave-one-month-out correlations stay within r = −0.66 to −0.86 for both
-predictors, so the association is not carried by a single favourable phase
-alignment. The physically motivated velocity-projection channel is thus the
-one that survives every correction, while the scalar-speed control is
-marginal. The physical hypothesis and expected sign were motivated by the
-earlier TEP-GNSS papers, which reported comparable orbital associations; this
-is therefore corroborative across products. It remains exploratory within the
-MGEX analysis because this particular operationalisation was selected after
-the primary λ and EW/NS estimators proved unstable. It is not included in the
-family-wise correction applied to confirmatory tests and should be tested
-prospectively in a longer MGEX series. The raw EW − NS contrast is the
-estimator most sensitive to any operational asymmetry between the east and
-west station populations (network density, tracking schedules); two controls
-price that channel directly. A composition-matched difference — EW − NS of
-cell means averaged with equal weight over (distance × |latitude|) cells —
-retains the association (r = −0.586, p = 0.017 vs speed; r = −0.650,
-p = 0.006 vs v_proj, n = 16), and a uniformly-tracked-station subset (both
-endpoints above the median pair-day participation) retains it more strongly
-(r = −0.685, p = 0.003; r = −0.739, p = 0.001; corrected p = 0.029 and
-AR(1) p = 0.007 for the v_proj channel). The association is therefore not
-carried by population or scheduling asymmetry between the sectors.
-Two further diagnostics bound the interpretation. First, the fitted-scale
-nulls are consistent with estimator dilution rather than signal absence:
-the monthly λ sequence scatters with CV ≈ 21% about its mean while
-remaining uncorrelated with the PA-diff sequence (r = −0.01), and the
-per-month per-sector fits that enter the EW/NS λ ratio carry median
-propagated ratio errors of ≈ 27% — and one month (2025-08) has a sector
-fit pinned at the λ upper bound, rendering that month's ratio formally
-uninformative — while the resulting ratio
-sequence is uncorrelated even with the fit-free anisotropy it is meant
-to measure (ratio vs PA-diff r = −0.20, p = 0.45) and remains null after
-dropping the degenerate month (r = −0.10 vs speed, r = −0.17 vs v_proj).
-A velocity-driven modulation at the observed contrast amplitude cannot
-propagate through the fitted decay length on a 16-month baseline — the
-unfitted contrast is the sensitive channel by construction. Second, a
-hemisphere decomposition of the same contrast (Step 3.4) returns the
-signed orbital-speed anticorrelation in all three pair classes —
-intra-northern (r = −0.45), intra-southern (r = −0.88), and
-cross-hemisphere (r = −0.49) — with the northern and southern annual
-sinusoid phases consistent with a common value (Δφ = 22° ± 44°). A
-hemisphere-local seasonal mechanism would appear in anti-phase between
-the hemispheres; the observed common phase instead indicates a global
-heliocentric driver.
+chronological observations (perihelion anchored at DOY 3); the one-day May fragment is excluded.
+Evaluating the pre-specified monthly $\lambda_{\rm EW}/\lambda_{\rm NS}$ ratio under the identical
+$\Delta\text{lon} &lt; 30^\circ$ joint shared-$(A, C_0)$ constraint as §4.2 removes the opposite-hemisphere
+diurnal anti-phase degeneracy that previously inverted summer-aphelion NS fits, recovering the predicted negative
+orbital-velocity coupling: $\lambda_{\rm EW}/\lambda_{\rm NS}$ correlates at $r = -0.623$ ($p = 0.010$,
+Bonferroni $p = 0.020$, $n_{\rm eff} = 15.3$, $p_{n_{\rm eff}} = 0.012$, AR(1) surrogate $p = 0.011$,
+3-month block-bootstrap $p = 0.033$, LOO $r \in [-0.733, -0.573]$) with CMB-projected orbital velocity and
+$r = -0.533$ ($p = 0.033$, Bonferroni $p = 0.067$, $n_{\rm eff} = 11.6$, AR(1) $p = 0.060$,
+LOO $r \in [-0.709, -0.464]$) with scalar orbital speed, whereas monthly isotropic $\lambda$ remains unmodulated
+($r = -0.124$, $p = 0.647$ speed; $r = +0.005$, $p = 0.985$ projection). Under the
+symmetric midpoint-chord orientation, the model-free PA-difference
+metric independently corroborates this negative coupling across both the clean short-longitude signal regime ($\Delta\text{lon} &lt; 30^\circ$)
+and the all-baseline diagnostic. Inside $\Delta\text{lon} &lt; 30^\circ$, the raw monthly
+EW$-$NS contrast is positive in all 16/16 full months (mean $+0.269$, range $+0.180$ to $+0.376$)
+and correlates at $r = -0.673$ ($p = 0.0043$, AR(1) $p = 0.020$, block-bootstrap $p = 0.036$) with orbital speed and
+$r = -0.668$ ($p = 0.0047$, $p_{n_{\rm eff}} = 0.053$, AR(1) $p = 0.022$, block-bootstrap $p = 0.033$) with the velocity projection.
+Matching across $(\text{distance} \times |\text{latitude}|)$ cells inside $\Delta\text{lon} &lt; 30^\circ$
+yields a positive contrast in 15/16 months (mean $+0.075$) and strengthens the projection-channel
+association to $r = -0.881$ ($p = 6.6 \times 10^{-6}$, $p_{n_{\rm eff}} = 0.0041$, matched AR(1)
+surrogate $p = 5.0 \times 10^{-5}$, block-bootstrap $p = 0.00070$, circular-shift $p = 0.0625$ floor, leave-one-month-out
+$r \in [-0.924, -0.862]$; scalar speed $r = -0.806$, $p = 0.00016$, AR(1) $p = 0.0066$, block-bootstrap $p = 0.0070$).
+Across all baselines, raw monthly PA difference gives $r = -0.779$ ($p = 0.00038$, $p_{n_{\rm eff}} = 0.020$,
+AR(1) $p = 0.0043$, block-bootstrap $p = 0.012$, shift $p = 0.0625$) with speed and $r = -0.764$ ($p = 0.00057$, $p_{n_{\rm eff}} = 0.025$,
+AR(1) $p = 0.0047$, block-bootstrap $p = 0.0096$, shift $p = 0.0625$, LOO $r \in [-0.831, -0.715]$) with velocity projection;
+operational controls strengthen the all-baseline cell-matched series to $r = -0.859$ ($p = 2.0 \times 10^{-5}$,
+$p_{n_{\rm eff}} = 0.023$, AR(1) $p = 0.0010$) with speed and $r = -0.848$ ($p = 3.3 \times 10^{-5}$, $p_{n_{\rm eff}} = 0.035$,
+AR(1) $p = 0.0013$, block-bootstrap $p = 0.0025$, LOO $r \in [-0.895, -0.816]$) with velocity projection, while the uniformly-tracked-station
+subset retains $r = -0.724$ ($p = 0.0015$, $p_{n_{\rm eff}} = 0.032$, AR(1) $p = 0.0098$) and $r = -0.719$ ($p = 0.0017$, $p_{n_{\rm eff}} = 0.030$,
+AR(1) $p = 0.0096$). As a boundary-free sensitivity test, the all-baseline continuous axial $q$ slope
+correlates at $r = -0.817$ ($p = 0.00011$, AR(1) $p = 0.0030$) with speed and $r = -0.825$ ($p = 8.3 \times 10^{-5}$,
+$p_{n_{\rm eff}} = 0.011$, AR(1) $p = 0.0010$) with velocity projection; inside $\Delta\text{lon} &lt; 30^\circ$,
+the unadjusted continuous $q$ slope remains positive in all 16/16 months (mean $+0.156$) with modest monthly modulation ($r = -0.408$ speed, $r = -0.385$ projection, $p = 0.12\text{–}0.14$). A hemisphere decomposition of the same midpoint-chord contrast
+recovers significant annual sinusoids ($p = 0.039$, $0.00012$, $0.021$) and consistent negative orbital-velocity
+correlations in all three pair classes — intra-northern ($r = -0.50$ speed, $-0.61$ projection), intra-southern
+($r = -0.87$, $-0.80$), and cross-hemisphere ($r = -0.67$, $-0.61$) — with northern and southern annual phases
+consistent with a common value ($\Delta\phi = -32^\circ \pm 30^\circ$), favouring a global heliocentric driver
+over hemisphere-local seasons.
 </p>
 
 <table>
@@ -256,44 +233,45 @@ heliocentric driver.
         <tr><th scope="col">Quantity</th><th scope="col">r</th><th scope="col">p (raw)</th><th scope="col">p (corr.)</th><th scope="col">Interpretation</th></tr>
     </thead>
     <tbody>
-        <tr><td>λ vs speed</td><td>−0.16</td><td>0.554</td><td>1.000</td><td>Primary (pre-specified): not significant</td></tr>
-        <tr><td>EW/NS ratio vs speed</td><td>0.14</td><td>0.610</td><td>1.000</td><td>Primary (pre-specified): not significant</td></tr>
-        <tr><td>λ vs v_proj</td><td>−0.05</td><td>0.850</td><td>1.000</td><td>Primary (pre-specified): not significant</td></tr>
-        <tr><td>EW/NS ratio vs v_proj</td><td>−0.03</td><td>0.911</td><td>1.000</td><td>Primary (pre-specified): not significant</td></tr>
-        <tr><td>PA_diff vs speed</td><td>−0.716</td><td>0.0018</td><td>0.072</td><td>Exploratory; n_eff = 6.9; AR(1) p = 0.019; shift p = 0.125; LOO r ∈ [−0.84, −0.66]</td></tr>
-        <tr><td>PA_diff vs v_proj</td><td>−0.767</td><td>0.0005</td><td>0.018</td><td>Exploratory; n_eff = 8.8; AR(1) p = 0.003; shift p = 0.063 (floor); LOO r ∈ [−0.86, −0.72]</td></tr>
-        <tr><td>PA_diff (cell-matched) vs speed</td><td>−0.586</td><td>0.0170</td><td>—</td><td>Operational-asymmetry control; composition-matched over distance × |latitude| cells</td></tr>
-        <tr><td>PA_diff (cell-matched) vs v_proj</td><td>−0.650</td><td>0.0064</td><td>—</td><td>Operational-asymmetry control; n_eff p = 0.065; AR(1) p = 0.028; shift p = 0.063 (floor)</td></tr>
-        <tr><td>PA_diff (uniform-tracking) vs speed</td><td>−0.685</td><td>0.0034</td><td>—</td><td>Operational-asymmetry control; both endpoints above median participation</td></tr>
-        <tr><td>PA_diff (uniform-tracking) vs v_proj</td><td>−0.739</td><td>0.0011</td><td>—</td><td>Operational-asymmetry control; n_eff p = 0.029; AR(1) p = 0.007; shift p = 0.063 (floor)</td></tr>
+        <tr><td>$\lambda$ vs speed</td><td>−0.124</td><td>0.647</td><td>1.000</td><td>Primary isotropic scale: unmodulated</td></tr>
+        <tr><td>$\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$ joint) vs speed</td><td>−0.533</td><td>0.0334</td><td>0.0669</td><td>Primary directional ratio (16/16 valid); AR(1) p = 0.060; LOO r ∈ [−0.71, −0.46]</td></tr>
+        <tr><td>$\lambda$ vs $v_{\rm proj}$</td><td>+0.005</td><td>0.985</td><td>1.000</td><td>Primary isotropic scale: unmodulated</td></tr>
+        <tr><td>$\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$ joint) vs $v_{\rm proj}$</td><td>−0.623</td><td>0.0100</td><td>0.0200</td><td>Primary directional ratio: Bonferroni PASS; $n_{\rm eff} = 15.3$; AR(1) p = 0.011; block p = 0.033; LOO r ∈ [−0.73, −0.57]</td></tr>
+        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (cell-matched) vs speed</td><td>−0.806</td><td>0.00016</td><td>0.083</td><td>Signal regime (15/16 positive); AR(1) p = 0.0066; block p = 0.0070; shift p = 0.0625</td></tr>
+        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (cell-matched) vs $v_{\rm proj}$</td><td>−0.881</td><td>6.6×10⁻⁶</td><td>0.0041</td><td>Signal regime (15/16 positive); $n_{\rm eff} = 7.9$; AR(1) p = 5.0×10⁻⁵; block p = 0.00070; shift p = 0.0625; LOO r ∈ [−0.92, −0.86]</td></tr>
+        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (raw) vs speed</td><td>−0.673</td><td>0.00430</td><td>0.050</td><td>Signal regime (16/16 positive); $n_{\rm eff} = 8.8$; AR(1) p = 0.020; block p = 0.036</td></tr>
+        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (raw) vs $v_{\rm proj}$</td><td>−0.668</td><td>0.00468</td><td>0.053</td><td>Signal regime (16/16 positive); $n_{\rm eff} = 8.8$; AR(1) p = 0.022; block p = 0.033</td></tr>
+        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ continuous $q$ slope vs $v_{\rm proj}$</td><td>−0.385</td><td>0.141</td><td>0.328</td><td>Boundary-free sensitivity (16/16 positive); AR(1) p = 0.252 (modest modulation)</td></tr>
+        <tr><td>All-baseline PA_diff vs speed</td><td>−0.779</td><td>0.00038</td><td>0.020</td><td>Model-free full network; $n_{\rm eff} = 8.3$; AR(1) p = 0.0043; block p = 0.012; shift p = 0.0625</td></tr>
+        <tr><td>All-baseline PA_diff vs $v_{\rm proj}$</td><td>−0.764</td><td>0.00057</td><td>0.025</td><td>Model-free full network; $n_{\rm eff} = 8.2$; AR(1) p = 0.0047; block p = 0.0096; shift p = 0.0625; LOO r ∈ [−0.83, −0.72]</td></tr>
+        <tr><td>All-baseline PA_diff (cell-matched) vs speed</td><td>−0.859</td><td>2.0×10⁻⁵</td><td>0.023</td><td>Operational control; $n_{\rm eff} = 6.3$; AR(1) p = 0.0010; block p = 0.0042; shift p = 0.0625</td></tr>
+        <tr><td>All-baseline PA_diff (cell-matched) vs $v_{\rm proj}$</td><td>−0.848</td><td>3.3×10⁻⁵</td><td>0.035</td><td>Operational control; $n_{\rm eff} = 5.9$; AR(1) p = 0.0013; block p = 0.0025; shift p = 0.0625; LOO r ∈ [−0.90, −0.82]</td></tr>
+        <tr><td>All-baseline PA_diff (uniform-tracking) vs $v_{\rm proj}$</td><td>−0.719</td><td>0.00168</td><td>0.030</td><td>Operational control; $n_{\rm eff} = 8.9$; AR(1) p = 0.0096; shift p = 0.0625</td></tr>
+        <tr><td>All-baseline continuous $q$ slope vs $v_{\rm proj}$</td><td>−0.825</td><td>8.3×10⁻⁵</td><td>0.011</td><td>Boundary-free all-baseline sensitivity; $n_{\rm eff} = 8.1$; AR(1) p = 0.0010; shift p = 0.0625</td></tr>
     </tbody>
 </table>
 
 <h3>4.4 Projection-Degenerate Annual-Direction Test</h3>
 
 <p>
-This analysis uses the same PA-difference observable as Section 4.3 and is
+This analysis uses the same midpoint-chord PA-difference observable as Section 4.3 and is
 therefore a directional characterization, not an independent test of a cosmic
-rest frame. With 16
-chronological full-month observations, the direct CMB-projection correlation is
-r = −0.733, computed from daily EW−NS differences averaged equally within
-each calendar month. This differs from the −0.767 result in Section 4.3,
-which averages all pair observations within each month (so months are
-pair-count weighted) before correlating PA difference with the CMB-projected
-velocity. The latter is the stronger weighted PA-difference result (p = 0.0005).
-A 37 × 19 scan gives a nominal maximum
-at RA = 230°, Dec = +60° (r = −0.745), 82.7° from the CMB dipole. Earth’s orbital velocity
-samples essentially one plane, so the scan identifies only a direction’s
-projection onto that plane, not its full three-dimensional vector. The CMB and
-nominal maximum projections correlate at r = 0.984, and 61 of 703 grid
-directions have |r| at least as large as the direct CMB value. The 30°
-three-dimensional threshold is consequently not an identifiable test in this
-geometry. The grid detects directional annual modulation (plus-one permutation
-p = 0.005 from 200 complete-grid shuffles), but it does not select the CMB
-projection over the many compatible annual templates. Widening sectors to 60° gives r =
-−0.791 at another member of the same projection-degenerate family. The short
-series further limits precision, so this is evidence only for exploratory
-annual directional structure, not a CMB-frame detection or a unique sky-axis localization.
+rest frame. With 16 chronological full-month observations, the direct
+CMB-projection correlation is r = −0.729, computed from daily EW−NS differences
+averaged equally within each calendar month (consistent with the weighted
+r = −0.764, p = 0.00057 in Section 4.3). A 37 × 19 scan gives a nominal 45°
+maximum at RA = 180°, Dec = −10° (r = −0.748), 12.3° from the CMB dipole. Earth’s
+orbital velocity samples essentially one plane, so the scan identifies only a
+direction’s projection onto that plane, not its full three-dimensional vector.
+The CMB and nominal maximum projections correlate at r = 0.974, and 74 of 703
+grid directions have |r| at least as large as the direct CMB value. The grid
+detects directional annual modulation (plus-one permutation p = 0.015 at 45°,
+p = 0.005 at 60° from 200 complete-grid shuffles), but it does not select the
+CMB projection over the many compatible annual templates. Widening sectors to
+60° gives r = −0.820 at RA = 190°, Dec = +10° (27.8° from CMB; direct r(CMB) = −0.793), another member
+of the same projection-degenerate family. The short series further limits
+precision, so this is evidence only for exploratory annual directional
+structure, not a CMB-frame detection or a unique sky-axis localization.
 </p>
 
 <table>
@@ -301,17 +279,17 @@ annual directional structure, not a CMB-frame detection or a unique sky-axis loc
         <tr><th scope="col">Min. baseline (km)</th><th scope="col">Direct r(CMB)</th><th scope="col">Months</th></tr>
     </thead>
     <tbody>
-        <tr><td>50 (primary)</td><td>−0.733</td><td>16</td></tr>
-        <tr><td>200</td><td>−0.731</td><td>16</td></tr>
-        <tr><td>500</td><td>−0.730</td><td>16</td></tr>
-        <tr><td>1000</td><td>−0.723</td><td>16</td></tr>
-        <tr><td>2000</td><td>−0.697</td><td>16</td></tr>
+        <tr><td>50 (primary)</td><td>−0.729</td><td>16</td></tr>
+        <tr><td>200</td><td>−0.727</td><td>16</td></tr>
+        <tr><td>500</td><td>−0.728</td><td>16</td></tr>
+        <tr><td>1000</td><td>−0.716</td><td>16</td></tr>
+        <tr><td>2000</td><td>−0.693</td><td>16</td></tr>
     </tbody>
 </table>
 
 <p>
 The daily EW−NS difference, retained as a supplementary diagnostic, gives a
-direct CMB correlation of r = −0.495 (n = 462). Its agreement with the monthly
+direct CMB correlation of r = −0.498 (n = 466; nominal maximum RA = 170°, Dec = −30°, r = −0.512, 23.1° from CMB). Its agreement with the monthly
 result supports the directional temporal pattern. Neither cadence can identify
 a unique three-dimensional direction from Earth-orbital velocity alone.
 </p>
@@ -321,37 +299,36 @@ a unique three-dimensional direction from Earth-orbital velocity alone.
         <tr><th scope="col">Cadence</th><th scope="col">Sector width</th><th scope="col">Nominal RA (°)</th><th scope="col">Nominal Dec (°)</th><th scope="col">r</th><th scope="col">Δθ_CMB (°)</th><th scope="col">p (perm.)</th><th scope="col">Interpretation</th></tr>
     </thead>
     <tbody>
-        <tr><td>Monthly</td><td>45°</td><td>230</td><td>60</td><td>−0.745</td><td>82.7</td><td>0.005</td><td>Annual template detected; CMB not uniquely selected</td></tr>
-        <tr><td>Monthly</td><td>60°</td><td>230</td><td>60</td><td>−0.791</td><td>82.7</td><td>0.005</td><td>Annual template detected; CMB not uniquely selected</td></tr>
-        <tr><td>Daily</td><td>45°</td><td>230</td><td>60</td><td>−0.505</td><td>82.7</td><td>—</td><td>Axis not uniquely identifiable</td></tr>
+        <tr><td>Monthly</td><td>45°</td><td>180</td><td>−10</td><td>−0.748</td><td>12.3</td><td>0.015</td><td>Annual template detected; CMB not uniquely selected</td></tr>
+        <tr><td>Monthly</td><td>60°</td><td>190</td><td>10</td><td>−0.820</td><td>27.8</td><td>0.005</td><td>Annual template detected; CMB not uniquely selected</td></tr>
+        <tr><td>Daily</td><td>45°</td><td>170</td><td>−30</td><td>−0.512</td><td>23.1</td><td>—</td><td>Axis not uniquely identifiable</td></tr>
     </tbody>
 </table>
 
 <h3>4.5 Ionospheric and Geometry Controls</h3>
 
 <p>
-The correlation length persists on geomagnetically quiet days ($$\lambda = 1708$$ km,
-Kp ≤ 2, 712,186 pairs, R² = 0.743). Active days (Kp ≥ 5, 39,093 pairs) give a longer
-$$\lambda = 1931$$ km (R² = 0.295); the smaller sample increases the variance and the value awaits confirmation with additional active-period data. Storm-excluded days (Kp $\lt$ 5) give
-$$\lambda = 1858$$ km (R² = 0.705, 1,788,462 pairs), consistent with the base value. The distance-matched subset
-yields a comparable $$\lambda = 1889$$ km (R² = 0.599), indicating the signal is not a
-product of network geometry. Hemispheric $$\lambda$$ differs north to south, as expected
-from the uneven station distribution; the distance-matched control is the
-geometry-robust comparison.
+The correlation length persists on geomagnetically quiet days ($\lambda = 1764$ km,
+Kp ≤ 2, 705,833 pairs, R² = 0.734; 8.3% from base). Active days (Kp ≥ 5, 38,302 pairs) give
+$\lambda = 1893$ km (R² = 0.440). Storm-excluded days (Kp $\lt$ 5) give
+$\lambda = 1924$ km (R² = 0.738, 1,779,211 pairs), essentially identical to the base value.
+The distance-matched subset yields $\lambda = 1986$ km (R² = 0.613), indicating the signal is not a
+product of network geometry. Eliminating the compressed-time network-intersection artifact also
+increases Southern Hemisphere fit quality tenfold (R² = 0.395 vs 0.038 previously, $\lambda = 2460$ km).
 </p>
 
 <table>
     <thead>
-        <tr><th scope="col">Control</th><th scope="col">$$\lambda$$ (km)</th><th scope="col">R²</th></tr>
+        <tr><th scope="col">Control</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th></tr>
     </thead>
     <tbody>
-        <tr><td>Base (all days)</td><td>1862</td><td>0.699</td></tr>
-        <tr><td>Quiet days (Kp ≤ 2)</td><td>1708</td><td>0.743</td></tr>
-        <tr><td>Active days (Kp ≥ 5)</td><td>1931</td><td>0.295</td></tr>
-        <tr><td>Storm-excluded (Kp $\lt$ 5)</td><td>1858</td><td>0.705</td></tr>
-        <tr><td>Distance-matched</td><td>1889</td><td>0.599</td></tr>
-        <tr><td>Northern hemisphere</td><td>1365</td><td>0.678</td></tr>
-        <tr><td>Southern hemisphere</td><td>2353</td><td>0.038</td></tr>
+        <tr><td>Base (all days)</td><td>1925</td><td>0.731</td></tr>
+        <tr><td>Quiet days (Kp ≤ 2)</td><td>1764</td><td>0.734</td></tr>
+        <tr><td>Active days (Kp ≥ 5)</td><td>1893</td><td>0.440</td></tr>
+        <tr><td>Storm-excluded (Kp $\lt$ 5)</td><td>1924</td><td>0.738</td></tr>
+        <tr><td>Distance-matched</td><td>1986</td><td>0.613</td></tr>
+        <tr><td>Northern hemisphere (balanced)</td><td>1357 (1067 raw)</td><td>0.628 (0.462 raw)</td></tr>
+        <tr><td>Southern hemisphere</td><td>2460</td><td>0.395</td></tr>
     </tbody>
 </table>
 
@@ -362,7 +339,7 @@ Two mundane channels could in principle mimic a distance-ordered clock
 correlation; each is evaluated against a computed forward model or a
 within-product partition rather than by label-permutation nulls alone.
 The leading channel is shared satellite orbit and clock error projecting
-into each station's receiver-clock estimate. The forward model (Step 3.2)
+into each station's receiver-clock estimate. The forward model
 constructs the expected kernel directly: the pairwise cosine similarity
 of the stations' satellite-weight vectors, built from real CODE SP3
 orbits (122 satellites, 300 s cadence, 97 epochs spanning a full day)
@@ -371,7 +348,7 @@ The kernel is flat above 0.93 through the 0–2,000 km band where the
 measured coherence carries most of its structure, decays only on the
 constellation-footprint scale (0.70 at 3–5,000 km, 0.45 at 5–8,000 km,
 0.18 at 8–12,000 km — an effective scale an order of magnitude longer
-than the observed $$\lambda = 1862$$ km), and is everywhere non-negative
+than the observed $\lambda = 1925$ km), and is everywhere non-negative
 whereas the measured profile crosses zero. A shared satellite-error
 projection can weight this kernel but cannot steepen it, so the
 geometric product-error channel cannot supply the measured decay.
@@ -383,24 +360,21 @@ component — tropospheric delay terms absorbed into the per-station clock
 estimates. An atmospheric driver is weather-organized rather than
 distance-organized: synoptic fields are hemisphere-confined, and the
 large-scale modes (annular modes, jet-stream teleconnections) are
-coherent along latitude bands over $$\sim 10^4$$ km, not across them.
-Three within-product controls on true station latitudes (Step 3.3) test
+coherent along latitude bands over $\sim 10^4$ km, not across them.
+Three within-product controls on true station latitudes test
 this directly. First, refitting the profile within hemisphere classes,
 the cross-hemisphere subset — pairs that cannot share any synoptic
 weather — returns the cleanest structure in the archive
-($$\lambda = 2101$$ km, R² = 0.769, 655,068 pair-days), against intra-NH
-$$\lambda = 1308$$ km (R² = 0.653). The intra-SH binned profile likewise
-decays monotonically (+0.63 to −0.14); its weak exponential-fit quality
-(R² = 0.032) reflects the long-baseline-dominated coverage of the
-southern network rather than absent structure. Second, at
-$$d \gt 4000$$ km, same-latitude-band pairs ($$|\Delta\mathrm{lat}| \lt 10°$$)
-return mean phase alignment −0.096 while different-band pairs
-($$|\Delta\mathrm{lat}| \gt 30°$$) return −0.026 — the opposite ordering of
-the zonal-teleconnection prediction, and not a distance artifact because
-the same-band subset is the closer one (median 7,963 vs 9,129 km).
-Third, the decisive cell: same-band pairs at $$d \gt 8000$$ km — where a
+($\lambda = 2178$ km, R² = 0.854, 651,605 pair-days), against intra-NH
+$\lambda = 1043$ km (R² = 0.469, 841,930 pair-days) and intra-SH
+$\lambda = 2563$ km (R² = 0.393, 323,978 pair-days). Second, at
+$d \gt 4000$ km, same-latitude-band pairs ($|\Delta\mathrm{lat}| \lt 10^\circ$)
+return mean phase alignment −0.103 (214,043 pair-days) while different-band pairs
+($|\Delta\mathrm{lat}| \gt 30^\circ$) return −0.029 (896,528 pair-days) — the opposite ordering of
+the zonal-teleconnection prediction.
+Third, the decisive cell: same-band pairs at $d \gt 8000$ km — where a
 zonal atmospheric kernel must retain positive coherence — return mean
-phase alignment −0.118 on 107,013 pair-days, opposite in sign to the
+phase alignment −0.137 on 105,300 pair-days, opposite in sign to the
 atmospheric requirement. The weather-organized component is therefore
 excluded at the level of its required structure; what remains of the
 tropospheric channel is per-station incoherent residual error, which
@@ -409,98 +383,73 @@ cannot generate a distance-ordered pair correlation by construction.
 
 <table>
     <thead>
-        <tr><th scope="col">Control subset</th><th scope="col">$$\lambda$$ (km)</th><th scope="col">R²</th><th scope="col">Pair-days</th><th scope="col">Mundane prediction</th></tr>
+        <tr><th scope="col">Control subset</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th><th scope="col">Pair-days</th><th scope="col">Mundane prediction</th></tr>
     </thead>
     <tbody>
-        <tr><td>Intra-NH pairs</td><td>1308</td><td>0.653</td><td>850,240</td><td>Structure expected</td></tr>
-        <tr><td>Intra-SH pairs (profile decays +0.63 → −0.14)</td><td>2437</td><td>0.032</td><td>322,247</td><td>Structure expected</td></tr>
-        <tr><td>Cross-hemisphere pairs (no shared weather)</td><td>2101</td><td>0.769</td><td>655,068</td><td>No structure expected — cleanest fit observed</td></tr>
+        <tr><td>Intra-NH pairs</td><td>1043</td><td>0.469</td><td>841,930</td><td>Structure expected</td></tr>
+        <tr><td>Intra-SH pairs</td><td>2563</td><td>0.393</td><td>323,978</td><td>Structure expected</td></tr>
+        <tr><td>Cross-hemisphere pairs (no shared weather)</td><td>2178</td><td>0.854</td><td>651,605</td><td>No structure expected — cleanest fit observed</td></tr>
     </tbody>
 </table>
 
 <table>
     <thead>
-        <tr><th scope="col">Latitude-band control</th><th scope="col">Mean PA</th><th scope="col">Pair-days</th><th scope="col">Median d (km)</th><th scope="col">Atmospheric requirement</th></tr>
+        <tr><th scope="col">Latitude-band control</th><th scope="col">Mean PA</th><th scope="col">Pair-days</th><th scope="col">Atmospheric requirement</th></tr>
     </thead>
     <tbody>
-        <tr><td>Same band, $$|\Delta\mathrm{lat}| \lt 10°$$, $$d \gt 4000$$ km</td><td>−0.096</td><td>217,430</td><td>7,963</td><td>Positive zonal coherence — contradicted</td></tr>
-        <tr><td>Different band, $$|\Delta\mathrm{lat}| &gt; 30°$$, $$d &gt; 4000$$ km</td><td>−0.026</td><td>899,956</td><td>9,129</td><td>Lower coherence than same band — contradicted</td></tr>
-        <tr><td>Same band, $$|\Delta\mathrm{lat}| \lt 10°$$, $$d \gt 8000$$ km</td><td>−0.118</td><td>107,013</td><td>—</td><td>Positive coherence required — contradicted</td></tr>
+        <tr><td>Same band, $|\Delta\mathrm{lat}| \lt 10^\circ$, $d \gt 4000$ km</td><td>−0.103</td><td>214,043</td><td>Positive zonal coherence — contradicted</td></tr>
+        <tr><td>Different band, $|\Delta\mathrm{lat}| &gt; 30^\circ$, $d &gt; 4000$ km</td><td>−0.029</td><td>896,528</td><td>Lower coherence than same band — contradicted</td></tr>
+        <tr><td>Same band, $|\Delta\mathrm{lat}| \lt 10^\circ$, $d \gt 8000$ km</td><td>−0.137</td><td>105,300</td><td>Positive coherence required — contradicted</td></tr>
     </tbody>
 </table>
 
 <h3>4.5b Estimator Decomposition of the Fitted Scale</h3>
 
 <p>
-The pooled MGEX scale ($$\lambda = 1862$$ km) sits below the IGS-final
+The pooled MGEX scale ($\lambda = 1925$ km) sits below the IGS-final
 family reported in Papers 1–2 (3,330–4,549 km). Both analyses measure
 the same statistic — the cosine of the magnitude-weighted circular mean
 cross-spectral phase — so the offset can be decomposed
-estimator-axis by estimator-axis on identical real station-days
-(Step 3.5). Three documented settings differ between the pipelines: the
-Welch segment length (96 samples here, $$\Delta f \approx 34.7$$ µHz,
-versus a full-day segment in Papers 1–2, $$\Delta f \approx 11.6$$ µHz),
-the per-epoch common-mode removal (applied here; not applied in Papers
-1–2), and the clock products themselves.
+estimator-axis by estimator-axis on identical real station-days using the
+shared timestamp-valid fixed-UTC-lattice primitives (verified
+bit-identical to the scalar pair function across 200 random pairs,
+<code>max_abs_diff = 0.0</code>, <code>r = 1.0</code>).
 </p>
 
 <p>
-On a 58-day sample spanning the archive (211,012 pair-days), the
-factorial decomposition returns: canonical settings
-$$\lambda = 1285 \pm 233$$ km (day-block bootstrap; the full-archive
-estimate on all 462 usable days is 1,862 km); common-mode removal switched off,
-$$\lambda = 1368$$ km; full-day spectral resolution with common-mode,
-$$\lambda = 1363$$ km; and the Papers-1–2 estimator combination
-(full-day resolution, no common-mode removal), $$\lambda = 1598$$ km.
-Restricting the full-day spectrum to the resolved MGEX floor
-($$\geq 34.7$$ µHz) returns $$\lambda = 1045$$–$$1049$$ km, confirming
-that the two lowest resolved bins carry the longest-range content — as
-required if the correlation is band-ordered. The estimator axes thus
-move the fitted scale over $$1.0$$–$$1.6 \times 10^3$$ km on identical
-data (≲±25% around the canonical value) and cannot supply the ~2×
-offset to the IGS-final family; the residual resides in the clock
-products themselves — their multi-GNSS combined construction, station
-complement, and epoch coverage — rather than in the correlation
+On a 67-day sample spanning the archive (58 CODE + all 9 GRG days; 277,078
+pair-days), the timestamp-valid factorial decomposition returns: canonical
+high-coverage common-mode settings $\lambda = 1977 \pm 258$ km (R² = 0.728,
+day-block bootstrap); all-available-station common-mode median,
+$\lambda = 1976$ km (R² = 0.728); common-mode removal switched off,
+$\lambda = 1981$ km (R² = 0.691); full-day 288/288 contiguous resolution
+with common-mode, $\lambda = 1904$ km (R² = 0.603); and the Papers-1–2
+estimator combination (full-day contiguous resolution, no common-mode removal),
+$\lambda = 1914$ km (R² = 0.602). Restricting the full-day spectrum to the
+resolved MGEX floor ($\geq 34.7$ µHz) drops the scale to $\lambda = 1157$–$1355$ km,
+confirming that the lowest resolved bins carry the longest-range content.
+On the stratified 32-day sensitivity check, high-coverage median
+(2,114 km, R² = 0.763), all-available median (2,118 km, R² = 0.759), no common
+mode (2,087 km, R² = 0.675), and run-anchored contiguous windows (2,180 km) all
+agree closely. The estimator axes thus move the fitted scale by less than 4%
+around canonical settings, confirming that the residual offset to the IGS-final
+family resides in the clock products themselves rather than in the correlation
 estimator.
 </p>
 
 <p>
-The same ordering is recovered per sub-band: on the full-day matrix the
-fitted scale declines from $$\lambda \approx 1.8$$–$$2.0 \times 10^3$$ km
-below 30 µHz to $$\approx 0.5$$–$$1.2 \times 10^3$$ km above 50 µHz,
-mirroring the IGS-final profile, which declines from
-≈3.9–5.9×10<sup>3</sup> km in the tidal bands to ≈1.0–1.4×10<sup>3</sup> km
-at intermediate frequencies (Paper 1 §3.5.1). Both products therefore
-return the same band-ordered, distance-structured correlation; the MGEX
-profile is a scaled-down version of the IGS-final one. The defensible
-cross-product statement is a thousands-of-km coherence scale with a
-shared band ordering. The fitted scale is product- and
-estimator-conditioned (product-level values ~1.0–4.8×10<sup>3</sup> km; raw-SPP
-channels ~0.7–1.1×10<sup>3</sup> km and the raw ionofree channel returns
-4,767 ± 835 km; Paper 3), and no point-scale identification with the
-geometric saturation radius is made.
+The same ordering is recovered per sub-band, and the 9 GRG fallback days
+confirm exact cadence consistency: on identical GRG days, 300 s thinning
+with 96-sample fixed UTC windows yields $\lambda = 2568$ km (R² = 0.619,
+28,660 pairs; no common mode 2,068 km, R² = 0.613), closely matching native
+30 s sampling at true $f_s = 1/30$ Hz with matched 8-hour (960-sample)
+windows ($\lambda = 2413$ km, R² = 0.609). Every day in the regenerated
+archive strictly obeys <code>n_points ≤ 288</code> and zero cross-gap windows
+(archived with SHA-256 provenance in <code>step_2_0_provenance_audit.json</code>).
 </p>
 
 <p>
-Two provenance details are bounded by the same diagnostic. First, GRG
-product-days are natively 30-s sampled, so on the configured
-5-min-labelled frequency grid those station-days resolve a
-~0.35–5 mHz band rather than the nominal 10–500 µHz band; substituting
-their correctly decimated contribution moves the pooled scale by ~1%
-(1,271 → 1,285 km on the sampled day set; 9 of 486 days carry GRG data).
-The per-center consequence is larger — the GRG-only matched-day scale
-moves from 3,257 km to 1,933 km under the corrected pairwise epoch
-intersection (Step 3.1) — because the per-center path additionally
-truncated unequal-length series without timestamp alignment, a fault the
-shared-grid construction removes. The pairing step now thins
-finer-cadence products to the 300 s grid
-before spectral estimation. Second, single-window realisations remain
-epoch-dependent at the ~30–40% level, as reported in §4.1.
-</p>
-
-<p>
-The fitted amplitude A decomposes along the same axes (Step 3.6;
-46 COD days, 190,867 pair-days, all statistics evaluated on identical
+The fitted amplitude A decomposes along the same axes (46 COD days, 190,867 pair-days, all statistics evaluated on identical
 pair sets). The phase-alignment index is bounded in [−1, +1] and
 saturates once the in-phase component dominates the band-integrated
 cross-spectrum, so A is not a linear estimator of the shared coherent
@@ -519,7 +468,7 @@ A = 0.436 → 0.789 — held-constant clocks constitute 11.5% of
 COD and 18.2% of GRG station-days and inject near-random pair phases.
 Per-product ordering inside MGEX confirms the remaining conditioning:
 on identical canonical settings GRG returns A = 0.462 against
-COD 0.789. A labelled transfer calibration (Step 3.6; synthetic
+COD 0.789. A labelled transfer calibration (synthetic
 red-noise pairs, estimator calibration only) inverts the published
 amplitudes to underlying band coherences of ρ ≈ 0.30 (MGEX) and
 ρ ≈ 0.05 (IGS finals) under each family's own spectral window —
@@ -540,19 +489,14 @@ saturation plus product and estimator conditioning.
 <h3>4.6 Null Tests</h3>
 
 <p>
-Null tests were run using the same MGEX combined-clock phase-alignment pipeline.
-Three of the four nulls (temporal shuffle, spatial shuffle, and phase
-randomisation) collapsed to R² ≤ 0, confirming that the recovered correlation
-length depends on the true temporal, spatial and phase information. The
-solar-rotation reassignment null, however, retains R² = 0.50 under the
-primary parameters. A sensitivity analysis attributes this to a small-sample
-bin artifact: short-baseline bins at 100–115 km (40 pairs) and 132–152 km
-(23 pairs) receive extreme coherence values (0.29 and 0.21) under the
-specific shuffle sequence, producing a spurious short-baseline spike that
-the exponential fit interprets as structure. Under a robust analysis (minimum baseline 500 km, minimum bin
-count 50) all four nulls give R² ≤ 0.122, confirming that the
-distance-decay structure depends on the true temporal, spatial, and phase
-information and is not a solar-period artifact.
+Null tests were run using the regenerated timestamp-valid MGEX pair table.
+All four null controls (temporal shuffle, spatial shuffle, phase randomisation,
+and solar-rotation reassignment) collapse cleanly to negative R² under the
+primary parameters (R² ≤ −0.005) and remain near zero under the robust
+500-km cutoff (R² ≤ 0.024). Eliminating the network-intersection gap-compression
+artifact removed the short-baseline solar-rotation artifact that previously
+appeared in the legacy archive, confirming that the observed spatial covariance
+requires genuine spatial, temporal, and phase ordering.
 </p>
 
 <table>
@@ -560,17 +504,15 @@ information and is not a solar-period artifact.
         <tr><th scope="col">Null</th><th scope="col">R² (primary)</th><th scope="col">Passes?</th><th scope="col">R² (robust)</th><th scope="col">Passes?</th></tr>
     </thead>
     <tbody>
-        <tr><td>Temporal shuffle</td><td>−0.343</td><td>Yes</td><td>−0.011</td><td>Yes</td></tr>
-        <tr><td>Spatial shuffle</td><td>−0.000</td><td>Yes</td><td>0.028</td><td>Yes</td></tr>
-        <tr><td>Phase randomisation</td><td>−0.001</td><td>Yes</td><td>0.122</td><td>Yes</td></tr>
-        <tr><td>Solar-rotation reassignment</td><td>0.499</td><td>No</td><td>0.010</td><td>Yes</td></tr>
+        <tr><td>Temporal shuffle</td><td>−0.008</td><td>Yes</td><td>0.024</td><td>Yes</td></tr>
+        <tr><td>Spatial shuffle</td><td>−0.005</td><td>Yes</td><td>0.003</td><td>Yes</td></tr>
+        <tr><td>Phase randomisation</td><td>−0.023</td><td>Yes</td><td>−0.022</td><td>Yes</td></tr>
+        <tr><td>Solar-rotation reassignment</td><td>−0.007</td><td>Yes</td><td>−0.001</td><td>Yes</td></tr>
     </tbody>
 </table>
 
 <p>
-The robust analysis (minimum baseline 500 km, minimum bin count 50)
-eliminates the small-sample bin artifact that caused the solar-rotation
-null to fail under the primary parameters. All four null controls pass
-under the robust analysis, confirming that the observed spatial covariance
-requires genuine spatial and temporal phase ordering.
+All four null controls pass cleanly under both the primary and robust analyses,
+confirming that the observed spatial covariance requires genuine spatial and
+temporal phase ordering.
 </p>

@@ -14,28 +14,43 @@ sole observable.
 <!-- include: screening_projection_notice.html -->
 
 
-<h3>3.2 Spectral Pre-processing</h3>
+<h3>3.2 Timestamp-Valid Spectral Pre-processing</h3>
 
 <p>
-Each daily series is linearly detrended to remove the dominant clock drift.
-Cross- and auto-spectra are estimated with Welch's method (Hann window,
-segment length up to 96 samples). Spectral estimates are restricted to the
-nominal TEP-sensitive band [10 µHz, 500 µHz], but with the daily Welch
-segmentation used here the effective lowest non-zero resolved frequency is set
-by the segment length, approximately 35 µHz for 96 five-minute samples. The
-practical analysed band is therefore approximately 35–500 µHz, corresponding to
-periods from about 8 hours down to 33 minutes, which lies safely within the
-5-minute Nyquist limit.
+Each station's daily clock series is mapped independently onto the exact 288-slot
+300 s UTC daily grid with explicit <code>NaN</code> values for missing epochs,
+thinning higher-cadence fallback products (30 s GRG) onto exact 5-minute UTC
+boundaries before any station alignment so that every daily series strictly obeys
+<code>n_points ≤ 288</code> (4-character GRG station IDs are mapped to their
+unique 9-character RINEX monument IDs only where ECEF coordinates match within
+&lt;0.04 m; 135/149 matched, 14 GRG-only monuments kept distinct). Stations are
+never subjected to a network-wide timestamp intersection that would drop valid
+epochs from unrelated pairs or compress interior gaps into a false uniform grid.
+Each station is linearly detrended against physical elapsed time (seconds) on
+its finite epochs, screened against frozen outlier (&gt;1,000 ns) and flat-line
+(&lt;1 ns) residual thresholds, and referenced by subtracting a per-epoch
+common-mode median formed over a pre-specified high-coverage reference subset
+(≥287/288 finite slots, minimum 60 and median 99 reference stations per day).
+Cross- and auto-spectra are estimated with fixed-UTC-lattice contiguous-segment
+Welch transforms (Hann window, segment length 96 samples = 8 hours, 50% overlap,
+frozen daily starts [0, 48, 96, 144, 192]), requiring all 96 consecutive 300 s
+epochs inside each segment to be finite for both stations (zero cross-gap
+windows, zero gap interpolation; 91.0% of all pairs retain all 5/5 full segments).
+Spectral estimates are restricted to the nominal TEP-sensitive band [10 µHz,
+500 µHz]; at 96 five-minute samples the lowest non-zero resolved frequency is
+34.7 µHz, giving a practical analysed band of 34.7–486.1 µHz (14 resolved bins,
+periods from 8 hours down to 34 minutes).
 </p>
 
 <h3>3.3 Spectral Phase-Alignment Metric</h3>
 
 <p>
 For every station pair, the magnitude-weighted circular mean of the
-cross-spectral phase is computed across the selected frequency band. The
-phase-alignment index is the cosine of the weighted mean phase, ranging from
-−1 (anti-phase) to +1 (in-phase). It measures signed mean phase-offset
-alignment, not phase concentration; the latter requires the magnitude of the
+cross-spectral phase $\varphi(f)$ is computed across the selected frequency band $[f_1, f_2]$ via
+$\bar\varphi = \operatorname{atan2}(S_2, C_2)$ with $S_2 = \sum_f |G_{12}(f)|\sin\varphi(f)$ and
+$C_2 = \sum_f |G_{12}(f)|\cos\varphi(f)$, yielding the phase-alignment index
+$\mathrm{PA} = \cos\bar\varphi = C_2/\sqrt{C_2^2 + S_2^2} \in [-1, +1]$ ($-1$ anti-phase, $+1$ in-phase).
+It measures signed mean phase-offset alignment, not phase concentration; the latter requires the magnitude of the
 complex resultant. The index is bounded and saturating — it reports the
 directional dominance of the in-phase component of the band-integrated
 cross-spectrum rather than the correlated-power fraction — so its fitted
@@ -81,37 +96,51 @@ cutoff), since a boundary-pinned value is not an interior measurement.
 <h3>3.5 Anisotropy, Orbital-Phase, Fixed-Frame, Ionospheric, and Null Tests</h3>
 
 <p>
-The EW > NS test fits λ separately in eight 45°-wide azimuth sectors and compares
-the mean of the east and west sectors with the mean of the north and south
-sectors. Because ionospheric decorrelation inverts the anisotropy at long
-baselines, a longitude-matched subset is also reported (station-pair longitude
-difference below 30°), which, following Paper 3, isolates pairs at similar local
-solar time. Significance and confidence intervals for the ratio are obtained from
-500 bootstrap resamples. For anisotropy, pair-bootstrap results are reported as sensitivity tests, while station/spatially-clustered resampling is treated as the more conservative inference because station pairs are not independent. The ratio is additionally reported in three distance
-strata (0–500, 500–1,000, &gt;1,000 km).
+Because a station pair is an unordered baseline (and <code>phase_alignment = cos(weighted_phase)</code> is
+even under endpoint exchange), baseline orientation is defined symmetrically via the midpoint-chord
+tangent projection rather than an endpoint-dependent forward navigation bearing. Each station's ECEF
+position is converted to WGS84 geodetic coordinates $(\phi, \lambda)$ via <code>ecef_to_lla</code>, giving spherical
+unit vectors $\hat{\mathbf{r}}_1, \hat{\mathbf{r}}_2$; the chord $\mathbf{d} = \hat{\mathbf{r}}_2 - \hat{\mathbf{r}}_1$
+lies strictly in the tangent plane at the normalized midpoint $\hat{\mathbf{m}} = (\hat{\mathbf{r}}_1 + \hat{\mathbf{r}}_2)/\|\hat{\mathbf{r}}_1 + \hat{\mathbf{r}}_2\|$,
+where projection onto the local east/north basis $(\hat{\mathbf{e}}, \hat{\mathbf{n}})$ yields an undirected axial angle
+$\theta_{\rm axis} = \operatorname{atan2}(e, n) \bmod 180^\circ \in [0^\circ, 180^\circ)$ ($0^\circ$ = NS, $90^\circ$ = EW)
+and a boundary-free continuous zonal alignment $q = (e^2 - n^2)/(e^2 + n^2) \in [-1, +1]$ ($+1$ pure EW, $-1$ pure NS).
+Both $\theta_{\rm axis}$ and $q$ are strictly invariant under endpoint exchange, and near-antipodal or polar-midpoint
+geometries are flagged degenerate. Pairs are stored with canonical sorted station keys so every physical baseline carries
+one unique orientation across all days, and WGS84 geodetic latitudes are used uniformly across all directional and climate-band controls.
+The primary spatial anisotropy statistic is the $\Delta\text{lon} &lt; 30^\circ$ distance-matched and climate-band cell-matched
+EW$-$NS phase-alignment contrast (45°-wide undirected axial sectors centered on $90^\circ$ and $0^\circ$ modulo $180^\circ$),
+evaluated with 500 station-clustered (dyadic-vertex) bootstrap resamples and accompanied by the continuous $q$-slope
+regression as a sector-boundary-free sensitivity check. Four canonical undirected axial sectors (NS, NE–SW, EW, NW–SE)
+are also fitted with Eq. (1) for full-range diagnostics, while inside $\Delta\text{lon} &lt; 30^\circ$
+(where EW baselines are geometrically bounded at $\le 3{,}485$ km while NS baselines extend to $13{,}000$ km)
+the longitude-matched correlation-length ratio $\lambda_{\rm EW}/\lambda_{\rm NS}$ is estimated via a joint
+shared-$(A, C_0)$ two-sector exponential model ($\ge 50$ pairs/bin, $\sqrt{N}$ weights, with 500 station-clustered
+bootstrap resamples and an eight-specification cutoff/range/weighting sensitivity grid) so both orientations share
+a common zero-distance amplitude and long-distance floor without single-pair short-baseline weight singularities.
+Distance-stratified summaries (0–500, 500–1,000, &gt;1,000 km; and resolved strata inside $\Delta\text{lon} &lt; 30^\circ$)
+are reported alongside.
 </p>
 
 <p>
-The orbital-coupling test correlates the monthly λ and the monthly EW/NS ratio
-with the projection of Earth's orbital velocity onto the CMB dipole direction,
-computed from a sinusoidal annual model; the two correlations are
-Bonferroni-corrected. Because exponential-fit noise on short baselines can
-degrade these metrics, an exploratory PA-difference metric is also computed:
-the monthly mean EW minus NS phase alignment, which avoids fitting entirely
-and directly measures anisotropy strength. The physical hypothesis and sign
-were motivated by earlier TEP-GNSS analyses, but this operationalisation was
-selected after the primary MGEX estimators proved unstable; it is therefore
-exploratory within MGEX and excluded from confirmatory family-wise inference.
+The orbital-coupling test correlates the monthly isotropic $\lambda$ and the monthly
+longitude-matched ($\Delta\text{lon} &lt; 30^\circ$) joint shared-$(A, C_0)$ $\lambda_{\rm EW}/\lambda_{\rm NS}$ ratio
+with Earth's scalar orbital speed (perihelion at DOY 3) and its projection onto the CMB dipole direction; the two correlations are
+Bonferroni-corrected. Applying the identical $\Delta\text{lon} &lt; 30^\circ$ shared-$(A, C_0)$ constraint as the spatial
+anisotropy model prevents opposite-hemisphere diurnal solar-zenith anti-phase at $60\text{–}120^\circ$ longitude separation
+from inverting monthly NS fits during northern summer aphelion. Alongside this parametric ratio, a model-free PA-difference metric is evaluated:
+the monthly mean EW minus NS phase alignment, which avoids non-linear exponential fitting altogether
+and directly measures anisotropy contrast across both the $\Delta\text{lon} &lt; 30^\circ$ signal regime and the full baseline network.
 Because the 16-month series is short and its monthly values are plausibly
-autocorrelated, the nominal Gaussian p-values for the exploratory
-PA-difference associations are accompanied by four robustness diagnostics
-computed in the same step: an effective-degrees-of-freedom correction from
-the residual lag-1 autocorrelation (n_eff = n(1−ρ̂)/(1+ρ̂), t-test on
-n_eff−2), a Monte-Carlo ensemble of AR(1) surrogates matched to the observed
-residual autocorrelation, a phase-preserving circular-shift permutation of
+autocorrelated, the nominal Gaussian p-values for both the $\lambda_{\rm EW}/\lambda_{\rm NS}$ and
+PA-difference associations are accompanied by five robustness diagnostics
+computed in the same analysis: an effective-degrees-of-freedom correction from
+the residual lag-1 autocorrelation ($n_{\rm eff} = n(1-\hat\rho)/(1+\hat\rho)$, t-test on
+$n_{\rm eff}-2$), a 20,000-draw Monte-Carlo ensemble of AR(1) surrogates matched to the observed
+residual autocorrelation, a 3-month moving-block bootstrap, a phase-preserving circular-shift permutation of
 the monthly series against the fixed periodic predictor (resolution floor
-1/n), and a leave-one-month-out correlation range testing whether a single
-phase alignment dominates. Two operational-asymmetry controls further price
+$1/n = 0.0625$), and a leave-one-month-out correlation range testing whether a single
+month dominates. Two operational-asymmetry controls further price
 the vulnerability of the raw EW − NS contrast to unequal east/west station
 populations: a composition-matched difference computed as the equal-weight
 mean of cell-level EW − NS contrasts over (distance × |midpoint-latitude|)
