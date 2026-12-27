@@ -1,5 +1,4 @@
-v0.6 (Suva) — 15 December 2026 — Multi-constellation inter-system-bias filter-transfer closure and estimator-matched scale reconciliation
+v0.7 (Suva) — 27 December 2026 — Cross-corpus alignment and multi-constellation synthesis update
 
-- Derived and validated the inter-system-bias and datum-filter transfer function on identical station-days, explaining the correlation-length compression from single-constellation GPS (3,330 to 4,549 km) to the timestamp-valid four-constellation MGEX product (1,925 +/- 123 km)
-- Demonstrated that hemisphere-decomposed and short-longitude phase-alignment estimators preserve East-West directional structure and annual orbital-velocity coupling once opposite-hemisphere day-night cancellation and geographic clustering are separated
-- Synchronized multi-constellation provenance verification and companion citations across the geodetic clock series
+- Updated cross-paper references and multi-constellation synthesis links to Paper 0 (Jakarta), Paper 6 (New Delhi), and Paper 33 (Pune).
+- Standardized equation boxing, sequential numbering, and publication formatting across the manuscript.

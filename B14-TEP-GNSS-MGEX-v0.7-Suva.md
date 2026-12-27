@@ -1,7 +1,7 @@
 # Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026
 **Matthew Lukin Smawfield**
-Version: v0.6 (Suva)
-First published: 7 June 2026 · Last updated: 15 December 2026
+Version: v0.7 (Suva)
+First published: 7 June 2026 · Last updated: 27 December 2026
 DOI: 10.5281/zenodo.20572726
 
 ---
@@ -518,8 +518,11 @@ the measured profile is a finite-range exponential-class correlator — the
 two-point morphology of a screened spatial field — rather than an algebraic tail. The derived suppressor operators
 $\mathcal{S}_\Sigma$ and $y(s)$ describe the response as a function of
 the ambient environment, a different observable; the correlation kernel
-measured here is the field's spatial covariance, and it is cleanly
-exponential.
+measured here is the field's spatial covariance, and in this ISB-filtered
+multi-GNSS product it is cleanly exponential-class (high-pass regional ISB
+datum subtraction steepens the short-lag drop relative to the smoother
+zero-lag Matérn/Gaussian Yukawa shell convolution resolved in the
+25-year single-constellation CODE archive of Papers 2 and 5).
 
 ### 4.2 EW / NS Anisotropy
 
@@ -980,15 +983,15 @@ Analysis code and pipeline outputs are available at
 
 ### 8.1 TEP Series
 
-- Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. v0.19 (Jakarta). DOI: 10.5281/zenodo.16921911.
+- Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed* (Jakarta). DOI: 10.5281/zenodo.16921911.
 
 - Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks* (Paper 1, TEP-GNSS). DOI: 10.5281/zenodo.17127229.
 
 - Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products* (Paper 2, TEP-GNSS-II). DOI: 10.5281/zenodo.17517141.
 
-- Smawfield, M. L. (2026). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.10 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3)
+- Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3)
 
-- Smawfield, M. L. (2026). *TEP-PPP: Operational Time Echoes — Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging*. Preprint v0.7 (Pune). Zenodo. DOI: [10.5281/zenodo.23704945](https://doi.org/10.5281/zenodo.23704945) (Paper 33, TEP-PPP).
+- Smawfield, M. L. (2026). *TEP-PPP: Operational Time Echoes — Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging*. Preprint (Pune). Zenodo. DOI: [10.5281/zenodo.23704945](https://doi.org/10.5281/zenodo.23704945) (Paper 33, TEP-PPP).
 
 ### 8.2 GNSS Data and Products
 

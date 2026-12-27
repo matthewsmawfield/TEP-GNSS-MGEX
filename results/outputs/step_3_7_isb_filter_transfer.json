@@ -24,77 +24,77 @@
     "stage0_unfiltered_field": {
       "description": "Injected underlying Earth-scale field (lambda_true = 4,146 km, EW/NS = 1.30)",
       "isotropic_fit": {
-        "lambda_km": 4217.807243830532,
-        "lambda_err_km": 22.05068007554565,
-        "A": 0.9967289192850103,
-        "C0": 0.0011736256326070054,
-        "R2": 0.9998961384442889
+        "lambda_km": 4217.807242062804,
+        "lambda_err_km": 22.050679932703982,
+        "A": 0.9967289192276444,
+        "C0": 0.0011736257338885894,
+        "R2": 0.9998961384458186
       },
       "directional_fits": {
-        "full_range_unconstrained_ratio": 1.2632847774877505,
-        "full_range_lambda_EW_km": 4651.266738033187,
-        "full_range_lambda_NS_km": 3681.8829933841166,
-        "short_lon_joint_ratio": 1.2673832948633486,
-        "short_lon_lambda_EW_km": 4674.512332480956,
-        "short_lon_lambda_NS_km": 3688.3177736573916,
-        "ew_60_120_deg_mean_pa": 0.19984733396604334
+        "full_range_unconstrained_ratio": 1.2632847772451992,
+        "full_range_lambda_EW_km": 4651.266737106851,
+        "full_range_lambda_NS_km": 3681.882993357765,
+        "short_lon_joint_ratio": 1.2673832948555577,
+        "short_lon_lambda_EW_km": 4674.512333347244,
+        "short_lon_lambda_NS_km": 3688.3177743635897,
+        "ew_60_120_deg_mean_pa": 0.19984733396604337
       }
     },
     "stage1_single_gnss_global_datum": {
       "description": "Single-constellation global zero-sum datum + linear real coherency (Papers 1-2 GPS PPP analogue)",
       "isotropic_fit": {
-        "lambda_km": 3736.619906098208,
-        "lambda_err_km": 87.99879119459638,
-        "A": 0.441546805420713,
-        "C0": -0.07422181917322934,
-        "R2": 0.9964691114563948
+        "lambda_km": 3666.0371789054593,
+        "lambda_err_km": 85.69339945288384,
+        "A": 0.4400555800312181,
+        "C0": -0.07225927680235769,
+        "R2": 0.9965538567672148
       },
       "directional_fits": {
-        "full_range_unconstrained_ratio": 0.9213919202415833,
-        "full_range_lambda_EW_km": 3424.9384910650188,
-        "full_range_lambda_NS_km": 3717.1353642508834,
-        "short_lon_joint_ratio": 1.5567080519677068,
-        "short_lon_lambda_EW_km": 5791.432155700041,
-        "short_lon_lambda_NS_km": 3720.3071882229733,
-        "ew_60_120_deg_mean_pa": -0.011831163942239115
+        "full_range_unconstrained_ratio": 0.9615537957478124,
+        "full_range_lambda_EW_km": 3420.438861768814,
+        "full_range_lambda_NS_km": 3557.199687521067,
+        "short_lon_joint_ratio": 1.537008065956252,
+        "short_lon_lambda_EW_km": 5501.759440439851,
+        "short_lon_lambda_NS_km": 3579.525418441394,
+        "ew_60_120_deg_mean_pa": -0.01147577652516538
       }
     },
     "stage2_multignss_isb_plus_pa": {
       "description": "4-constellation regional ISB/visibility datum high-pass + nperseg=96 bounded phase alignment",
       "isotropic_fit": {
-        "lambda_km": 1779.2915612151048,
-        "lambda_err_km": 36.71323064959168,
-        "A": 0.7765325996452325,
-        "C0": -0.05347927876236953,
-        "R2": 0.9954397801944235
+        "lambda_km": 1754.832154151951,
+        "lambda_err_km": 38.96137965800012,
+        "A": 0.7770566807926107,
+        "C0": -0.052662308047222973,
+        "R2": 0.9952854042659052
       },
       "directional_fits": {
-        "full_range_unconstrained_ratio": 1.3796416342068434,
-        "full_range_lambda_EW_km": 1974.2579718465158,
-        "full_range_lambda_NS_km": 1430.9933267427941,
-        "short_lon_joint_ratio": 1.5936468467460632,
-        "short_lon_lambda_EW_km": 2384.259046489887,
-        "short_lon_lambda_NS_km": 1496.102509384755,
-        "ew_60_120_deg_mean_pa": -0.03238573601950456
+        "full_range_unconstrained_ratio": 1.4055044582159537,
+        "full_range_lambda_EW_km": 1969.5656467963927,
+        "full_range_lambda_NS_km": 1401.3229451412894,
+        "short_lon_joint_ratio": 1.5804866784477691,
+        "short_lon_lambda_EW_km": 2329.516488070194,
+        "short_lon_lambda_NS_km": 1473.9235197844653,
+        "ew_60_120_deg_mean_pa": -0.03168021353067876
       }
     },
     "stage3_multignss_isb_pa_diurnal": {
       "description": "Stage 2 + diurnal local-solar-time residual (full COD0MGXFIN transfer analogue)",
       "isotropic_fit": {
-        "lambda_km": 2153.1153290445145,
-        "lambda_err_km": 34.19113076567842,
-        "A": 0.8020019996040307,
-        "C0": -0.07391293327966197,
-        "R2": 0.9970028317828237
+        "lambda_km": 2119.2210349343836,
+        "lambda_err_km": 35.89767371083785,
+        "A": 0.8020275247060731,
+        "C0": -0.0724204286077098,
+        "R2": 0.9969520862859134
       },
       "directional_fits": {
-        "full_range_unconstrained_ratio": 1.2815078749261428,
-        "full_range_lambda_EW_km": 2197.355982375772,
-        "full_range_lambda_NS_km": 1714.6644397346463,
-        "short_lon_joint_ratio": 1.6219645015660478,
-        "short_lon_lambda_EW_km": 2473.8118419538196,
-        "short_lon_lambda_NS_km": 1525.1948113323638,
-        "ew_60_120_deg_mean_pa": -0.07094993978917233
+        "full_range_unconstrained_ratio": 1.3272494124049212,
+        "full_range_lambda_EW_km": 2192.614897495883,
+        "full_range_lambda_NS_km": 1651.9991472612182,
+        "short_lon_joint_ratio": 1.6063951302066555,
+        "short_lon_lambda_EW_km": 2405.263995248872,
+        "short_lon_lambda_NS_km": 1497.3053329285465,
+        "ew_60_120_deg_mean_pa": -0.06984521748536633
       }
     }
   }

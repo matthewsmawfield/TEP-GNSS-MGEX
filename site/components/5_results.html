@@ -35,12 +35,12 @@ median daily fit λ = 1,943 km, median daily R² = 0.762 across all 466 days).
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">$\lambda$ (km)</th><th scope="col">$\sigma_\lambda$ (km, formal)</th><th scope="col">A</th><th scope="col">C₀</th><th scope="col">R²</th><th scope="col">Pair-day observations</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>1925</td><td>123</td><td>0.834</td><td>−0.070</td><td>0.731</td><td>1,817,513</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">$\lambda$ (km)</th><th scope="col">$\sigma_\lambda$ (km, formal)</th><th scope="col">A</th><th scope="col">C₀</th><th scope="col">R²</th><th scope="col">Pair-day observations</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>1925</td><td>123</td><td>0.834</td><td>−0.070</td><td>0.731</td><td>1,817,513</td></tr>
+ </tbody>
 </table>
 
 <p>
@@ -68,16 +68,16 @@ improves substantially as the shortest baselines are excluded (R² = 0.731 at
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Min. baseline (km)</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>50 (primary)</td><td>1925</td><td>0.731</td></tr>
-        <tr><td>200</td><td>1954</td><td>0.761</td></tr>
-        <tr><td>500</td><td>1899</td><td>0.860</td></tr>
-        <tr><td>1000</td><td>2015</td><td>0.896</td></tr>
-        <tr><td>2000</td><td>2071</td><td>0.900</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Min. baseline (km)</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>50 (primary)</td><td>1925</td><td>0.731</td></tr>
+ <tr><td>200</td><td>1954</td><td>0.761</td></tr>
+ <tr><td>500</td><td>1899</td><td>0.860</td></tr>
+ <tr><td>1000</td><td>2015</td><td>0.896</td></tr>
+ <tr><td>2000</td><td>2071</td><td>0.900</td></tr>
+ </tbody>
 </table>
 
 <p>
@@ -123,8 +123,11 @@ the measured profile is a finite-range exponential-class correlator — the
 two-point morphology of a screened spatial field — rather than an algebraic tail. The derived suppressor operators
 $\mathcal{S}_\Sigma$ and $y(s)$ describe the response as a function of
 the ambient environment, a different observable; the correlation kernel
-measured here is the field's spatial covariance, and it is cleanly
-exponential.
+measured here is the field's spatial covariance, and in this ISB-filtered
+multi-GNSS product it is cleanly exponential-class (high-pass regional ISB
+datum subtraction steepens the short-lag drop relative to the smoother
+zero-lag Mat&eacute;rn/Gaussian Yukawa shell convolution resolved in the
+25-year single-constellation CODE archive of Papers 2 and 5).
 </p>
 
 <h3>4.2 EW / NS Anisotropy</h3>
@@ -142,28 +145,28 @@ At $60\text{–}120^\circ$ longitude separation ($N = 699{,}920$ pair-days, base
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Spatial Anisotropy Metric ($\Delta\text{lon} &lt; 30^\circ$ unless noted)</th><th scope="col">Estimate</th><th scope="col">Clustered 95% CI</th><th scope="col">Clustered p</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Distance-matched EW$-$NS PA contrast (primary)</td><td>$+0.0834$</td><td>$[-0.0515, +0.2462]$</td><td>0.132</td></tr>
-        <tr><td>Climate-band cell-matched EW$-$NS contrast ($|\Delta\text{lat}| &lt; 10^\circ$)</td><td>$+0.0830$</td><td>$[-0.2213, +0.3204]$</td><td>0.306</td></tr>
-        <tr><td>Continuous axial $q$ slope (distance-demeaned; implied $2\beta$)</td><td>$+0.0433$ ($+0.0867$)</td><td>$[-0.0297, +0.1142]$</td><td>0.146</td></tr>
-        <tr><td>Continuous axial $q$ slope (raw; implied $2\beta$)</td><td>$+0.1560$ ($+0.3119$)</td><td>$[+0.0902, +0.2228]$</td><td>&lt;0.002</td></tr>
-        <tr><td>Longitude-matched joint shared-$(A, C_0)$ $\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$, $\ge 500$ km)</td><td>1.29 (2416 / 1879 km)</td><td>$[0.77, 3.25]$</td><td>0.198</td></tr>
-        <tr><td>Full-range unconstrained $\lambda_{\rm EW}/\lambda_{\rm NS}$ (50–13,000 km)</td><td>1.05 (1570 / 1496 km)</td><td>—</td><td>0.628</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Spatial Anisotropy Metric ($\Delta\text{lon} &lt; 30^\circ$ unless noted)</th><th scope="col">Estimate</th><th scope="col">Clustered 95% CI</th><th scope="col">Clustered p</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Distance-matched EW$-$NS PA contrast (primary)</td><td>$+0.0834$</td><td>$[-0.0515, +0.2462]$</td><td>0.132</td></tr>
+ <tr><td>Climate-band cell-matched EW$-$NS contrast ($|\Delta\text{lat}| &lt; 10^\circ$)</td><td>$+0.0830$</td><td>$[-0.2213, +0.3204]$</td><td>0.306</td></tr>
+ <tr><td>Continuous axial $q$ slope (distance-demeaned; implied $2\beta$)</td><td>$+0.0433$ ($+0.0867$)</td><td>$[-0.0297, +0.1142]$</td><td>0.146</td></tr>
+ <tr><td>Continuous axial $q$ slope (raw; implied $2\beta$)</td><td>$+0.1560$ ($+0.3119$)</td><td>$[+0.0902, +0.2228]$</td><td>&lt;0.002</td></tr>
+ <tr><td>Longitude-matched joint shared-$(A, C_0)$ $\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$, $\ge 500$ km)</td><td>1.29 (2416 / 1879 km)</td><td>$[0.77, 3.25]$</td><td>0.198</td></tr>
+ <tr><td>Full-range unconstrained $\lambda_{\rm EW}/\lambda_{\rm NS}$ (50–13,000 km)</td><td>1.05 (1570 / 1496 km)</td><td>—</td><td>0.628</td></tr>
+ </tbody>
 </table>
 
 <table>
-    <thead>
-        <tr><th scope="col">Distance stratum</th><th scope="col">EW mean / $\lambda_{\rm EW}$</th><th scope="col">NS mean / $\lambda_{\rm NS}$</th><th scope="col">EW/NS ratio</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>0–500 km (mean PA)</td><td>$+0.351$</td><td>$+0.476$</td><td>0.74</td></tr>
-        <tr><td>500–1,000 km (mean PA)</td><td>$+0.635$</td><td>$+0.414$</td><td>1.53</td></tr>
-        <tr><td>&gt;1,000 km (fitted $\lambda$)</td><td>2175 km</td><td>2754 km</td><td>0.79</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Distance stratum</th><th scope="col">EW mean / $\lambda_{\rm EW}$</th><th scope="col">NS mean / $\lambda_{\rm NS}$</th><th scope="col">EW/NS ratio</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>0–500 km (mean PA)</td><td>$+0.351$</td><td>$+0.476$</td><td>0.74</td></tr>
+ <tr><td>500–1,000 km (mean PA)</td><td>$+0.635$</td><td>$+0.414$</td><td>1.53</td></tr>
+ <tr><td>&gt;1,000 km (fitted $\lambda$)</td><td>2175 km</td><td>2754 km</td><td>0.79</td></tr>
+ </tbody>
 </table>
 
 <p>
@@ -171,18 +174,18 @@ A minimum-baseline sensitivity scan confirms that the unconstrained exponential 
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Analysis</th><th scope="col">$\lambda_{\rm EW}$ (km)</th><th scope="col">$\lambda_{\rm NS}$ (km)</th><th scope="col">Ratio</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Primary (min 50 km)</td><td>1570</td><td>1496</td><td>1.05</td></tr>
-        <tr><td>Min 200 km</td><td>1857</td><td>1546</td><td>1.20</td></tr>
-        <tr><td>Min 500 km</td><td>1673</td><td>1642</td><td>1.02</td></tr>
-        <tr><td>Min 1000 km</td><td>2119</td><td>2653</td><td>0.80</td></tr>
-        <tr><td>Min 2000 km</td><td>2122</td><td>2838</td><td>0.75</td></tr>
-        <tr><td>Station de-clustered</td><td>1908</td><td>2862</td><td>0.67</td></tr>
-        <tr><td>Robust (min 500 km, bin 50)</td><td>1670</td><td>1640</td><td>1.02</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Analysis</th><th scope="col">$\lambda_{\rm EW}$ (km)</th><th scope="col">$\lambda_{\rm NS}$ (km)</th><th scope="col">Ratio</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Primary (min 50 km)</td><td>1570</td><td>1496</td><td>1.05</td></tr>
+ <tr><td>Min 200 km</td><td>1857</td><td>1546</td><td>1.20</td></tr>
+ <tr><td>Min 500 km</td><td>1673</td><td>1642</td><td>1.02</td></tr>
+ <tr><td>Min 1000 km</td><td>2119</td><td>2653</td><td>0.80</td></tr>
+ <tr><td>Min 2000 km</td><td>2122</td><td>2838</td><td>0.75</td></tr>
+ <tr><td>Station de-clustered</td><td>1908</td><td>2862</td><td>0.67</td></tr>
+ <tr><td>Robust (min 500 km, bin 50)</td><td>1670</td><td>1640</td><td>1.02</td></tr>
+ </tbody>
 </table>
 
 <h3>4.3 Orbital-Velocity Coupling</h3>
@@ -229,26 +232,26 @@ over hemisphere-local seasons.
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Quantity</th><th scope="col">r</th><th scope="col">p (raw)</th><th scope="col">p (corr.)</th><th scope="col">Interpretation</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>$\lambda$ vs speed</td><td>−0.124</td><td>0.647</td><td>1.000</td><td>Primary isotropic scale: unmodulated</td></tr>
-        <tr><td>$\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$ joint) vs speed</td><td>−0.533</td><td>0.0334</td><td>0.0669</td><td>Primary directional ratio (16/16 valid); AR(1) p = 0.060; LOO r ∈ [−0.71, −0.46]</td></tr>
-        <tr><td>$\lambda$ vs $v_{\rm proj}$</td><td>+0.005</td><td>0.985</td><td>1.000</td><td>Primary isotropic scale: unmodulated</td></tr>
-        <tr><td>$\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$ joint) vs $v_{\rm proj}$</td><td>−0.623</td><td>0.0100</td><td>0.0200</td><td>Primary directional ratio: Bonferroni PASS; $n_{\rm eff} = 15.3$; AR(1) p = 0.011; block p = 0.033; LOO r ∈ [−0.73, −0.57]</td></tr>
-        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (cell-matched) vs speed</td><td>−0.806</td><td>0.00016</td><td>0.083</td><td>Signal regime (15/16 positive); AR(1) p = 0.0066; block p = 0.0070; shift p = 0.0625</td></tr>
-        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (cell-matched) vs $v_{\rm proj}$</td><td>−0.881</td><td>6.6×10⁻⁶</td><td>0.0041</td><td>Signal regime (15/16 positive); $n_{\rm eff} = 7.9$; AR(1) p = 5.0×10⁻⁵; block p = 0.00070; shift p = 0.0625; LOO r ∈ [−0.92, −0.86]</td></tr>
-        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (raw) vs speed</td><td>−0.673</td><td>0.00430</td><td>0.050</td><td>Signal regime (16/16 positive); $n_{\rm eff} = 8.8$; AR(1) p = 0.020; block p = 0.036</td></tr>
-        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (raw) vs $v_{\rm proj}$</td><td>−0.668</td><td>0.00468</td><td>0.053</td><td>Signal regime (16/16 positive); $n_{\rm eff} = 8.8$; AR(1) p = 0.022; block p = 0.033</td></tr>
-        <tr><td>$\Delta\text{lon} &lt; 30^\circ$ continuous $q$ slope vs $v_{\rm proj}$</td><td>−0.385</td><td>0.141</td><td>0.328</td><td>Boundary-free sensitivity (16/16 positive); AR(1) p = 0.252 (modest modulation)</td></tr>
-        <tr><td>All-baseline PA_diff vs speed</td><td>−0.779</td><td>0.00038</td><td>0.020</td><td>Model-free full network; $n_{\rm eff} = 8.3$; AR(1) p = 0.0043; block p = 0.012; shift p = 0.0625</td></tr>
-        <tr><td>All-baseline PA_diff vs $v_{\rm proj}$</td><td>−0.764</td><td>0.00057</td><td>0.025</td><td>Model-free full network; $n_{\rm eff} = 8.2$; AR(1) p = 0.0047; block p = 0.0096; shift p = 0.0625; LOO r ∈ [−0.83, −0.72]</td></tr>
-        <tr><td>All-baseline PA_diff (cell-matched) vs speed</td><td>−0.859</td><td>2.0×10⁻⁵</td><td>0.023</td><td>Operational control; $n_{\rm eff} = 6.3$; AR(1) p = 0.0010; block p = 0.0042; shift p = 0.0625</td></tr>
-        <tr><td>All-baseline PA_diff (cell-matched) vs $v_{\rm proj}$</td><td>−0.848</td><td>3.3×10⁻⁵</td><td>0.035</td><td>Operational control; $n_{\rm eff} = 5.9$; AR(1) p = 0.0013; block p = 0.0025; shift p = 0.0625; LOO r ∈ [−0.90, −0.82]</td></tr>
-        <tr><td>All-baseline PA_diff (uniform-tracking) vs $v_{\rm proj}$</td><td>−0.719</td><td>0.00168</td><td>0.030</td><td>Operational control; $n_{\rm eff} = 8.9$; AR(1) p = 0.0096; shift p = 0.0625</td></tr>
-        <tr><td>All-baseline continuous $q$ slope vs $v_{\rm proj}$</td><td>−0.825</td><td>8.3×10⁻⁵</td><td>0.011</td><td>Boundary-free all-baseline sensitivity; $n_{\rm eff} = 8.1$; AR(1) p = 0.0010; shift p = 0.0625</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Quantity</th><th scope="col">r</th><th scope="col">p (raw)</th><th scope="col">p (corr.)</th><th scope="col">Interpretation</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>$\lambda$ vs speed</td><td>−0.124</td><td>0.647</td><td>1.000</td><td>Primary isotropic scale: unmodulated</td></tr>
+ <tr><td>$\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$ joint) vs speed</td><td>−0.533</td><td>0.0334</td><td>0.0669</td><td>Primary directional ratio (16/16 valid); AR(1) p = 0.060; LOO r ∈ [−0.71, −0.46]</td></tr>
+ <tr><td>$\lambda$ vs $v_{\rm proj}$</td><td>+0.005</td><td>0.985</td><td>1.000</td><td>Primary isotropic scale: unmodulated</td></tr>
+ <tr><td>$\lambda_{\rm EW}/\lambda_{\rm NS}$ ($\Delta\text{lon} &lt; 30^\circ$ joint) vs $v_{\rm proj}$</td><td>−0.623</td><td>0.0100</td><td>0.0200</td><td>Primary directional ratio: Bonferroni PASS; $n_{\rm eff} = 15.3$; AR(1) p = 0.011; block p = 0.033; LOO r ∈ [−0.73, −0.57]</td></tr>
+ <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (cell-matched) vs speed</td><td>−0.806</td><td>0.00016</td><td>0.083</td><td>Signal regime (15/16 positive); AR(1) p = 0.0066; block p = 0.0070; shift p = 0.0625</td></tr>
+ <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (cell-matched) vs $v_{\rm proj}$</td><td>−0.881</td><td>6.6×10⁻⁶</td><td>0.0041</td><td>Signal regime (15/16 positive); $n_{\rm eff} = 7.9$; AR(1) p = 5.0×10⁻⁵; block p = 0.00070; shift p = 0.0625; LOO r ∈ [−0.92, −0.86]</td></tr>
+ <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (raw) vs speed</td><td>−0.673</td><td>0.00430</td><td>0.050</td><td>Signal regime (16/16 positive); $n_{\rm eff} = 8.8$; AR(1) p = 0.020; block p = 0.036</td></tr>
+ <tr><td>$\Delta\text{lon} &lt; 30^\circ$ PA_diff (raw) vs $v_{\rm proj}$</td><td>−0.668</td><td>0.00468</td><td>0.053</td><td>Signal regime (16/16 positive); $n_{\rm eff} = 8.8$; AR(1) p = 0.022; block p = 0.033</td></tr>
+ <tr><td>$\Delta\text{lon} &lt; 30^\circ$ continuous $q$ slope vs $v_{\rm proj}$</td><td>−0.385</td><td>0.141</td><td>0.328</td><td>Boundary-free sensitivity (16/16 positive); AR(1) p = 0.252 (modest modulation)</td></tr>
+ <tr><td>All-baseline PA_diff vs speed</td><td>−0.779</td><td>0.00038</td><td>0.020</td><td>Model-free full network; $n_{\rm eff} = 8.3$; AR(1) p = 0.0043; block p = 0.012; shift p = 0.0625</td></tr>
+ <tr><td>All-baseline PA_diff vs $v_{\rm proj}$</td><td>−0.764</td><td>0.00057</td><td>0.025</td><td>Model-free full network; $n_{\rm eff} = 8.2$; AR(1) p = 0.0047; block p = 0.0096; shift p = 0.0625; LOO r ∈ [−0.83, −0.72]</td></tr>
+ <tr><td>All-baseline PA_diff (cell-matched) vs speed</td><td>−0.859</td><td>2.0×10⁻⁵</td><td>0.023</td><td>Operational control; $n_{\rm eff} = 6.3$; AR(1) p = 0.0010; block p = 0.0042; shift p = 0.0625</td></tr>
+ <tr><td>All-baseline PA_diff (cell-matched) vs $v_{\rm proj}$</td><td>−0.848</td><td>3.3×10⁻⁵</td><td>0.035</td><td>Operational control; $n_{\rm eff} = 5.9$; AR(1) p = 0.0013; block p = 0.0025; shift p = 0.0625; LOO r ∈ [−0.90, −0.82]</td></tr>
+ <tr><td>All-baseline PA_diff (uniform-tracking) vs $v_{\rm proj}$</td><td>−0.719</td><td>0.00168</td><td>0.030</td><td>Operational control; $n_{\rm eff} = 8.9$; AR(1) p = 0.0096; shift p = 0.0625</td></tr>
+ <tr><td>All-baseline continuous $q$ slope vs $v_{\rm proj}$</td><td>−0.825</td><td>8.3×10⁻⁵</td><td>0.011</td><td>Boundary-free all-baseline sensitivity; $n_{\rm eff} = 8.1$; AR(1) p = 0.0010; shift p = 0.0625</td></tr>
+ </tbody>
 </table>
 
 <h3>4.4 Projection-Degenerate Annual-Direction Test</h3>
@@ -275,16 +278,16 @@ structure, not a CMB-frame detection or a unique sky-axis localization.
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Min. baseline (km)</th><th scope="col">Direct r(CMB)</th><th scope="col">Months</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>50 (primary)</td><td>−0.729</td><td>16</td></tr>
-        <tr><td>200</td><td>−0.727</td><td>16</td></tr>
-        <tr><td>500</td><td>−0.728</td><td>16</td></tr>
-        <tr><td>1000</td><td>−0.716</td><td>16</td></tr>
-        <tr><td>2000</td><td>−0.693</td><td>16</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Min. baseline (km)</th><th scope="col">Direct r(CMB)</th><th scope="col">Months</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>50 (primary)</td><td>−0.729</td><td>16</td></tr>
+ <tr><td>200</td><td>−0.727</td><td>16</td></tr>
+ <tr><td>500</td><td>−0.728</td><td>16</td></tr>
+ <tr><td>1000</td><td>−0.716</td><td>16</td></tr>
+ <tr><td>2000</td><td>−0.693</td><td>16</td></tr>
+ </tbody>
 </table>
 
 <p>
@@ -295,14 +298,14 @@ a unique three-dimensional direction from Earth-orbital velocity alone.
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Cadence</th><th scope="col">Sector width</th><th scope="col">Nominal RA (°)</th><th scope="col">Nominal Dec (°)</th><th scope="col">r</th><th scope="col">Δθ_CMB (°)</th><th scope="col">p (perm.)</th><th scope="col">Interpretation</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Monthly</td><td>45°</td><td>180</td><td>−10</td><td>−0.748</td><td>12.3</td><td>0.015</td><td>Annual template detected; CMB not uniquely selected</td></tr>
-        <tr><td>Monthly</td><td>60°</td><td>190</td><td>10</td><td>−0.820</td><td>27.8</td><td>0.005</td><td>Annual template detected; CMB not uniquely selected</td></tr>
-        <tr><td>Daily</td><td>45°</td><td>170</td><td>−30</td><td>−0.512</td><td>23.1</td><td>—</td><td>Axis not uniquely identifiable</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Cadence</th><th scope="col">Sector width</th><th scope="col">Nominal RA (°)</th><th scope="col">Nominal Dec (°)</th><th scope="col">r</th><th scope="col">Δθ_CMB (°)</th><th scope="col">p (perm.)</th><th scope="col">Interpretation</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Monthly</td><td>45°</td><td>180</td><td>−10</td><td>−0.748</td><td>12.3</td><td>0.015</td><td>Annual template detected; CMB not uniquely selected</td></tr>
+ <tr><td>Monthly</td><td>60°</td><td>190</td><td>10</td><td>−0.820</td><td>27.8</td><td>0.005</td><td>Annual template detected; CMB not uniquely selected</td></tr>
+ <tr><td>Daily</td><td>45°</td><td>170</td><td>−30</td><td>−0.512</td><td>23.1</td><td>—</td><td>Axis not uniquely identifiable</td></tr>
+ </tbody>
 </table>
 
 <h3>4.5 Ionospheric and Geometry Controls</h3>
@@ -318,18 +321,18 @@ increases Southern Hemisphere fit quality tenfold (R² = 0.395 vs 0.038 previous
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Control</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Base (all days)</td><td>1925</td><td>0.731</td></tr>
-        <tr><td>Quiet days (Kp ≤ 2)</td><td>1764</td><td>0.734</td></tr>
-        <tr><td>Active days (Kp ≥ 5)</td><td>1893</td><td>0.440</td></tr>
-        <tr><td>Storm-excluded (Kp $\lt$ 5)</td><td>1924</td><td>0.738</td></tr>
-        <tr><td>Distance-matched</td><td>1986</td><td>0.613</td></tr>
-        <tr><td>Northern hemisphere (balanced)</td><td>1357 (1067 raw)</td><td>0.628 (0.462 raw)</td></tr>
-        <tr><td>Southern hemisphere</td><td>2460</td><td>0.395</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Control</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Base (all days)</td><td>1925</td><td>0.731</td></tr>
+ <tr><td>Quiet days (Kp ≤ 2)</td><td>1764</td><td>0.734</td></tr>
+ <tr><td>Active days (Kp ≥ 5)</td><td>1893</td><td>0.440</td></tr>
+ <tr><td>Storm-excluded (Kp $\lt$ 5)</td><td>1924</td><td>0.738</td></tr>
+ <tr><td>Distance-matched</td><td>1986</td><td>0.613</td></tr>
+ <tr><td>Northern hemisphere (balanced)</td><td>1357 (1067 raw)</td><td>0.628 (0.462 raw)</td></tr>
+ <tr><td>Southern hemisphere</td><td>2460</td><td>0.395</td></tr>
+ </tbody>
 </table>
 
 <h3>4.5a Product-Error and Atmospheric-Channel Controls</h3>
@@ -382,25 +385,25 @@ cannot generate a distance-ordered pair correlation by construction.
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Control subset</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th><th scope="col">Pair-days</th><th scope="col">Mundane prediction</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Intra-NH pairs</td><td>1043</td><td>0.469</td><td>841,930</td><td>Structure expected</td></tr>
-        <tr><td>Intra-SH pairs</td><td>2563</td><td>0.393</td><td>323,978</td><td>Structure expected</td></tr>
-        <tr><td>Cross-hemisphere pairs (no shared weather)</td><td>2178</td><td>0.854</td><td>651,605</td><td>No structure expected — cleanest fit observed</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Control subset</th><th scope="col">$\lambda$ (km)</th><th scope="col">R²</th><th scope="col">Pair-days</th><th scope="col">Mundane prediction</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Intra-NH pairs</td><td>1043</td><td>0.469</td><td>841,930</td><td>Structure expected</td></tr>
+ <tr><td>Intra-SH pairs</td><td>2563</td><td>0.393</td><td>323,978</td><td>Structure expected</td></tr>
+ <tr><td>Cross-hemisphere pairs (no shared weather)</td><td>2178</td><td>0.854</td><td>651,605</td><td>No structure expected — cleanest fit observed</td></tr>
+ </tbody>
 </table>
 
 <table>
-    <thead>
-        <tr><th scope="col">Latitude-band control</th><th scope="col">Mean PA</th><th scope="col">Pair-days</th><th scope="col">Atmospheric requirement</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Same band, $|\Delta\mathrm{lat}| \lt 10^\circ$, $d \gt 4000$ km</td><td>−0.103</td><td>214,043</td><td>Positive zonal coherence — contradicted</td></tr>
-        <tr><td>Different band, $|\Delta\mathrm{lat}| &gt; 30^\circ$, $d &gt; 4000$ km</td><td>−0.029</td><td>896,528</td><td>Lower coherence than same band — contradicted</td></tr>
-        <tr><td>Same band, $|\Delta\mathrm{lat}| \lt 10^\circ$, $d \gt 8000$ km</td><td>−0.137</td><td>105,300</td><td>Positive coherence required — contradicted</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Latitude-band control</th><th scope="col">Mean PA</th><th scope="col">Pair-days</th><th scope="col">Atmospheric requirement</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Same band, $|\Delta\mathrm{lat}| \lt 10^\circ$, $d \gt 4000$ km</td><td>−0.103</td><td>214,043</td><td>Positive zonal coherence — contradicted</td></tr>
+ <tr><td>Different band, $|\Delta\mathrm{lat}| &gt; 30^\circ$, $d &gt; 4000$ km</td><td>−0.029</td><td>896,528</td><td>Lower coherence than same band — contradicted</td></tr>
+ <tr><td>Same band, $|\Delta\mathrm{lat}| \lt 10^\circ$, $d \gt 8000$ km</td><td>−0.137</td><td>105,300</td><td>Positive coherence required — contradicted</td></tr>
+ </tbody>
 </table>
 
 <h3>4.5b Estimator Decomposition of the Fitted Scale</h3>
@@ -500,15 +503,15 @@ requires genuine spatial, temporal, and phase ordering.
 </p>
 
 <table>
-    <thead>
-        <tr><th scope="col">Null</th><th scope="col">R² (primary)</th><th scope="col">Passes?</th><th scope="col">R² (robust)</th><th scope="col">Passes?</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Temporal shuffle</td><td>−0.008</td><td>Yes</td><td>0.024</td><td>Yes</td></tr>
-        <tr><td>Spatial shuffle</td><td>−0.005</td><td>Yes</td><td>0.003</td><td>Yes</td></tr>
-        <tr><td>Phase randomisation</td><td>−0.023</td><td>Yes</td><td>−0.022</td><td>Yes</td></tr>
-        <tr><td>Solar-rotation reassignment</td><td>−0.007</td><td>Yes</td><td>−0.001</td><td>Yes</td></tr>
-    </tbody>
+ <thead>
+ <tr><th scope="col">Null</th><th scope="col">R² (primary)</th><th scope="col">Passes?</th><th scope="col">R² (robust)</th><th scope="col">Passes?</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Temporal shuffle</td><td>−0.008</td><td>Yes</td><td>0.024</td><td>Yes</td></tr>
+ <tr><td>Spatial shuffle</td><td>−0.005</td><td>Yes</td><td>0.003</td><td>Yes</td></tr>
+ <tr><td>Phase randomisation</td><td>−0.023</td><td>Yes</td><td>−0.022</td><td>Yes</td></tr>
+ <tr><td>Solar-rotation reassignment</td><td>−0.007</td><td>Yes</td><td>−0.001</td><td>Yes</td></tr>
+ </tbody>
 </table>
 
 <p>

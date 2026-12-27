@@ -5,8 +5,8 @@
 ![Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026](site/public/image.webp)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.6 (Suva)  
-**First published:** 7 June 2026 · **Last updated:** 15 December 2026
+**Version:** v0.7 (Suva)  
+**First published:** 7 June 2026 · **Last updated:** 27 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726)  
 **Website:** [https://mlsmawfield.com/tep/gnss-mgex/](https://mlsmawfield.com/tep/gnss-mgex/)  
@@ -130,7 +130,7 @@ Downloading from CDDIS requires authenticated access. Raw data, processed data, 
   journal={Zenodo},
   year={2026},
   doi={10.5281/zenodo.20572726},
-  note={Preprint v0.6 (Suva)}
+  note={Preprint v0.7 (Suva)}
 }
 ```
 
